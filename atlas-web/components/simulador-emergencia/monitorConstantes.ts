@@ -1,10 +1,6 @@
-// Constantes do monitor Phaser separadas em arquivo próprio, SEM import de
-// "phaser" — MonitorFisiologico.tsx precisa delas num import estático
-// (dimensões do container antes do jogo montar), e qualquer import
-// estático de um arquivo que puxe "phaser" quebra a renderização no
-// servidor ("window is not defined"), já que o pacote toca APIs de
-// navegador na avaliação do módulo. monitorFisiologicoScene.ts (que
-// IMPORTA phaser) só pode ser carregado via import() dinâmico, dentro de
-// useEffect, nunca de forma estática.
+// Dimensões lógicas (não-DPR) do monitor de beira de leito — ver
+// monitorCanvas.tsx. Em arquivo próprio só por organização; nenhuma
+// restrição de import estático/dinâmico se aplica mais aqui desde a
+// troca do monitor de Phaser pra <canvas> puro.
 export const LARGURA_MONITOR = 640;
 export const ALTURA_MONITOR = 220;

@@ -13,6 +13,8 @@ export const serotoninaTramadolLombalgia: CasoSimuladorEmergencia = {
 
   emergenciaBaseId: "sindrome-serotoninergica",
 
+  arquetipo: "vitais",
+
   nomeAnedotico: "Tramadol pra Dor nas Costas",
 
   historiaClinica:
@@ -26,6 +28,16 @@ export const serotoninaTramadolLombalgia: CasoSimuladorEmergencia = {
     nivelConsciencia: "confuso",
     agitacaoPsicomotora: 7,
     riscoIminente: 5,
+    // Achado semiológico que de fato diferencia a síndrome
+    // serotoninérgica da NMS (que usa rigidezMuscular, propositalmente
+    // omitido aqui — ver comentário de topo do arquivo). Critérios de
+    // Hunter dependem de clônus espontâneo/induzível ao exame físico,
+    // não de um exame laboratorial — por isso é revelado por uma ação
+    // de exame físico (ver "avaliar-clonus-hiperreflexia"), não pelos
+    // labs.
+    parametrosClinicos: {
+      clonus: { label: "Clônus/hiper-reflexia", valor: 6, unidade: "/10" },
+    },
   },
 
   regrasDeEvolucaoNatural: [
@@ -38,6 +50,7 @@ export const serotoninaTramadolLombalgia: CasoSimuladorEmergencia = {
         saturacaoO2: -1,
         agitacaoPsicomotora: 0.6,
         riscoIminente: 1.2,
+        parametrosClinicos: { clonus: 0.4 },
       },
     },
   ],
@@ -48,7 +61,12 @@ export const serotoninaTramadolLombalgia: CasoSimuladorEmergencia = {
       label: "Suspender imediatamente sertralina e tramadol",
       categoria: "suporte",
       custoTempo: 0,
-      efeitoImediato: { riscoIminente: -1 },
+      efeitoImediato: { riscoIminente: -3.2, parametrosClinicos: { clonus: -1 } },
+      // Conduta etiológica central — precisa valer pelo menos tanto
+      // quanto o adjuvante repetível mais forte (ciproeptadina, -3),
+      // senão a estratégia ótima vira "nunca suspender os agentes, só
+      // tomar ciproeptadina" (achado de auditoria: hierarquia invertida).
+      acaoAncora: true,
       repetivel: false,
     },
     {
@@ -57,7 +75,10 @@ export const serotoninaTramadolLombalgia: CasoSimuladorEmergencia = {
       categoria: "medicacao",
       medicamentoId: "lorazepam",
       custoTempo: 1,
-      efeitoImediato: { agitacaoPsicomotora: -3, riscoIminente: -1 },
+      // frequenciaCardiaca incluído aqui: reduzir a agitação/hiperatividade
+      // adrenérgica com benzodiazepínico também modera a taquicardia
+      // sustentada da síndrome serotoninérgica, não só o comportamento.
+      efeitoImediato: { agitacaoPsicomotora: -3, frequenciaCardiaca: -4, riscoIminente: -1, parametrosClinicos: { clonus: -1 } },
       repetivel: true,
     },
     {
@@ -84,6 +105,7 @@ export const serotoninaTramadolLombalgia: CasoSimuladorEmergencia = {
         temperatura: -1.3,
         pressaoArterial: { sistolica: -6, diastolica: -4 },
         riscoIminente: -3,
+        parametrosClinicos: { clonus: -1.5 },
       },
       repetivel: true,
     },
@@ -95,12 +117,16 @@ export const serotoninaTramadolLombalgia: CasoSimuladorEmergencia = {
       custoTempo: 1,
       efeitoImediato: { agitacaoPsicomotora: -1 },
       condicaoDeUso:
-        "Tentador se o quadro for confundido com descontinuação abrupta de antidepressivo — é a conduta ERRADA numa síndrome serotoninérgica em curso: mais serotonina piora o quadro.",
+        "Pode parecer razoável se o quadro for lido como descontinuação abrupta de antidepressivo, não como síndrome serotoninérgica em curso.",
       riscoSeIncorreta: {
-        temperatura: 1.5,
+        temperatura: 0.6,
         agitacaoPsicomotora: 3,
-        riscoIminente: 4,
+        riscoIminente: 2,
       },
+      // "grave": mais serotonina piora de verdade o quadro, mas uma
+      // reintrodução isolada, percebida e corrigida a tempo (suspender +
+      // tratamento agressivo a seguir), ainda é recuperável.
+      gravidadeErro: "grave",
       repetivel: false,
     },
     {
@@ -114,10 +140,21 @@ export const serotoninaTramadolLombalgia: CasoSimuladorEmergencia = {
       repetivel: false,
     },
     {
+      id: "avaliar-clonus-hiperreflexia",
+      label: "Avaliar clônus e hiper-reflexia ao exame físico (critérios de Hunter)",
+      categoria: "exame",
+      custoTempo: 1,
+      efeitoImediato: {},
+      resultadoTexto: "Reavaliação à beira do leito — clônus induzível e hiper-reflexia presentes, compatíveis com toxicidade serotoninérgica em curso.",
+      definePlano: true,
+      parametroClinicoRevelado: "clonus",
+      repetivel: true,
+    },
+    {
       id: "acionar-uti",
       label: "Chamar a UTI para avaliar transferência",
       categoria: "comunicacao",
-      custoTempo: 2,
+      custoTempo: 1,
       efeitoImediato: {},
       resultadoTexto:
         "A UTI confirma leito em cerca de 15 minutos e orienta manter resfriamento e sedação até a vaga se efetivar.",
@@ -137,14 +174,51 @@ export const serotoninaTramadolLombalgia: CasoSimuladorEmergencia = {
       id: "sedacao-intubacao",
       label: "Sedação profunda e intubação orotraqueal",
       categoria: "suporte",
-      custoTempo: 3,
-      efeitoImediato: { agitacaoPsicomotora: -4 },
-      condicaoDeUso: "Reservado a casos muito graves, com hipertermia >41°C ou rigidez importante.",
+      custoTempo: 1,
+      // Antes desta reforma, esta ação não reduzia riscoIminente nem
+      // temperatura — só agitação — o que a tornava estritamente
+      // punitiva (consumia 3 turnos e só piorava o placar), apesar de
+      // ser a medida definitiva na hipertermia grave refratária: o
+      // bloqueio neuromuscular interrompe a produção muscular de calor
+      // diretamente, não é adjuvante opcional.
+      efeitoImediato: { agitacaoPsicomotora: -4, temperatura: -1, riscoIminente: -1.5 },
+      condicaoDeUso: "Reservado a casos muito graves, com hipertermia >39,5°C ou agitação refratária ao benzodiazepínico.",
       repetivel: false,
     },
   ],
 
   turnosMaximos: 8,
+
+  hipotesesDiferenciais: [
+    {
+      id: "sindrome-serotoninergica",
+      label: "Síndrome serotoninérgica",
+      correta: true,
+      porque:
+        "Tríade de disfunção autonômica (hipertermia, taquicardia), alteração neuromuscular e alteração do estado mental, com nexo temporal claro: associação recente de tramadol (serotoninérgico) à sertralina já em uso — os critérios de Hunter batem com o quadro.",
+    },
+    {
+      id: "sindrome-neuroleptica-maligna",
+      label: "Síndrome Neuroléptica Maligna",
+      correta: false,
+      porque:
+        "Cursaria com rigidez em cano de chumbo e instalação mais lenta (dias), tipicamente após início/aumento de antipsicótico — aqui não há antipsicótico na história, e o achado neuromuscular esperado é hiper-reflexia/tremor, não rigidez.",
+    },
+    {
+      id: "golpe-de-calor",
+      label: "Golpe de calor / hipertermia maligna ambiental",
+      correta: false,
+      porque:
+        "Explicaria hipertermia e confusão, mas não há relato de exposição a calor extremo ou esforço físico, e não explica o nexo temporal exato com a associação de tramadol à sertralina.",
+    },
+    {
+      id: "abstinencia-alcoolica",
+      label: "Abstinência alcoólica",
+      correta: false,
+      porque:
+        "Também cursa com agitação, tremor e taquicardia, mas não há relato de uso de álcool na história, e o tremor da síndrome serotoninérgica tende a vir com clônus/hiper-reflexia, não só tremor grosseiro isolado.",
+    },
+  ],
 
   limiaresDesfecho: {
     estabilizacao: {

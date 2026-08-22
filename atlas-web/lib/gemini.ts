@@ -117,6 +117,15 @@ async function chamarModelo(
       generationConfig: {
         responseMimeType: "application/json",
         responseSchema: schema,
+        // Sem isso, respostas JSON grandes (ex.: o caso inteiro do
+        // simulador de emergência, com 6-8 ações + parâmetros clínicos)
+        // ficam sujeitas ao limite padrão do modelo — nos modelos 2.5,
+        // parte desse orçamento é consumida por tokens de "thinking"
+        // antes da resposta final, então o JSON pode ser cortado no meio
+        // mesmo com responseSchema. Achado real: geração do caso
+        // "distonia-aguda" truncava consistentemente perto da mesma
+        // posição (~60-64 mil caracteres) em várias tentativas.
+        maxOutputTokens: 32768,
       },
     }),
   });

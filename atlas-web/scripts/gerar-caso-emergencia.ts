@@ -82,18 +82,50 @@ function encontrarMedicamentosRelevantes(emergencia: Emergencia): Medicamento[] 
   });
 }
 
+// Bug real e recorrente do Gemini pra este prompt: em vez de omitir um
+// campo numérico opcional (ex.: pressaoArterial.sistolica numa
+// emergência sem relevância hemodinâmica clara), o modelo às vezes
+// escreve um número absurdamente grande como placeholder (ex.:
+// "30000000000000004") — e esse número, quando grande o bastante (ex.:
+// 1e400), estoura o double e vira literalmente `Infinity` depois do
+// JSON.parse, o que a validação zod rejeita. Sanitiza qualquer folha
+// numérica não-finita (Infinity/-Infinity/NaN) pra 0 antes de validar,
+// em vez de derrubar a geração inteira por causa de um único campo que
+// deveria ter sido omitido.
+function sanitizarNumerosNaoFinitos(valor: unknown): unknown {
+  if (typeof valor === "number") {
+    return Number.isFinite(valor) ? valor : 0;
+  }
+  if (Array.isArray(valor)) {
+    return valor.map(sanitizarNumerosNaoFinitos);
+  }
+  if (valor && typeof valor === "object") {
+    return Object.fromEntries(
+      Object.entries(valor).map(([chave, v]) => [chave, sanitizarNumerosNaoFinitos(v)])
+    );
+  }
+  return valor;
+}
+
+// 2 tentativas se mostrou pouco na prática pra casos com mais ações/
+// medicamentos relevantes (ex.: distonia-aguda, 11 medicamentos): é comum
+// o Gemini esquecer gravidadeErro numa ação-armadilha perto do fim da
+// lista, um erro de "atenção", não de instrução — vale a pena tentar de
+// novo em vez de desistir.
+const MAX_TENTATIVAS = 4;
+
 async function gerarComRetry(prompt: string): Promise<CasoSimuladorEmergenciaGerado> {
   let ultimoErro: unknown;
 
-  for (let tentativa = 1; tentativa <= 2; tentativa++) {
+  for (let tentativa = 1; tentativa <= MAX_TENTATIVAS; tentativa++) {
     try {
       const texto = await chamarGemini(prompt, casoSimuladorEmergenciaGeradoJsonSchema);
-      const bruto = extrairJson(texto);
+      const bruto = sanitizarNumerosNaoFinitos(extrairJson(texto));
       return casoSimuladorEmergenciaGeradoSchema.parse(bruto);
     } catch (erro) {
       ultimoErro = erro;
       console.error(
-        `Tentativa ${tentativa}/2 falhou:`,
+        `Tentativa ${tentativa}/${MAX_TENTATIVAS} falhou:`,
         erro instanceof Error ? erro.message : erro
       );
     }

@@ -48,6 +48,15 @@ const sinaisVitaisJsonSchema: GeminiSchema = {
       type: "NUMBER",
       description: "0-10 — termômetro geral de gravidade. 0 = estabilizado, 10 = óbito.",
     },
+    // OPCIONAL — deixe de fora na maioria dos casos gerados. Recurso
+    // avançado (achado clínico dinâmico como QRS/litemia/clônus/CK) —
+    // só use se tiver certeza de que uma ação de exame vai revelar e
+    // outras ações vão alterar esse valor ao longo da partida.
+    parametrosClinicos: {
+      type: "OBJECT",
+      description:
+        "Mapa livre de achados clínicos dinâmicos (ex.: {\"qrs\": {\"label\": \"QRS\", \"valor\": 140, \"unidade\": \"ms\"}}). Deixe totalmente de fora se não for usar.",
+    },
   },
   required: [
     "frequenciaCardiaca",
@@ -76,6 +85,10 @@ const efeitoSinaisVitaisJsonSchema: GeminiSchema = {
     agitacaoPsicomotora: { type: "NUMBER" },
     rigidezMuscular: { type: "NUMBER" },
     riscoIminente: { type: "NUMBER" },
+    parametrosClinicos: {
+      type: "OBJECT",
+      description: "Delta aditivo por chave de parametrosClinicos (ex.: {\"qrs\": -10}) — só se sinaisVitaisIniciais.parametrosClinicos tiver essa chave.",
+    },
   },
 };
 
@@ -136,7 +149,7 @@ const acaoDisponivelJsonSchema: GeminiSchema = {
     riscoSeIncorreta: {
       ...efeitoSinaisVitaisJsonSchema,
       description:
-        "Preencher APENAS em ações que são incorretas NESTE caso específico (ex.: manter/aumentar o antipsicótico numa NMS) — é aplicado sempre que o jogador escolhe essa ação, então o efeito precisa ser severo e realista, nunca decorativo. Omitir completamente em ações que são sempre razoáveis.",
+        "Preencher APENAS em ações que são incorretas NESTE caso específico (ex.: manter/aumentar o antipsicótico numa NMS) — é aplicado sempre que o jogador escolhe essa ação, então o efeito precisa ser severo e realista, nunca decorativo. Omitir completamente em ações que são sempre razoáveis. ATENÇÃO: se você preencher este campo nesta ação, você é OBRIGADO a preencher também o campo gravidadeErro no MESMO objeto de ação — os dois campos sempre andam juntos, nunca um sem o outro. Preencha os dois já aqui, não deixe pra depois.",
     },
     resultadoTexto: {
       type: "STRING",
@@ -148,8 +161,43 @@ const acaoDisponivelJsonSchema: GeminiSchema = {
       description:
         "OBRIGATÓRIO em toda ação, sem exceção. true SOMENTE em ações de categoria medicacao que representem dose titulável (ex.: redose de um benzodiazepínico) E que tenham custoTempo maior que 0 — NUNCA combine repetivel:true com custoTempo:0 (isso já causou um bug real: uma ação grátis e repetível resolveu um caso sozinha só de ser clicada várias vezes). false em TODA ação de categoria suporte/comunicacao/contencao (são decisões de uma vez só: 'ambiente calmo', 'chamar a UTI', 'contenção mecânica') e na maioria das ações de exame — a interface desabilita o botão dessas depois do primeiro uso.",
     },
+    acaoAncora: {
+      type: "BOOLEAN",
+      description:
+        "true SOMENTE na conduta etiológica-central do caso (ex.: 'suspender o agente causador'). Marcar no MÁXIMO 1-2 ações por caso. Uma ação-âncora é isenta do teto de suporte/comunicação, mas precisa ter efeitoImediato.riscoIminente negativo e de magnitude MAIOR OU IGUAL a qualquer adjuvante repetível isolado do caso — nunca marque uma ação fraca como âncora só pra escapar do teto.",
+    },
+    gravidadeErro: {
+      type: "STRING",
+      enum: ["recuperavel", "grave", "fatal"],
+      description:
+        "OBRIGATÓRIO sempre que riscoSeIncorreta estiver preenchido; omitir quando riscoSeIncorreta estiver ausente. 'fatal': mata sozinho, num clique só — reserve pra contraindicação genuinamente irreversível neste quadro específico (ex.: reintroduzir o agente serotoninérgico causador em plena síndrome serotoninérgica). 'grave': piora forte, mas o resto de uma sequência de condutas corretas ainda consegue reverter dentro do prazo. 'recuperavel': piora moderada, facilmente absorvida por 1-2 boas condutas seguintes. NÃO marque toda ação-armadilha como 'fatal' por padrão — varie a gravidade caso a caso, calibrando pelo risco clínico real do erro, não por comodidade de autoria.",
+    },
+    definePlano: {
+      type: "BOOLEAN",
+      description:
+        "true SOMENTE em ações de exame/comunicação sem efeito em sinais vitais que revelam informação genuinamente decisiva pra conduta (ex.: um ECG que muda a indicação de bicarbonato). Isenta a ação do teto de custoTempo aplicado a ações puramente informativas — não marque isso pra justificar custoTempo alto numa ação que não muda a decisão do jogador.",
+    },
+    parametroClinicoRevelado: {
+      type: "STRING",
+      description: "Chave de sinaisVitaisIniciais.parametrosClinicos que esta ação revela. Só preencha se você definiu parametrosClinicos no caso — na maioria dos casos, omita.",
+    },
   },
   required: ["id", "label", "categoria", "custoTempo", "efeitoImediato", "repetivel"],
+};
+
+const hipoteseDiferencialJsonSchema: GeminiSchema = {
+  type: "OBJECT",
+  properties: {
+    id: { type: "STRING", description: "kebab-case, curto." },
+    label: { type: "STRING", description: "Nome do diagnóstico diferencial, ex.: 'Síndrome neuroléptica maligna'." },
+    correta: { type: "BOOLEAN", description: "true SOMENTE na hipótese que corresponde à emergência-base deste caso — exatamente 1 de todo o array." },
+    porque: {
+      type: "STRING",
+      description:
+        "Explicação mostrada no debrief pós-partida: por que essa hipótese bate (ou não bate) com a história clínica e os sinais vitais deste caso específico — cite achados concretos, não genéricos.",
+    },
+  },
+  required: ["id", "label", "correta", "porque"],
 };
 
 export const casoSimuladorEmergenciaGeradoJsonSchema: GeminiSchema = {
@@ -157,6 +205,7 @@ export const casoSimuladorEmergenciaGeradoJsonSchema: GeminiSchema = {
   properties: {
     id: { type: "STRING", description: "kebab-case, curto, descritivo do caso inteiro." },
     emergenciaBaseId: { type: "STRING", description: "Deve ser exatamente o id da emergência-base fornecida no prompt." },
+    arquetipo: { type: "STRING", enum: ["vitais"], description: "Sempre 'vitais' — este gerador só produz o arquétipo de sinais vitais." },
     nomeAnedotico: {
       type: "STRING",
       description: "Nome curto e evocativo do plantão/cenário, ex.: 'Plantão de sexta à noite'.",
@@ -186,10 +235,16 @@ export const casoSimuladorEmergenciaGeradoJsonSchema: GeminiSchema = {
       type: "INTEGER",
       description: "Pressão de tempo — número de turnos disponíveis antes do desfecho ser considerado tardio demais.",
     },
+    hipotesesDiferenciais: {
+      type: "ARRAY",
+      description:
+        "Pelo menos 3 hipóteses de diagnóstico diferencial mostradas ao jogador ANTES da grade de condutas, exatamente 1 marcada correta:true (a emergência-base deste caso). As distratoras devem ser diferenciais plausíveis de verdade para o quadro descrito em historiaClinica/sinaisVitaisIniciais, não opções óbvias ou aleatórias.",
+      items: hipoteseDiferencialJsonSchema,
+    },
     limiaresDesfecho: {
       type: "OBJECT",
       description:
-        "Cada campo especificado aqui funciona como VALOR-ALVO (não delta). estabilizacao é só informativo (a vitória real é riscoIminente chegar a 0); obito e piora são condições adicionais de alerta/derrota além de riscoIminente chegar a 10.",
+        "Cada campo especificado aqui funciona como VALOR-ALVO (não delta), e agora é VINCULANTE, não decorativo: estabilizacao só é declarada quando riscoIminente chega a 0 E todos os campos aqui especificados são atingidos — calibre metas alcançáveis dentro de turnosMaximos pela sequência de ações corretas. obito e piora continuam condições adicionais de alerta/derrota além de riscoIminente chegar a 10.",
       properties: {
         estabilizacao: limiarSinaisVitaisJsonSchema,
         obito: limiarSinaisVitaisJsonSchema,
@@ -201,12 +256,14 @@ export const casoSimuladorEmergenciaGeradoJsonSchema: GeminiSchema = {
   required: [
     "id",
     "emergenciaBaseId",
+    "arquetipo",
     "nomeAnedotico",
     "historiaClinica",
     "sinaisVitaisIniciais",
     "regrasDeEvolucaoNatural",
     "acoesDisponiveis",
     "turnosMaximos",
+    "hipotesesDiferenciais",
     "limiaresDesfecho",
   ],
 };

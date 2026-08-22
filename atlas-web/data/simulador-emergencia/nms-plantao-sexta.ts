@@ -10,6 +10,8 @@ export const nmsPlantaoSexta: CasoSimuladorEmergencia = {
 
   emergenciaBaseId: "sindrome-neuroleptica-maligna",
 
+  arquetipo: "vitais",
+
   nomeAnedotico: "Plantão de Sexta à Noite",
 
   historiaClinica:
@@ -24,6 +26,9 @@ export const nmsPlantaoSexta: CasoSimuladorEmergencia = {
     agitacaoPsicomotora: 6,
     rigidezMuscular: 7,
     riscoIminente: 6,
+    parametrosClinicos: {
+      ck: { label: "CK sérica", valor: 18400, unidade: "U/L" },
+    },
   },
 
   regrasDeEvolucaoNatural: [
@@ -37,6 +42,7 @@ export const nmsPlantaoSexta: CasoSimuladorEmergencia = {
         rigidezMuscular: 0.5,
         agitacaoPsicomotora: 0.3,
         riscoIminente: 1,
+        parametrosClinicos: { ck: 800 },
       },
     },
   ],
@@ -47,7 +53,13 @@ export const nmsPlantaoSexta: CasoSimuladorEmergencia = {
       label: "Suspender imediatamente o antipsicótico",
       categoria: "suporte",
       custoTempo: 0,
-      efeitoImediato: { riscoIminente: -1 },
+      efeitoImediato: { riscoIminente: -3.5 },
+      // Conduta etiológica central da NMS — precisa valer pelo menos
+      // tanto quanto o adjuvante repetível mais forte do caso
+      // (dantroleno, -3), senão a estratégia ótima vira "nunca suspender
+      // o antipsicótico, só tomar dantroleno" (achado de auditoria: a
+      // hierarquia terapêutica estava invertida).
+      acaoAncora: true,
       repetivel: false,
     },
     {
@@ -83,6 +95,7 @@ export const nmsPlantaoSexta: CasoSimuladorEmergencia = {
         temperatura: -1.5,
         pressaoArterial: { sistolica: -6, diastolica: -4 },
         riscoIminente: -3,
+        parametrosClinicos: { ck: -1500 },
       },
       repetivel: true,
     },
@@ -93,12 +106,19 @@ export const nmsPlantaoSexta: CasoSimuladorEmergencia = {
       medicamentoId: "haloperidol",
       custoTempo: 1,
       efeitoImediato: { agitacaoPsicomotora: -1 },
-      condicaoDeUso: "Tentador se a agitação for interpretada como piora da psicose de base — é a conduta ERRADA numa NMS.",
+      condicaoDeUso: "Pode parecer razoável se a agitação for lida como piora da psicose de base, não como NMS.",
       riscoSeIncorreta: {
-        temperatura: 1.5,
+        temperatura: 0.5,
         rigidezMuscular: 3,
-        riscoIminente: 3,
+        riscoIminente: 1.5,
       },
+      // "grave", não "fatal": manter o antipsicótico agrava de verdade
+      // a NMS, mas uma dose isolada não é o mesmo tipo de contraindicação
+      // absoluta e irreversível de, por exemplo, reintroduzir o
+      // serotoninérgico causador em plena síndrome serotoninérgica — o
+      // jogador que perceber o erro ainda consegue reverter suspendendo
+      // o fármaco e tratando de forma agressiva a seguir.
+      gravidadeErro: "grave",
       repetivel: false,
     },
     {
@@ -108,14 +128,16 @@ export const nmsPlantaoSexta: CasoSimuladorEmergencia = {
       custoTempo: 1,
       efeitoImediato: {},
       resultadoTexto:
-        "CK sérica: 18.400 U/L (muito elevada — compatível com rabdomiólise). Ureia e creatinina discretamente elevadas. Potássio 5,3 mEq/L. Leucocitose leve (14.200/mm³) sem desvio.",
-      repetivel: false,
+        "Ureia e creatinina discretamente elevadas. Potássio 5,3 mEq/L. Leucocitose leve (14.200/mm³) sem desvio.",
+      definePlano: true,
+      parametroClinicoRevelado: "ck",
+      repetivel: true,
     },
     {
       id: "acionar-uti",
       label: "Chamar a UTI para avaliar transferência",
       categoria: "comunicacao",
-      custoTempo: 2,
+      custoTempo: 1,
       efeitoImediato: {},
       resultadoTexto:
         "A UTI aceita a transferência e confirma leito em cerca de 15 minutos, mas orienta manter as medidas de suporte e resfriamento até a vaga se efetivar.",
@@ -135,14 +157,53 @@ export const nmsPlantaoSexta: CasoSimuladorEmergencia = {
       id: "ect-urgencia",
       label: "Considerar eletroconvulsoterapia em caráter de urgência",
       categoria: "suporte",
-      custoTempo: 3,
-      efeitoImediato: { rigidezMuscular: -3 },
+      custoTempo: 2,
+      // Antes desta reforma, esta ação não reduzia riscoIminente — só
+      // rigidezMuscular — o que a tornava líquida positiva (jogada
+      // perdedora) considerando a evolução natural de +1/turno. ECT é
+      // tratamento de escolha em NMS refratária ao tratamento
+      // farmacológico; o efeito aqui fica deliberadamente perto do
+      // ponto de equilíbrio com a evolução natural (não é uma vitória
+      // sozinha — precisa combinar com suspender o antipsicótico e
+      // dantroleno/lorazepam), mas deixa de ser uma escolha punida.
+      efeitoImediato: { rigidezMuscular: -3, riscoIminente: -2 },
       condicaoDeUso: "Indicado principalmente em casos refratários ao tratamento farmacológico.",
       repetivel: false,
     },
   ],
 
   turnosMaximos: 8,
+
+  hipotesesDiferenciais: [
+    {
+      id: "sindrome-neuroleptica-maligna",
+      label: "Síndrome Neuroléptica Maligna",
+      correta: true,
+      porque:
+        "Rigidez em cano de chumbo + hipertermia + disautonomia + rebaixamento de consciência, instalados em dias após escalonamento de antipsicótico de alta potência — a tríade clássica e o nexo temporal com a dose crescente de haloperidol apontam diretamente para NMS.",
+    },
+    {
+      id: "sindrome-serotoninergica",
+      label: "Síndrome serotoninérgica",
+      correta: false,
+      porque:
+        "Cursaria com hiper-reflexia/clônus e agitação mais proeminente que rigidez em cano de chumbo, e exigiria um agente serotoninérgico na história — não há ISRS, IMAO ou opioide serotoninérgico relatado, só o antipsicótico.",
+    },
+    {
+      id: "catatonia-maligna",
+      label: "Catatonia maligna (primária, sem antipsicótico como gatilho)",
+      correta: false,
+      porque:
+        "A catatonia maligna cursa com o mesmo quadro autonômico e de rigidez, mas tipicamente precedida por dias de mutismo/negativismo/posturas bizarras antes da instabilidade — aqui a psicose estava sendo tratada, não catatônica, e o gatilho temporal é claramente o antipsicótico em escalada.",
+    },
+    {
+      id: "infeccao-snc-sepse",
+      label: "Sepse com delirium / infecção do SNC",
+      correta: false,
+      porque:
+        "Explicaria febre e confusão, mas não a rigidez muscular marcante nem o nexo temporal exato com o aumento de dose do antipsicótico nos últimos dias.",
+    },
+  ],
 
   limiaresDesfecho: {
     estabilizacao: {

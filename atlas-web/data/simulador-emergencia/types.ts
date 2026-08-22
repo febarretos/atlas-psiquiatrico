@@ -43,6 +43,18 @@ export interface PressaoArterial {
   diastolica: number;
 }
 
+// Um achado clínico específico do caso (ex.: QRS na overdose de
+// tricíclicos, litemia na intoxicação por lítio) — existe pra dar à
+// ação de exame que o revela (ver AcaoDisponivel.parametroClinicoRevelado)
+// um valor real que muda com o tratamento, em vez de um resultadoTexto
+// fixo que nunca reflete a resposta às condutas tomadas.
+export interface ParametroClinico {
+  label: string;
+  valor: number;
+  unidade: string;
+  casasDecimais?: number; // default 0 se omitido
+}
+
 export interface SinaisVitais {
   frequenciaCardiaca: number;
   pressaoArterial: PressaoArterial;
@@ -52,6 +64,9 @@ export interface SinaisVitais {
   agitacaoPsicomotora: number; // 0-10
   rigidezMuscular?: number; // 0-10 — relevante pra NMS/catatonia
   riscoIminente: number; // 0-10 — "termômetro" geral; 0 = estabilizado, 10 = óbito
+  // Achados específicos do caso (chave livre, ex.: "qrs", "litemia",
+  // "clonus", "ck") — opcional, a maioria dos casos não usa nenhum.
+  parametrosClinicos?: Record<string, ParametroClinico>;
 }
 
 // Delta aditivo pros campos numéricos (ver semântica acima).
@@ -69,6 +84,10 @@ export interface EfeitoSinaisVitais {
   agitacaoPsicomotora?: number;
   rigidezMuscular?: number;
   riscoIminente?: number;
+  // Delta aditivo aplicado ao .valor de cada parametrosClinicos[chave]
+  // correspondente — chave precisa já existir em
+  // sinaisVitaisIniciais.parametrosClinicos do caso.
+  parametrosClinicos?: Record<string, number>;
 }
 
 export interface RegraEvolucao {
@@ -132,6 +151,63 @@ export interface AcaoDisponivel {
   // Presente SÓ em ações que são incorretas *neste caso específico* —
   // aplicado sempre que a ação é escolhida, sem checagem de contexto.
   riscoSeIncorreta?: EfeitoSinaisVitais;
+
+  // Marca a conduta etiológica-âncora do caso — tipicamente "suspender
+  // o agente causador" ou equivalente (ex.: suspender o lítio, suspender
+  // o antipsicótico numa NMS). Isenta essa ação do teto de
+  // suporte/comunicação em simuladorEmergenciaGeradoSchema.ts, mas
+  // exige (mesmo schema) que seu efeito seja estritamente negativo em
+  // riscoIminente e de magnitude >= qualquer adjuvante repetível
+  // isolado do caso — regra de autoria pra evitar a inversão de
+  // hierarquia terapêutica já observada (ex.: dantroleno/ciproeptadina
+  // repetíveis valendo mais que retirar a causa).
+  acaoAncora?: boolean;
+
+  // Marca uma ação de exame/comunicação sem efeito em sinais vitais
+  // (efeitoImediato: {}) como genuinamente decisiva — revela uma
+  // informação que muda a conduta (ver parametroClinicoRevelado) — e
+  // por isso isenta do teto de custoTempo que o schema aplica a ações
+  // puramente informativas (evita o bug de "pedir o ECG que define a
+  // conduta converte vitória em óbito/tempo-esgotado").
+  definePlano?: boolean;
+
+  // Chave de SinaisVitais.parametrosClinicos que esta ação revela ao
+  // jogador — a UI renderiza o valor ATUAL (não um texto congelado) ao
+  // lado de resultadoTexto quando presente. Precisa existir em
+  // sinaisVitaisIniciais.parametrosClinicos do caso.
+  parametroClinicoRevelado?: string;
+
+  // OBRIGATÓRIO sempre que riscoSeIncorreta estiver definido (validado
+  // em simuladorEmergenciaGeradoSchema.ts) — calibra o quão punitivo o
+  // erro deve ser:
+  // - "fatal": mata sozinho, num clique só (comportamento histórico,
+  //   reservado a contraindicação genuinamente irreversível nesse
+  //   quadro — ex.: reintroduzir o serotoninérgico numa síndrome
+  //   serotoninérgica em curso).
+  // - "grave": piora forte e visível, mas o resto de uma sequência de
+  //   condutas corretas ainda consegue reverter dentro do prazo — dá
+  //   uma janela real de "errei, percebi, corrigi".
+  // - "recuperavel": piora moderada, facilmente absorvida por 1-2 boas
+  //   condutas seguintes — para erros de baixo risco clínico real (ex.:
+  //   sequenciamento subótimo, não uma contraindicação).
+  // Erro de autoria a evitar: "fatal" em toda armadilha por padrão —
+  // isso é o que fazia o jogo virar teste de leitura de rótulo em vez
+  // de decisão clínica (achado de auditoria de produto).
+  gravidadeErro?: "recuperavel" | "grave" | "fatal";
+}
+
+// Uma opção de diagnóstico diferencial mostrada ao jogador ANTES da
+// grade de condutas (ver Fase 6 — SimuladorEmergenciaPlayer.tsx). Só
+// existe um `arquetipo: "vitais"` hoje; casos de disposição/segurança
+// (ex.: risco de suicídio agudo) usam CasoClinico/CasoInterativoPlayer
+// em vez deste tipo.
+export interface HipoteseDiferencial {
+  id: string;
+  label: string;
+  correta: boolean;
+  // Explicação exibida no debrief — por que essa hipótese bate (ou não
+  // bate) com a história clínica e os sinais vitais deste caso.
+  porque: string;
 }
 
 export interface CasoSimuladorEmergencia {
@@ -140,6 +216,11 @@ export interface CasoSimuladorEmergencia {
   // Vínculo com data/emergencias (Emergencia.id) — a fisiopatologia real
   // por trás do caso.
   emergenciaBaseId: string;
+
+  // Único valor hoje — motor de sinais vitais. Emergências que não são
+  // hemodinâmicas (ex.: risco de suicídio agudo) usam o arquétipo
+  // "disposição" via CasoClinico/CasoInterativoPlayer, fora deste tipo.
+  arquetipo: "vitais";
 
   nomeAnedotico: string;
 
@@ -156,6 +237,11 @@ export interface CasoSimuladorEmergencia {
   acoesDisponiveis: AcaoDisponivel[];
 
   turnosMaximos: number;
+
+  // Mínimo 3, exatamente uma com correta:true — mostradas ao jogador
+  // antes da grade de condutas (Fase 6). As distratoras devem ser
+  // diagnósticos diferenciais plausíveis de verdade, não opções óbvias.
+  hipotesesDiferenciais: HipoteseDiferencial[];
 
   limiaresDesfecho: {
     estabilizacao: EfeitoSinaisVitais;

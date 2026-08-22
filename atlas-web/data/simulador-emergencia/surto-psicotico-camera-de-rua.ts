@@ -13,6 +13,8 @@ export const surtoPsicoticoCameraDeRua: CasoSimuladorEmergencia = {
 
   emergenciaBaseId: "surto-psicotico-agudo",
 
+  arquetipo: "vitais",
+
   nomeAnedotico: "As Câmeras da Rua",
 
   historiaClinica:
@@ -67,7 +69,12 @@ export const surtoPsicoticoCameraDeRua: CasoSimuladorEmergencia = {
       categoria: "medicacao",
       medicamentoId: "risperidona",
       custoTempo: 1,
-      efeitoImediato: { agitacaoPsicomotora: -3, riscoIminente: -3 },
+      // temperatura incluída: parte da febre discreta aqui é gerada
+      // pela própria hiperatividade psicomotora sustentada — controlar
+      // a agitação também modera esse componente. Sem isso, nenhuma
+      // ação repetível deste caso conta a febre, e ela sobe sem parar
+      // até bater o limiar de óbito mesmo com a conduta correta.
+      efeitoImediato: { agitacaoPsicomotora: -3, frequenciaCardiaca: -4, temperatura: -0.3, riscoIminente: -3 },
       repetivel: true,
     },
     {
@@ -111,8 +118,14 @@ export const surtoPsicoticoCameraDeRua: CasoSimuladorEmergencia = {
       riscoSeIncorreta: {
         temperatura: 1.2,
         agitacaoPsicomotora: 2,
-        riscoIminente: 4,
+        riscoIminente: 1.5,
       },
+      // "grave": o dano aqui é o atraso cumulativo/probabilístico no
+      // diagnóstico de uma causa orgânica (ex.: encefalite autoimune),
+      // não uma toxicidade farmacológica aguda — bem diferente das
+      // contraindicações agudas de outros casos do módulo. Perceber o
+      // erro e retomar a investigação a tempo ainda é recuperável.
+      gravidadeErro: "grave",
       repetivel: false,
     },
     {
@@ -136,12 +149,44 @@ export const surtoPsicoticoCameraDeRua: CasoSimuladorEmergencia = {
     },
   ],
 
-  turnosMaximos: 8,
+  turnosMaximos: 9,
+
+  hipotesesDiferenciais: [
+    {
+      id: "surto-psicotico-agudo",
+      label: "Surto psicótico agudo — com investigação orgânica mantida em aberto",
+      correta: true,
+      porque: "Sem antecedente psiquiátrico, 3 dias de sintomas psicóticos com insônia e agressividade é compatível com primeiro episódio — MAS a desorientação temporal chama atenção por ser atípica de psicose funcional pura, então a conduta correta trata o quadro E mantém a investigação orgânica aberta, não fecha o diagnóstico prematuramente.",
+    },
+    {
+      id: "encefalite-autoimune",
+      label: "Encefalite autoimune (ex.: anti-NMDAR)",
+      correta: false,
+      porque: "É exatamente a hipótese que a desorientação e a febre discreta obrigam a descartar — mas fechar esse diagnóstico agora seria prematuro: os exames complementares (neuroimagem, EEG completo, pesquisa de anticorpos) ainda estão pendentes, só a lentificação inespecífica no EEG já apareceu.",
+    },
+    {
+      id: "intoxicacao-substancia",
+      label: "Intoxicação por substância psicoativa",
+      correta: false,
+      porque: "Era uma hipótese razoável antes dos exames, mas a triagem toxicológica já veio negativa — não sustenta mais essa hipótese como principal.",
+    },
+    {
+      id: "abstinencia-alcoolica-outras",
+      label: "Abstinência alcoólica ou de outra substância",
+      correta: false,
+      porque: "Não há relato de uso de álcool ou outra substância na história, e faltam os sinais autonômicos marcantes (sudorese profusa, tremor grosseiro) que tipicamente acompanham abstinência grave.",
+    },
+  ],
 
   limiaresDesfecho: {
+    // temperatura saiu do alvo de estabilização: é achado secundário
+    // discreto aqui (não uma síndrome hipertérmica primária como NMS/
+    // catatonia/serotoninérgica), e nenhuma ação deste caso a reduz de
+    // forma repetível — só "ambiente calmo", de uso único — tornando um
+    // alvo de queda contínua inatingível dentro de turnosMaximos. Segue
+    // protegida pelo limiar de óbito/piora abaixo.
     estabilizacao: {
       agitacaoPsicomotora: 2,
-      temperatura: 37.0,
     },
     obito: {
       temperatura: 40,

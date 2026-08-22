@@ -18,6 +18,9 @@ import { deliriumTremensFraturaFemur } from "../data/simulador-emergencia/deliri
 import { intoxicacaoLitioDeidratacaoGrave } from "../data/simulador-emergencia/intoxicacao-litio-deidratacao-grave.ts";
 import { overdoseTriciclicosPlantaoUrgencia } from "../data/simulador-emergencia/overdose-triciclicos-plantao-urgencia.ts";
 import { catatoniaMalignaPlantao } from "../data/simulador-emergencia/catatonia-maligna-plantao.ts";
+import { tempestadeAcatisicaPs } from "../data/simulador-emergencia/tempestade-acatisica-ps.ts";
+import { plantaoNoturnoDistonia } from "../data/simulador-emergencia/plantao-noturno-distonia.ts";
+import { agitacaoPsicomotoraAgudaPlantaoNoturno } from "../data/simulador-emergencia/agitacao-psicomotora-aguda-plantao-noturno.ts";
 import { medicamentos } from "../data/medicamentos/index.ts";
 import { emergencias } from "../data/emergencias/index.ts";
 import type { CasoSimuladorEmergencia, SinaisVitais } from "../data/simulador-emergencia/types.ts";
@@ -129,6 +132,55 @@ test("calcularNivelConsciencia: hipóxia grave rebaixa consciência mesmo com ri
     ORDEM.indexOf(comHipoxiaGrave) > ORDEM.indexOf(semHipoxia),
     `hipóxia grave deveria rebaixar mais a consciência (${comHipoxiaGrave} vs ${semHipoxia})`
   );
+});
+
+test("calcularNivelConsciencia: agitação alta nunca resulta em 'sonolento' — override pós-cálculo (delirium hiperativo é confuso/agitado, não sedado)", () => {
+  const semOverride = calcularNivelConsciencia({
+    frequenciaCardiaca: 130,
+    pressaoArterial: { sistolica: 150, diastolica: 95 },
+    temperatura: 38,
+    saturacaoO2: 94,
+    nivelConsciencia: "alerta",
+    agitacaoPsicomotora: 7,
+    riscoIminente: 3,
+  });
+  // Sem o override, risco 3 + hipóxia leve cairia em "sonolento" — com
+  // agitação 7/10, isso contradiria a apresentação clínica.
+  assert.notEqual(semOverride, "sonolento");
+});
+
+test("calcularNivelConsciencia: agitação baixa preserva o comportamento normal da fórmula (pode continuar 'sonolento')", () => {
+  const nivel = calcularNivelConsciencia({
+    frequenciaCardiaca: 100,
+    pressaoArterial: { sistolica: 120, diastolica: 80 },
+    temperatura: 38,
+    saturacaoO2: 94,
+    nivelConsciencia: "alerta",
+    agitacaoPsicomotora: 1,
+    riscoIminente: 3,
+  });
+  assert.equal(nivel, "sonolento");
+});
+
+test("aplicarEfeito: soma delta de parametrosClinicos preservando label/unidade", () => {
+  const base: SinaisVitais = {
+    ...sinaisBase,
+    parametrosClinicos: { qrs: { label: "QRS", valor: 140, unidade: "ms" } },
+  };
+  const resultado = aplicarEfeito(base, { parametrosClinicos: { qrs: -15 } });
+  assert.equal(resultado.parametrosClinicos?.qrs.valor, 125);
+  assert.equal(resultado.parametrosClinicos?.qrs.label, "QRS");
+  assert.equal(resultado.parametrosClinicos?.qrs.unidade, "ms");
+});
+
+test("aplicarEfeito: delta de parametrosClinicos pra chave inexistente é ignorado, não quebra", () => {
+  const base: SinaisVitais = {
+    ...sinaisBase,
+    parametrosClinicos: { qrs: { label: "QRS", valor: 140, unidade: "ms" } },
+  };
+  const resultado = aplicarEfeito(base, { parametrosClinicos: { litemia: -0.5 } });
+  assert.equal(resultado.parametrosClinicos?.qrs.valor, 140);
+  assert.equal(resultado.parametrosClinicos?.litemia, undefined);
 });
 
 test("calcularNivelConsciencia: rigidez muscular alta pesa menos que riscoIminente/hipóxia, mas ainda move o escore", () => {
@@ -250,13 +302,47 @@ test("verificarDesfecho: riscoIminente >= 10 é óbito, independente de limiares
   assert.equal(desfecho, "obito");
 });
 
-test("verificarDesfecho: riscoIminente <= 0 é estabilização, independente de campos extras", () => {
+test("verificarDesfecho: riscoIminente <= 0 é estabilização QUANDO os campos de limiaresDesfecho.estabilizacao também são atingidos", () => {
+  // sinaisBase (temp 37, agitação 2, rigidez 0) satisfaz as 3 metas de
+  // nmsPlantaoSexta.limiaresDesfecho.estabilizacao (temp<=37.5,
+  // rigidez<=2, agitação<=2) — não é mais "independente de campos
+  // extras" (comportamento antigo), é condicional a eles.
   const desfecho = verificarDesfecho(nmsPlantaoSexta, { ...sinaisBase, riscoIminente: 0 }, 1);
   assert.equal(desfecho, "estabilizacao");
 });
 
+test("verificarDesfecho: riscoIminente <= 0 MAS um campo de limiaresDesfecho.estabilizacao fora do alvo não é estabilização", () => {
+  // Mesmo sinaisBase, mas com rigidez ainda em 5 (meta é <=2) — o
+  // paciente "zerou o risco" mas continua clinicamente fora da meta
+  // autorada. Bug real que isso corrige: vitórias declaradas com PA
+  // 18/55, SpO2 84, temperatura 40,6°C.
+  const desfecho = verificarDesfecho(
+    nmsPlantaoSexta,
+    { ...sinaisBase, riscoIminente: 0, rigidezMuscular: 5 },
+    1
+  );
+  assert.notEqual(desfecho, "estabilizacao");
+  assert.equal(desfecho, null, "jogo deveria continuar, não declarar nenhum desfecho terminal");
+});
+
 test("verificarDesfecho: turno >= turnosMaximos sem estabilizar nem morrer é tempo-esgotado", () => {
   const desfecho = verificarDesfecho(nmsPlantaoSexta, { ...sinaisBase, riscoIminente: 5 }, nmsPlantaoSexta.turnosMaximos);
+  assert.equal(desfecho, "tempo-esgotado");
+});
+
+test("verificarDesfecho: turno > turnosMaximos é tempo-esgotado MESMO que riscoIminente e os campos extras já estejam na meta (bug do lítio: vitória no turno 9 de um limite de 8)", () => {
+  const sinaisEstabilizados: SinaisVitais = {
+    ...nmsPlantaoSexta.sinaisVitaisIniciais,
+    riscoIminente: 0,
+    temperatura: 37,
+    rigidezMuscular: 0,
+    agitacaoPsicomotora: 0,
+  };
+  const desfecho = verificarDesfecho(
+    nmsPlantaoSexta,
+    sinaisEstabilizados,
+    nmsPlantaoSexta.turnosMaximos + 1
+  );
   assert.equal(desfecho, "tempo-esgotado");
 });
 
@@ -329,18 +415,17 @@ function testarCasoEmergencia(
     assert.ok(estado.turnoAtual <= caso.turnosMaximos, "deveria estabilizar dentro do prazo");
   });
 
-  test(`PLAYTHROUGH ${apelido} — a ação-armadilha (uma vez só) leva ao óbito`, () => {
+  test(`PLAYTHROUGH ${apelido} — a ação-armadilha se comporta de acordo com seu gravidadeErro`, () => {
     let estado = criarEstadoInicial(caso);
     const armadilha = acaoPorId(caso, opcoes.acaoArmadilha);
+    // Sem gravidadeErro explícito (dados legados, ainda não passados
+    // pela Fase 3 de rebalanceamento), o comportamento padrão continua
+    // sendo "fatal" — não afrouxa nenhum caso existente por omissão.
+    const gravidade = armadilha.gravidadeErro ?? "fatal";
 
-    console.log(`\n[${apelido} — caminho ruim: ${opcoes.acaoArmadilha}]`);
+    console.log(`\n[${apelido} — caminho ruim: ${opcoes.acaoArmadilha} (gravidadeErro=${gravidade})]`);
     console.log(`turno 0: riscoIminente=${estado.sinaisAtuais.riscoIminente} temp=${estado.sinaisAtuais.temperatura.toFixed(1)}`);
 
-    // A ação-armadilha é sempre repetivel:false (é uma decisão errada de
-    // uma vez só, não algo pra clicar repetidamente) — então precisa
-    // matar sozinha, num clique. Chamar de novo aqui é só uma prova de
-    // que o motor bloqueia a repetição, não uma tentativa de "ajudar" a
-    // matar o paciente.
     assert.equal(armadilha.repetivel, false, `ação-armadilha "${armadilha.id}" precisa ser repetivel:false`);
 
     estado = escolherAcao(caso, estado, armadilha);
@@ -348,10 +433,38 @@ function testarCasoEmergencia(
       `turno ${estado.turnoAtual} (${armadilha.id}): riscoIminente=${estado.sinaisAtuais.riscoIminente.toFixed(1)} temp=${estado.sinaisAtuais.temperatura.toFixed(1)} consciencia=${estado.sinaisAtuais.nivelConsciencia} desfecho=${estado.desfecho ?? "-"}`
     );
 
-    assert.equal(estado.desfecho, "obito", "a ação-armadilha precisa matar sozinha, num clique só");
+    if (gravidade === "fatal") {
+      assert.equal(estado.desfecho, "obito", "gravidadeErro 'fatal' precisa matar sozinho, num clique só");
 
-    const repetida = escolherAcao(caso, estado, armadilha);
-    assert.equal(repetida, estado, "chamar a ação-armadilha de novo depois do óbito não deveria mudar nada");
+      const repetida = escolherAcao(caso, estado, armadilha);
+      assert.equal(repetida, estado, "chamar a ação-armadilha de novo depois do óbito não deveria mudar nada");
+      return;
+    }
+
+    // "grave"/"recuperavel": o erro pesa, mas não pode ser irrecuperável
+    // — o resto da sequência boa do caso ainda precisa alcançar
+    // estabilização dentro do prazo, provando que existe uma janela real
+    // de correção (e não um segundo jeito disfarçado de matar em 1 clique).
+    assert.notEqual(estado.desfecho, "obito", `gravidadeErro '${gravidade}' não deveria matar sozinho`);
+
+    // Replaya a sequência boa até 4 vezes (ações não-repetíveis já
+    // usadas viram no-op no motor, então isso só continua reforçando
+    // com as doses repetíveis) — dá ao jogador o crédito de "manter a
+    // boa conduta até estabilizar", não só "repetir a sequência padrão
+    // uma vez só e desistir", já que o erro consumiu turno extra do
+    // orçamento normal do caso.
+    for (let repasse = 0; repasse < 4 && estado.desfecho === null; repasse++) {
+      for (const id of opcoes.sequenciaBoa) {
+        if (estado.desfecho !== null) break;
+        estado = escolherAcao(caso, estado, acaoPorId(caso, id));
+      }
+    }
+
+    assert.equal(
+      estado.desfecho,
+      "estabilizacao",
+      `gravidadeErro '${gravidade}' precisa ser recuperável — a sequência boa deveria conseguir estabilizar mesmo depois do erro`
+    );
   });
 
   test(`PLAYTHROUGH ${apelido} — não fazer nada útil (só comunicação/exames) nunca reduz o risco`, () => {
@@ -515,24 +628,33 @@ testarCasoEmergencia("intoxicação por lítio", intoxicacaoLitioDeidratacaoGrav
     "suspender-litio",
     "hidratacao-venosa-vigorosa",
     "solicitar-hemodialise-uti",
+    "lorazepam-iv",
+    "hidratacao-venosa-vigorosa",
+    "lorazepam-iv",
     "solicitar-hemodialise-uti",
-    "solicitar-hemodialise-uti",
+    "lorazepam-iv",
+    "lorazepam-iv",
   ],
   acaoArmadilha: "administrar-haloperidol-erro",
-  acoesInocuas: ["suspender-litio", "hidratacao-venosa-vigorosa", "oxigenioterapia", "solicitar-litemia-funcao-renal"],
+  // Diferente dos outros casos, exames/comunicação puros aqui são só
+  // 2 ações (solicitar-litemia-funcao-renal, explicar-familia-litio) —
+  // suspender-litio e hidratacao-venosa-vigorosa NÃO são inócuas (têm
+  // efeito real em riscoIminente), incluí-las aqui era um bug do
+  // fixture original que mascarava a inversão de hierarquia.
+  acoesInocuas: ["solicitar-litemia-funcao-renal", "explicar-familia-litio"],
 });
 
 testarCasoEmergencia("overdose de tricíclicos", overdoseTriciclicosPlantaoUrgencia, {
   sequenciaBoa: [
-    "carvao-ativado",
+    "vasopressor-noradrenalina",
     "bicarbonato-sodio",
     "bicarbonato-sodio",
     "bicarbonato-sodio",
     "bicarbonato-sodio",
     "bicarbonato-sodio",
   ],
-  acaoArmadilha: "manter-antisicotico",
-  acoesInocuas: ["suporte-oxigenio", "solucao-fisiologica", "ecg-seriado", "chamar-uti"],
+  acaoArmadilha: "manter-antipsicotico",
+  acoesInocuas: ["suporte-oxigenio", "ecg-seriado", "chamar-uti"],
 });
 
 testarCasoEmergencia("catatonia maligna", catatoniaMalignaPlantao, {
@@ -545,7 +667,40 @@ testarCasoEmergencia("catatonia maligna", catatoniaMalignaPlantao, {
     "administrar-lorazepam-iv",
   ],
   acaoArmadilha: "administrar-haloperidol-im",
-  acoesInocuas: ["oxigenioterapia-mascara", "hidratacao-e-resfriamento", "solicitar-ect-urgencia", "solicitar-exames-laboratoriais"],
+  // oxigenioterapia-mascara, hidratacao-e-resfriamento e (após esta
+  // reforma) solicitar-ect-urgencia têm efeito real em riscoIminente —
+  // incluí-las aqui era o mesmo bug do fixture de lítio (mascarava a
+  // inversão de hierarquia). Só as 2 ações de exame puro sobram como
+  // genuinamente inócuas.
+  acoesInocuas: ["solicitar-exames-laboratoriais", "exame-fisico-neurologico"],
+});
+
+testarCasoEmergencia("tempestade acatísica", tempestadeAcatisicaPs, {
+  sequenciaBoa: [
+    "suspender-antipsicotico",
+    "administrar-lorazepam",
+    "administrar-propranolol",
+    "administrar-lorazepam",
+  ],
+  acaoArmadilha: "aumentar-haloperidol",
+  acoesInocuas: ["aplicar-escala-bars", "orientar-familia"],
+});
+
+testarCasoEmergencia("distonia aguda", plantaoNoturnoDistonia, {
+  sequenciaBoa: ["administrar-biperideno", "administrar-biperideno"],
+  acaoArmadilha: "aumentar-dose-haloperidol",
+  acoesInocuas: ["exame-laboratorial-geral", "comunicacao-familia"],
+});
+
+testarCasoEmergencia("agitação psicomotora aguda", agitacaoPsicomotoraAgudaPlantaoNoturno, {
+  sequenciaBoa: [
+    "administrar-ziprasidona-im",
+    "administrar-ziprasidona-im",
+    "administrar-ziprasidona-im",
+    "administrar-ziprasidona-im",
+  ],
+  acaoArmadilha: "administrar-propranolol",
+  acoesInocuas: ["glicemia-capilar"],
 });
 
 test("estaEmAlarme: riscoIminente alto dispara alarme mesmo sem limiaresDesfecho.piora configurado", () => {

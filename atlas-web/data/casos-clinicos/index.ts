@@ -16,6 +16,13 @@ import { voJardim } from "./vo-jardim";
 import { oTeoremaDasAntenasDoSeuVanderlei } from "./o-teorema-das-antenas-do-seu-vanderlei";
 import { casoPanicoRezadeira } from "./caso-panico-rezadeira";
 import { casoBorderlineAltaFuncionalidade } from "./caso-borderline-alta-funcionalidade";
+// Arquétipo "disposição/segurança" da reforma do Simulador de Emergência
+// (Fase 8) — emergências não-hemodinâmicas (risco de suicídio,
+// psicose puerperal) usam este formato narrativo em vez do motor de
+// sinais vitais. Ver app/simulador-emergencia/page.tsx, seção
+// "Emergências comportamentais".
+import { aLigacaoDeDespedida } from "./a-ligacao-de-despedida";
+import { oBebeTrocado } from "./o-bebe-trocado";
 
 export const casosClinicos = [
   depressaoPsicoticaCotard,
@@ -31,6 +38,8 @@ export const casosClinicos = [
   oTeoremaDasAntenasDoSeuVanderlei,
   casoPanicoRezadeira,
   casoBorderlineAltaFuncionalidade,
+  aLigacaoDeDespedida,
+  oBebeTrocado,
 ];
 
 export * from "./types";

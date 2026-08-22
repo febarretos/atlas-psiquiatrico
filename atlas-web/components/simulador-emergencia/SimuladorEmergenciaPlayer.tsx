@@ -5,11 +5,12 @@ import Link from "next/link";
 
 import Badge from "../Badge";
 import MedicamentoMiniCard from "../fluxogramas/MedicamentoMiniCard";
-import MonitorFisiologico, { type PulsoAcao } from "./MonitorFisiologico";
+import MonitorCanvas, { type PulsoAcao } from "./monitorCanvas";
 
 import type {
   AcaoDisponivel,
   CasoSimuladorEmergencia,
+  HipoteseDiferencial,
   SinaisVitais,
 } from "../../data/simulador-emergencia/types";
 import { emergencias } from "../../data/emergencias";
@@ -21,6 +22,7 @@ import {
   estaEmAlarme,
   type EstadoJogo,
 } from "../../lib/motorSimuladorEmergencia";
+import { salvarEntrada } from "../../lib/historicoSimuladorEmergencia";
 
 interface Props {
   caso: CasoSimuladorEmergencia;
@@ -35,11 +37,9 @@ const SEVERIDADE_CLASSE: Record<Severidade, string> = {
 };
 
 // Faixas de referência genéricas (não específicas de um caso) só pra
-// colorir os cards de consciência/agitação/rigidez — FC/PA/temperatura/
-// SpO2/risco agora são desenhados pelo monitor Phaser (ver
-// MonitorFisiologico.tsx). A lógica de vitória/óbito de verdade está
-// inteira em lib/motorSimuladorEmergencia.ts; isto aqui é puramente
-// visual.
+// colorir os cards de consciência/agitação/rigidez. A lógica de vitória/
+// óbito de verdade está inteira em lib/motorSimuladorEmergencia.ts; isto
+// aqui é puramente visual.
 function severidadeConsciencia(v: SinaisVitais["nivelConsciencia"]): Severidade {
   if (v === "torporoso" || v === "coma") return "critico";
   if (v === "sonolento" || v === "confuso") return "alerta";
@@ -52,9 +52,9 @@ function severidadeEscala0a10(v: number): Severidade {
   return "normal";
 }
 
-// Faixas de referência genéricas (mesmo espírito das funções acima), só
-// usadas nos cards de texto de FC/PA/temperatura/SpO2 exibidos quando o
-// monitor visual (Phaser) falha ao carregar — ver MonitorFisiologico.tsx.
+// Faixas de referência genéricas (mesmo espírito das funções acima), pra
+// colorir os cards de texto de FC/PA/temperatura/SpO2 — sempre visíveis
+// ao lado do canvas (ver monitorCanvas.tsx), não só como fallback.
 function severidadeFrequenciaCardiaca(v: number): Severidade {
   if (v > 130 || v < 40) return "critico";
   if (v > 100 || v < 50) return "alerta";
@@ -161,14 +161,38 @@ export default function SimuladorEmergenciaPlayer({ caso }: Props) {
   const [toast, setToast] = useState<ToastAcao | null>(null);
   const [pulso, setPulso] = useState<PulsoAcao | null>(null);
   const [mudo, setMudo] = useState(false);
-  const [monitorFalhou, setMonitorFalhou] = useState(false);
+  // Hipótese diagnóstica é a primeira decisão do caso, antes de ver a
+  // grade de condutas — sem isso, o diagnóstico era só entregue no badge
+  // (ver linha removida abaixo) e a única habilidade psiquiátrica real do
+  // módulo (diferencial) nunca era exigida do jogador.
+  const [hipoteseEscolhidaId, setHipoteseEscolhidaId] = useState<string | null>(null);
+  const [faseConduta, setFaseConduta] = useState(false);
   const pulsoNonceRef = useRef(0);
+  const salvouHistoricoRef = useRef(false);
 
   useEffect(() => {
     if (!toast) return;
     const temporizador = setTimeout(() => setToast(null), 4000);
     return () => clearTimeout(temporizador);
   }, [toast]);
+
+  // Salva no histórico local (ver lib/historicoSimuladorEmergencia.ts)
+  // assim que o desfecho vira não-nulo — a guarda em salvouHistoricoRef
+  // evita salvar de novo em re-renders subsequentes com o mesmo desfecho
+  // (ex.: StrictMode em dev roda efeitos 2x).
+  useEffect(() => {
+    if (estado.desfecho === null || salvouHistoricoRef.current) return;
+    salvouHistoricoRef.current = true;
+
+    const hipotese = caso.hipotesesDiferenciais.find((h) => h.id === hipoteseEscolhidaId);
+    salvarEntrada({
+      casoId: caso.id,
+      desfecho: estado.desfecho,
+      turnosUsados: estado.turnoAtual,
+      acoesIncorretasCount: estado.log.filter((e) => e.foiIncorreta).length,
+      hipoteseDiagnosticaAcertou: hipotese ? hipotese.correta : null,
+    });
+  }, [estado.desfecho, estado.turnoAtual, estado.log, caso, hipoteseEscolhidaId]);
 
   const emergencia = emergencias.find((e) => e.id === caso.emergenciaBaseId);
   const sinais = estado.sinaisAtuais;
@@ -206,7 +230,12 @@ export default function SimuladorEmergenciaPlayer({ caso }: Props) {
     setEstado(criarEstadoInicial(caso));
     setToast(null);
     setPulso(null);
+    setHipoteseEscolhidaId(null);
+    setFaseConduta(false);
+    salvouHistoricoRef.current = false;
   }
+
+  const hipoteseEscolhida = caso.hipotesesDiferenciais.find((h) => h.id === hipoteseEscolhidaId);
 
   return (
     <div>
@@ -229,7 +258,9 @@ export default function SimuladorEmergenciaPlayer({ caso }: Props) {
           <Badge color={alarme ? "red" : "gray"}>
             {alarme ? "EM ALARME" : "monitorando"}
           </Badge>
-          {emergencia && <Badge color="gray">{emergencia.nome}</Badge>}
+          {/* Sem badge de diagnóstico aqui de propósito — ver
+              hipoteseEscolhidaId acima: o nome da síndrome só aparece no
+              debrief final (BlocoFisiopatologia), nunca durante a partida. */}
         </div>
 
         <div className="text-right">
@@ -254,45 +285,46 @@ export default function SimuladorEmergenciaPlayer({ caso }: Props) {
               {mudo ? "Som desligado" : "Som ligado"}
             </button>
           </div>
-          <MonitorFisiologico
+          <MonitorCanvas
             sinais={sinais}
             emAlarme={alarme}
             pulso={pulso}
             mudo={mudo}
-            onErro={() => setMonitorFalhou(true)}
+            desfecho={estado.desfecho}
           />
         </div>
 
+        {/* Todos os sinais sempre em texto, ao lado do canvas — antes só
+            apareciam quando o monitor Phaser falhava ao carregar, o que
+            deixava FC/PA/temperatura/SpO2/risco inacessíveis a leitor de
+            tela e ilegíveis em telas pequenas mesmo quando o monitor
+            funcionava normalmente (achado de auditoria de produto). */}
         <div className="grid flex-1 grid-cols-2 gap-3 self-stretch sm:grid-cols-3 lg:grid-cols-1">
-          {monitorFalhou && (
-            <>
-              <VitalCard
-                label="Freq. cardíaca"
-                valor={`${sinais.frequenciaCardiaca.toFixed(0)} bpm`}
-                severidade={severidadeFrequenciaCardiaca(sinais.frequenciaCardiaca)}
-              />
-              <VitalCard
-                label="Pressão arterial"
-                valor={`${sinais.pressaoArterial.sistolica.toFixed(0)}/${sinais.pressaoArterial.diastolica.toFixed(0)}`}
-                severidade={severidadePressaoSistolica(sinais.pressaoArterial.sistolica)}
-              />
-              <VitalCard
-                label="Temperatura"
-                valor={`${sinais.temperatura.toFixed(1)}°C`}
-                severidade={severidadeTemperatura(sinais.temperatura)}
-              />
-              <VitalCard
-                label="Saturação O₂"
-                valor={`${sinais.saturacaoO2.toFixed(0)}%`}
-                severidade={severidadeSaturacaoO2(sinais.saturacaoO2)}
-              />
-              <VitalCard
-                label="Risco iminente"
-                valor={`${sinais.riscoIminente.toFixed(0)}/10`}
-                severidade={severidadeEscala0a10(sinais.riscoIminente)}
-              />
-            </>
-          )}
+          <VitalCard
+            label="Freq. cardíaca"
+            valor={`${sinais.frequenciaCardiaca.toFixed(0)} bpm`}
+            severidade={severidadeFrequenciaCardiaca(sinais.frequenciaCardiaca)}
+          />
+          <VitalCard
+            label="Pressão arterial"
+            valor={`${sinais.pressaoArterial.sistolica.toFixed(0)}/${sinais.pressaoArterial.diastolica.toFixed(0)}`}
+            severidade={severidadePressaoSistolica(sinais.pressaoArterial.sistolica)}
+          />
+          <VitalCard
+            label="Temperatura"
+            valor={`${sinais.temperatura.toFixed(1)}°C`}
+            severidade={severidadeTemperatura(sinais.temperatura)}
+          />
+          <VitalCard
+            label="Saturação O₂"
+            valor={`${sinais.saturacaoO2.toFixed(0)}%`}
+            severidade={severidadeSaturacaoO2(sinais.saturacaoO2)}
+          />
+          <VitalCard
+            label="Risco iminente"
+            valor={`${sinais.riscoIminente.toFixed(0)}/10`}
+            severidade={severidadeEscala0a10(sinais.riscoIminente)}
+          />
           <VitalCard
             label="Consciência"
             valor={sinais.nivelConsciencia}
@@ -310,124 +342,241 @@ export default function SimuladorEmergenciaPlayer({ caso }: Props) {
               severidade={severidadeEscala0a10(sinais.rigidezMuscular)}
             />
           )}
+          {sinais.parametrosClinicos &&
+            Object.entries(sinais.parametrosClinicos).map(([chave, parametro]) => (
+              <VitalCard
+                key={chave}
+                label={parametro.label}
+                valor={`${parametro.valor.toFixed(parametro.casasDecimais ?? 0)} ${parametro.unidade}`}
+                severidade="normal"
+              />
+            ))}
         </div>
       </div>
 
-      {toast && (
-        <div className="mb-6 rounded-lg border border-accent-border bg-accent-soft p-4">
-          <div className="text-xs font-semibold uppercase tracking-wider text-accent">
-            {toast.acaoLabel}
-          </div>
-          {toast.mudancas.length > 0 ? (
-            <p className="mt-1.5 text-sm text-accent">{toast.mudancas.join(" · ")}</p>
-          ) : (
-            <p className="mt-1.5 text-sm text-accent">Sem mudança perceptível nos sinais vitais neste turno.</p>
-          )}
-        </div>
-      )}
-
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start">
-        <div>
-          {!jogoAcabou ? (
-            <div className="rounded-xl border border-rule bg-panel p-6">
-              <div className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-3">
-                Conduta
+      {!faseConduta ? (
+        <TelaHipotese
+          hipoteses={caso.hipotesesDiferenciais}
+          hipoteseEscolhidaId={hipoteseEscolhidaId}
+          onEscolher={setHipoteseEscolhidaId}
+          onContinuar={() => setFaseConduta(true)}
+        />
+      ) : (
+        <>
+          {toast && (
+            <div className="mb-6 rounded-lg border border-accent-border bg-accent-soft p-4">
+              <div className="text-xs font-semibold uppercase tracking-wider text-accent">
+                {toast.acaoLabel}
               </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                {caso.acoesDisponiveis.map((acao) => {
-                  const vezesUsada = contagemPorAcao.get(acao.id) ?? 0;
-                  const jaUsada = estado.acoesJaUsadas.has(acao.id);
-                  const bloqueada = jaUsada && !acao.repetivel;
-
-                  return (
-                    <button
-                      key={acao.id}
-                      type="button"
-                      disabled={bloqueada}
-                      onClick={() => jogar(acao)}
-                      className={`rounded-xl border p-4 text-left transition-colors ${
-                        bloqueada
-                          ? "cursor-not-allowed border-rule bg-hover-warm opacity-50"
-                          : "border-rule bg-hover-warm hover:border-accent hover:bg-accent-soft"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="font-semibold text-ink">
-                          {acao.label}
-                          {acao.repetivel && vezesUsada > 0 && (
-                            <span className="ml-1.5 font-normal text-accent">
-                              — {vezesUsada + 1}ª dose
-                            </span>
-                          )}
-                        </span>
-                        {acao.custoTempo > 0 && !bloqueada && (
-                          <span className="whitespace-nowrap text-xs text-ink-3">
-                            +{acao.custoTempo} {acao.custoTempo === 1 ? "turno" : "turnos"}
-                          </span>
-                        )}
-                      </div>
-                      <div className="mt-2 flex flex-wrap items-center gap-2">
-                        <Badge color="gray">{CATEGORIA_LABEL[acao.categoria]}</Badge>
-                        {bloqueada && <Badge color="green">✓ já feito</Badge>}
-                      </div>
-                      {acao.condicaoDeUso && !bloqueada && (
-                        <p className="mt-2 text-xs text-ink-3">{acao.condicaoDeUso}</p>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+              {toast.mudancas.length > 0 ? (
+                <p className="mt-1.5 text-sm text-accent">{toast.mudancas.join(" · ")}</p>
+              ) : (
+                <p className="mt-1.5 text-sm text-accent">Sem mudança perceptível nos sinais vitais neste turno.</p>
+              )}
             </div>
-          ) : (
-            <TelaDesfecho caso={caso} estado={estado} emergenciaNome={emergencia?.nome} />
           )}
 
-          {jogoAcabou && (
-            <div className="mt-6">
+          <div className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start">
+            <div>
+              {!jogoAcabou ? (
+                <div className="rounded-xl border border-rule bg-panel p-6">
+                  <div className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-3">
+                    Conduta
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {caso.acoesDisponiveis.map((acao) => {
+                      const vezesUsada = contagemPorAcao.get(acao.id) ?? 0;
+                      const jaUsada = estado.acoesJaUsadas.has(acao.id);
+                      const bloqueada = jaUsada && !acao.repetivel;
+                      // condicaoDeUso de ações-armadilha (com riscoSeIncorreta)
+                      // NÃO aparece antes do clique — antes disso, o texto
+                      // entregava a resposta ("é a conduta ERRADA numa NMS")
+                      // e a única decisão do jogo virava leitura de rótulo, não
+                      // raciocínio clínico. A explicação aparece só depois, na
+                      // linha do tempo (ver abaixo).
+                      const mostrarCondicaoDeUso = acao.condicaoDeUso && !bloqueada && !acao.riscoSeIncorreta;
+
+                      return (
+                        <button
+                          key={acao.id}
+                          type="button"
+                          disabled={bloqueada}
+                          onClick={() => jogar(acao)}
+                          className={`rounded-xl border p-4 text-left transition-colors ${
+                            bloqueada
+                              ? "cursor-not-allowed border-rule bg-hover-warm opacity-50"
+                              : "border-rule bg-hover-warm hover:border-accent hover:bg-accent-soft"
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="font-semibold text-ink">
+                              {acao.label}
+                              {acao.repetivel && vezesUsada > 0 && (
+                                <span className="ml-1.5 font-normal text-accent">
+                                  — {vezesUsada + 1}ª dose
+                                </span>
+                              )}
+                            </span>
+                            {acao.custoTempo > 0 && !bloqueada && (
+                              <span className="whitespace-nowrap text-xs text-ink-3">
+                                +{acao.custoTempo} {acao.custoTempo === 1 ? "turno" : "turnos"}
+                              </span>
+                            )}
+                          </div>
+                          <div className="mt-2 flex flex-wrap items-center gap-2">
+                            <Badge color="gray">{CATEGORIA_LABEL[acao.categoria]}</Badge>
+                            {bloqueada && <Badge color="green">✓ já feito</Badge>}
+                          </div>
+                          {mostrarCondicaoDeUso && (
+                            <p className="mt-2 text-xs text-ink-3">{acao.condicaoDeUso}</p>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <TelaDesfecho
+                  caso={caso}
+                  estado={estado}
+                  emergenciaNome={emergencia?.nome}
+                  hipoteseEscolhida={hipoteseEscolhida}
+                />
+              )}
+
+              {jogoAcabou && (
+                <div className="mt-6">
+                  <button
+                    type="button"
+                    onClick={reiniciar}
+                    className="rounded-lg border border-rule bg-paper px-4 py-2 text-sm font-medium text-ink-2 transition-colors hover:border-accent hover:text-accent"
+                  >
+                    ↺ Jogar de novo
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="rounded-xl border border-rule bg-panel p-5 lg:sticky lg:top-4">
+              <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-3">
+                Linha do tempo
+              </div>
+
+              {estado.log.length === 0 ? (
+                <p className="text-sm text-ink-3">Nenhuma conduta ainda — as ações que você tomar aparecem aqui, em ordem.</p>
+              ) : (
+                <ol className="max-h-[32rem] space-y-2 overflow-y-auto">
+                  {estado.log.map((entrada, index) => {
+                    // Pra ações-armadilha, a explicação do erro (o antigo
+                    // condicaoDeUso "é a conduta ERRADA...") só aparece AQUI,
+                    // depois do clique — não mais no botão, antes da escolha.
+                    const acaoOriginal = entrada.foiIncorreta
+                      ? caso.acoesDisponiveis.find((a) => a.id === entrada.acaoId)
+                      : undefined;
+
+                    return (
+                      <li
+                        key={index}
+                        className={`rounded-lg border px-3 py-2 text-sm ${
+                          entrada.foiIncorreta
+                            ? "border-alert-border bg-alert-bg text-alert"
+                            : "border-rule bg-paper text-ink-2"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-medium">Turno {entrada.turno}</span>
+                          {entrada.foiIncorreta && <Badge color="red">inadequada</Badge>}
+                        </div>
+                        <p className="mt-1">{entrada.acaoLabel}</p>
+                        {entrada.resultadoTexto && (
+                          <p className="mt-1.5 text-xs italic text-ink-2">{entrada.resultadoTexto}</p>
+                        )}
+                        {acaoOriginal?.condicaoDeUso && (
+                          <p className="mt-1.5 text-xs">{acaoOriginal.condicaoDeUso}</p>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function TelaHipotese({
+  hipoteses,
+  hipoteseEscolhidaId,
+  onEscolher,
+  onContinuar,
+}: {
+  hipoteses: HipoteseDiferencial[];
+  hipoteseEscolhidaId: string | null;
+  onEscolher: (id: string) => void;
+  onContinuar: () => void;
+}) {
+  const respondida = hipoteseEscolhidaId !== null;
+  const escolhida = hipoteses.find((h) => h.id === hipoteseEscolhidaId);
+
+  return (
+    <div className="mb-6 rounded-xl border border-rule bg-panel p-6">
+      <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-accent">
+        Antes de agir
+      </div>
+      <h3 className="mb-4 text-lg font-semibold text-ink">
+        Com a história e os sinais vitais acima, qual é a sua hipótese diagnóstica?
+      </h3>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        {hipoteses.map((hipotese) => {
+          const selecionada = hipotese.id === hipoteseEscolhidaId;
+          const mostrarCorreta = respondida && hipotese.correta;
+          const mostrarErradaSelecionada = respondida && selecionada && !hipotese.correta;
+
+          return (
+            <div key={hipotese.id}>
               <button
                 type="button"
-                onClick={reiniciar}
-                className="rounded-lg border border-rule bg-paper px-4 py-2 text-sm font-medium text-ink-2 transition-colors hover:border-accent hover:text-accent"
+                disabled={respondida}
+                onClick={() => onEscolher(hipotese.id)}
+                className={`w-full rounded-lg border p-4 text-left transition-colors ${
+                  mostrarCorreta
+                    ? "border-ok bg-ok-bg text-ok"
+                    : mostrarErradaSelecionada
+                      ? "border-alert bg-alert-bg text-alert"
+                      : respondida
+                        ? "border-rule bg-paper text-ink-2"
+                        : "border-rule bg-paper text-ink-2 hover:border-accent"
+                }`}
               >
-                ↺ Jogar de novo
+                <span className="font-medium">{hipotese.label}</span>
               </button>
+              {respondida && (mostrarCorreta || selecionada) && (
+                <p className="mt-2 px-1 text-sm leading-6 text-ink-2">{hipotese.porque}</p>
+              )}
             </div>
-          )}
-        </div>
-
-        <div className="rounded-xl border border-rule bg-panel p-5 lg:sticky lg:top-4">
-          <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-3">
-            Linha do tempo
-          </div>
-
-          {estado.log.length === 0 ? (
-            <p className="text-sm text-ink-3">Nenhuma conduta ainda — as ações que você tomar aparecem aqui, em ordem.</p>
-          ) : (
-            <ol className="max-h-[32rem] space-y-2 overflow-y-auto">
-              {estado.log.map((entrada, index) => (
-                <li
-                  key={index}
-                  className={`rounded-lg border px-3 py-2 text-sm ${
-                    entrada.foiIncorreta
-                      ? "border-alert-border bg-alert-bg text-alert"
-                      : "border-rule bg-paper text-ink-2"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium">Turno {entrada.turno}</span>
-                    {entrada.foiIncorreta && <Badge color="red">inadequada</Badge>}
-                  </div>
-                  <p className="mt-1">{entrada.acaoLabel}</p>
-                  {entrada.resultadoTexto && (
-                    <p className="mt-1.5 text-xs italic text-ink-2">{entrada.resultadoTexto}</p>
-                  )}
-                </li>
-              ))}
-            </ol>
-          )}
-        </div>
+          );
+        })}
       </div>
+
+      {respondida && (
+        <div className="mt-6 flex items-center gap-3">
+          <Badge color={escolhida?.correta ? "green" : "red"}>
+            {escolhida?.correta ? "Hipótese compatível com o quadro" : "Hipótese a rever"}
+          </Badge>
+          <button
+            type="button"
+            onClick={onContinuar}
+            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+          >
+            Seguir para a conduta →
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -436,10 +585,12 @@ function TelaDesfecho({
   caso,
   estado,
   emergenciaNome,
+  hipoteseEscolhida,
 }: {
   caso: CasoSimuladorEmergencia;
   estado: EstadoJogo;
   emergenciaNome: string | undefined;
+  hipoteseEscolhida: HipoteseDiferencial | undefined;
 }) {
   const emergencia = emergencias.find((e) => e.id === caso.emergenciaBaseId);
   const desfecho = estado.desfecho;
@@ -475,7 +626,11 @@ function TelaDesfecho({
           )}
         </p>
 
-        <BlocoFisiopatologia emergencia={emergencia} emergenciaNome={emergenciaNome} />
+        <BlocoFisiopatologia
+          emergencia={emergencia}
+          emergenciaNome={emergenciaNome}
+          hipoteseEscolhida={hipoteseEscolhida}
+        />
         <BlocoCondutas titulo="Condutas que ajudaram" acoes={acoesCorretasTomadas} tomBom />
         {acoesIncorretasTomadas.length > 0 && (
           <BlocoCondutas
@@ -505,7 +660,11 @@ function TelaDesfecho({
           : "O quadro não chegou a se estabilizar dentro do prazo simulado. Veja abaixo o que teria acelerado a resposta."}
       </p>
 
-      <BlocoFisiopatologia emergencia={emergencia} emergenciaNome={emergenciaNome} />
+      <BlocoFisiopatologia
+        emergencia={emergencia}
+        emergenciaNome={emergenciaNome}
+        hipoteseEscolhida={hipoteseEscolhida}
+      />
 
       {acoesIncorretasTomadas.length > 0 && (
         <BlocoCondutas
@@ -546,12 +705,23 @@ function TelaDesfecho({
 function BlocoFisiopatologia({
   emergencia,
   emergenciaNome,
+  hipoteseEscolhida,
 }: {
   emergencia: ReturnType<typeof emergencias.find>;
   emergenciaNome: string | undefined;
+  hipoteseEscolhida: HipoteseDiferencial | undefined;
 }) {
   return (
     <div className="mt-6 border-t border-ink/10 pt-6">
+      {hipoteseEscolhida && (
+        <p className="mb-4 text-sm leading-6 text-ink-2">
+          Sua hipótese inicial foi <strong className="text-ink">{hipoteseEscolhida.label}</strong>
+          {hipoteseEscolhida.correta
+            ? " — compatível com o quadro."
+            : " — não era a hipótese mais compatível com este quadro; veja abaixo."}
+        </p>
+      )}
+
       <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-2">
         A fisiopatologia por trás do caso
       </div>

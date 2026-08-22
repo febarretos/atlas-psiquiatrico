@@ -7,6 +7,13 @@ const pressaoArterialSchema = z.object({
 
 const nivelConscienciaSchema = z.enum(["alerta", "sonolento", "confuso", "torporoso", "coma"]);
 
+const parametroClinicoSchema = z.object({
+  label: z.string().min(1),
+  valor: z.number(),
+  unidade: z.string().min(1),
+  casasDecimais: z.number().int().min(0).max(3).optional(),
+});
+
 const sinaisVitaisSchema = z.object({
   frequenciaCardiaca: z.number().min(0).max(300),
   pressaoArterial: pressaoArterialSchema,
@@ -16,6 +23,7 @@ const sinaisVitaisSchema = z.object({
   agitacaoPsicomotora: z.number().min(0).max(10),
   rigidezMuscular: z.number().min(0).max(10).optional(),
   riscoIminente: z.number().min(0).max(10),
+  parametrosClinicos: z.record(z.string(), parametroClinicoSchema).optional(),
 });
 
 // Delta aditivo (nunca valor absoluto) — usado em efeitoPorTurno/
@@ -36,6 +44,7 @@ const efeitoSinaisVitaisSchema = z.object({
   agitacaoPsicomotora: z.number().optional(),
   rigidezMuscular: z.number().optional(),
   riscoIminente: z.number().optional(),
+  parametrosClinicos: z.record(z.string(), z.number()).optional(),
 });
 
 // Mesma forma de efeitoSinaisVitaisSchema, MAS com nivelConsciencia —
@@ -48,6 +57,13 @@ const limiarSinaisVitaisSchema = efeitoSinaisVitaisSchema.extend({
 const regraEvolucaoSchema = z.object({
   condicao: z.string().min(1),
   efeitoPorTurno: efeitoSinaisVitaisSchema,
+});
+
+const hipoteseDiferencialSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  correta: z.boolean(),
+  porque: z.string().min(1),
 });
 
 const acaoDisponivelSchema = z.object({
@@ -64,6 +80,23 @@ const acaoDisponivelSchema = z.object({
   // data/simulador-emergencia/types.ts. Um caso que omite isso é
   // rejeitado na validação, não silenciosamente tratado como false.
   repetivel: z.boolean(),
+  // Marca a conduta etiológica-âncora do caso (ex.: "suspender o agente
+  // causador") — isenta do teto de suporte/comunicação abaixo, mas
+  // sujeita à checagem de magnitude mínima (superRefine): precisa valer
+  // pelo menos tanto quanto qualquer adjuvante repetível isolado, senão
+  // o adjuvante domina a estratégia ótima. Ver types.ts.
+  acaoAncora: z.boolean().optional(),
+  // Ver semântica completa em types.ts. Obrigatório junto de
+  // riscoSeIncorreta (checado abaixo).
+  gravidadeErro: z.enum(["recuperavel", "grave", "fatal"]).optional(),
+  // Marca uma ação de exame/comunicação sem efeito em sinais vitais como
+  // genuinamente decisiva (revela informação que muda a conduta) — isenta
+  // do teto de custoTempo pra ações puramente informativas (superRefine
+  // abaixo). Ver types.ts / Fase 4 (parâmetro clínico revelado).
+  definePlano: z.boolean().optional(),
+  // Chave de sinaisVitaisIniciais.parametrosClinicos revelada por esta
+  // ação — ver types.ts.
+  parametroClinicoRevelado: z.string().min(1).optional(),
 });
 
 // Campos numéricos "simples" de EfeitoSinaisVitais — pressaoArterial fica
@@ -102,12 +135,17 @@ export const casoSimuladorEmergenciaGeradoSchema = z
   .object({
     id: z.string().min(1),
     emergenciaBaseId: z.string().min(1),
+    // Único arquétipo que este gerador produz — casos de disposição/
+    // segurança (ex.: risco de suicídio agudo) são autorados à mão como
+    // CasoClinico, fora deste schema.
+    arquetipo: z.literal("vitais"),
     nomeAnedotico: z.string().min(1),
     historiaClinica: z.string().min(1),
     sinaisVitaisIniciais: sinaisVitaisSchema,
     regrasDeEvolucaoNatural: z.array(regraEvolucaoSchema).min(1),
     acoesDisponiveis: z.array(acaoDisponivelSchema).min(3),
     turnosMaximos: z.number().int().min(1),
+    hipotesesDiferenciais: z.array(hipoteseDiferencialSchema).min(3),
     limiaresDesfecho: z.object({
       estabilizacao: limiarSinaisVitaisSchema,
       obito: limiarSinaisVitaisSchema,
@@ -176,23 +214,108 @@ export const casoSimuladorEmergenciaGeradoSchema = z
           path: ["acoesDisponiveis", index],
         });
       }
+
+      // gravidadeErro obrigatório junto de riscoSeIncorreta (ver
+      // types.ts) — sem isso toda ação-armadilha herda "fatal" por
+      // omissão, que é exatamente o padrão que tornava o jogo um teste
+      // de leitura de rótulo (achado de auditoria de produto).
+      if (acao.riscoSeIncorreta && !acao.gravidadeErro) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Ação "${acao.id}" tem riscoSeIncorreta mas não define gravidadeErro ("recuperavel"|"grave"|"fatal") — obrigatório calibrar conscientemente o quão punitivo o erro é.`,
+          path: ["acoesDisponiveis", index],
+        });
+      }
+      if (acao.gravidadeErro && !acao.riscoSeIncorreta) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Ação "${acao.id}" define gravidadeErro sem riscoSeIncorreta — o campo só faz sentido em ações incorretas.`,
+          path: ["acoesDisponiveis", index],
+        });
+      }
+
+      // Ação de exame/comunicação sem efeito em sinais vitais custando
+      // tempo caro é estritamente dominada (consome turnos, a doença
+      // evolui, e não devolve nada mecanicamente) — bug real que já
+      // aconteceu: pedir o ECG que define a conduta na overdose de
+      // tricíclicos, ou acionar a UTI na síndrome serotoninérgica,
+      // convertia vitória em tempo-esgotado/óbito. definePlano:true é a
+      // válvula de escape pra ações que de fato revelam informação
+      // decisiva (ver Fase 4 — parametroClinicoRevelado).
+      if (
+        (acao.categoria === "exame" || acao.categoria === "comunicacao") &&
+        semEfeitoNosSinais &&
+        acao.custoTempo >= 2 &&
+        !acao.definePlano
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Ação "${acao.id}" (exame/comunicação sem efeito em sinais vitais) custa ${acao.custoTempo} turnos sem estar marcada definePlano:true — pode transformar uma vitória em tempo-esgotado ou óbito sem o jogador ganhar nada em troca. Marque definePlano:true se ela revela informação clinicamente decisiva, ou reduza custoTempo para 0-1.`,
+          path: ["acoesDisponiveis", index],
+        });
+      }
     });
 
-    // Auditoria de magnitude (Tarefa 2): ações de suporte/comunicação
-    // isoladas (não medicação, não investigação) não podem, somadas,
-    // valer mais que ~40% do riscoIminente inicial — senão dá pra
+    // Checagem de âncora (substitui o teto cego de 40% pra essa ação
+    // específica): a conduta etiológica-central do caso precisa ter
+    // efeito negativo real, e valer pelo menos tanto quanto qualquer
+    // adjuvante repetível isolado — senão o adjuvante (evidência
+    // tipicamente mais fraca) domina a estratégia ótima. Bug real que
+    // isso corrige: dantroleno/ciproeptadina repetíveis valendo 3x mais
+    // que suspender o antipsicótico/serotoninérgico causador.
+    const acoesAncora = caso.acoesDisponiveis.filter((a) => a.acaoAncora);
+    acoesAncora.forEach((ancora) => {
+      const indexAncora = caso.acoesDisponiveis.indexOf(ancora);
+      const efeitoAncora = ancora.efeitoImediato.riscoIminente ?? 0;
+      if (efeitoAncora >= 0) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Ação-âncora "${ancora.id}" precisa ter efeitoImediato.riscoIminente negativo — ela representa a conduta etiológica central do caso, não pode ter efeito líquido nulo ou positivo.`,
+          path: ["acoesDisponiveis", indexAncora],
+        });
+        return;
+      }
+
+      const magnitudeAncora = Math.abs(efeitoAncora);
+      const adjuvantesRepetiveis = caso.acoesDisponiveis.filter(
+        (a) => a.id !== ancora.id && a.repetivel && (a.efeitoImediato.riscoIminente ?? 0) < 0
+      );
+      for (const adjuvante of adjuvantesRepetiveis) {
+        const magnitudeAdjuvante = Math.abs(adjuvante.efeitoImediato.riscoIminente ?? 0);
+        if (magnitudeAdjuvante > magnitudeAncora) {
+          ctx.addIssue({
+            code: "custom",
+            message: `Ação-âncora "${ancora.id}" (magnitude ${magnitudeAncora}) vale menos que o adjuvante repetível "${adjuvante.id}" (magnitude ${magnitudeAdjuvante}) — a conduta etiológica central precisa valer pelo menos tanto quanto qualquer adjuvante clicável várias vezes, senão o adjuvante domina a estratégia ótima.`,
+            path: ["acoesDisponiveis", indexAncora],
+          });
+        }
+      }
+    });
+
+    // Auditoria de magnitude (Tarefa 2, revisada na reforma): ações de
+    // suporte/comunicação isoladas SEM acaoAncora não podem, somadas,
+    // valer mais que ~50% do riscoIminente inicial — senão dá pra
     // "vencer" só com medidas de ambiente/conversa, sem nenhuma conduta
-    // médica real. Cada ação de suporte/comunicação só entra nessa soma
-    // uma vez (repetivel:false é exigido para essas categorias em
-    // outro ponto da autoria, mas a soma aqui já assume uso único).
+    // médica real. Ações marcadas acaoAncora ficam de fora dessa soma
+    // (são validadas à parte, acima) — o teto de 40% original forçava
+    // até a ação etiológica-âncora legítima (categoria "suporte", ex.:
+    // "suspender o lítio") a ficar artificialmente fraca.
     const somaSuporteComunicacao = caso.acoesDisponiveis
-      .filter((a) => a.categoria === "suporte" || a.categoria === "comunicacao")
+      .filter((a) => (a.categoria === "suporte" || a.categoria === "comunicacao") && !a.acaoAncora)
       .reduce((soma, a) => soma + Math.min(0, a.efeitoImediato.riscoIminente ?? 0), 0);
-    const limiteSuporte = -0.4 * caso.sinaisVitaisIniciais.riscoIminente;
+    const limiteSuporte = -0.5 * caso.sinaisVitaisIniciais.riscoIminente;
     if (somaSuporteComunicacao < limiteSuporte) {
       ctx.addIssue({
         code: "custom",
-        message: `Ações de suporte/comunicação somam ${somaSuporteComunicacao} de riscoIminente, mais que ~40% do risco inicial (${caso.sinaisVitaisIniciais.riscoIminente}) — dá pra estabilizar só com medidas de ambiente/conversa, sem nenhuma medicação ou investigação real. Reduza o efeito dessas ações ou mova parte do trabalho pra uma ação de medicacao.`,
+        message: `Ações de suporte/comunicação (sem acaoAncora) somam ${somaSuporteComunicacao} de riscoIminente, mais que ~50% do risco inicial (${caso.sinaisVitaisIniciais.riscoIminente}) — dá pra estabilizar só com medidas de ambiente/conversa, sem nenhuma medicação ou investigação real. Reduza o efeito dessas ações, mova parte do trabalho pra uma ação de medicacao, ou marque a ação etiológica como acaoAncora se for o caso.`,
+      });
+    }
+
+    const hipotesesCorretas = caso.hipotesesDiferenciais.filter((h) => h.correta);
+    if (hipotesesCorretas.length !== 1) {
+      ctx.addIssue({
+        code: "custom",
+        message: `hipotesesDiferenciais precisa ter exatamente 1 opção com correta:true (encontrado: ${hipotesesCorretas.length}).`,
       });
     }
 

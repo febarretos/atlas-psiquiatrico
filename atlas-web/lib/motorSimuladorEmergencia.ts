@@ -16,13 +16,18 @@ import type {
 //   limiaresDesfecho.obito atinge seu valor (direção inferida comparando
 //   o limiar com sinaisVitaisIniciais — ver campoNumericoAtingido). É OR:
 //   várias formas independentes de o caso terminar mal.
-// - ESTABILIZAÇÃO: só riscoIminente <= 0. Os campos extras de
-//   limiaresDesfecho.estabilizacao são tratados como informativos (pra
-//   mostrar na tela de resultado o que "voltou ao normal"), não como
-//   condição adicional obrigatória — isso evita que uma combinação de
-//   limiares mal calibrada pelo gerador torne a vitória inalcançável.
+// - ESTABILIZAÇÃO: riscoIminente <= 0 E todo campo especificado em
+//   limiaresDesfecho.estabilizacao atingido (ver avaliarCampos, direção
+//   "baixo" — o caso define pra onde cada sinal precisa voltar). Campos
+//   omitidos pelo autor não são exigidos. É condição obrigatória, não
+//   mais só informativa — a validação de autoria (Fase 2,
+//   simuladorEmergenciaGeradoSchema.ts) é responsável por garantir que a
+//   combinação de metas seja alcançável dentro de turnosMaximos.
 // - TEMPO ESGOTADO: turnoAtual >= turnosMaximos sem ter estabilizado nem
-//   morrido — terceiro desfecho, ruim mas distinto de óbito.
+//   morrido, OU turnoAtual > turnosMaximos mesmo que riscoIminente já
+//   tenha zerado nesse turno (a ação que fechou o caso não pode ter
+//   custado tempo além do prazo) — terceiro desfecho, ruim mas distinto
+//   de óbito.
 // - NÍVEL DE CONSCIÊNCIA: campo DERIVADO (ver calcularNivelConsciencia),
 //   não mais algo que ações definem via efeitoImediato/riscoSeIncorreta —
 //   evita o paciente "travar" num nível que só piora (ou só melhora) por
@@ -69,11 +74,25 @@ export function calcularNivelConsciencia(sinais: SinaisVitais): SinaisVitais["ni
     severidadeHipoxia * 0.2 +
     rigidez * 0.15;
 
-  if (escore >= 8) return "coma";
-  if (escore >= 6) return "torporoso";
-  if (escore >= 4) return "confuso";
-  if (escore >= 2) return "sonolento";
-  return "alerta";
+  let nivel: SinaisVitais["nivelConsciencia"];
+  if (escore >= 8) nivel = "coma";
+  else if (escore >= 6) nivel = "torporoso";
+  else if (escore >= 4) nivel = "confuso";
+  else if (escore >= 2) nivel = "sonolento";
+  else nivel = "alerta";
+
+  // Override: a fórmula acima não usa agitacaoPsicomotora (não tem
+  // relação fisiológica direta com REBAIXAMENTO de consciência), mas
+  // agitação alta É incompatível com "sonolento" — delirium hiperativo
+  // (ex.: delirium tremens, síndrome serotoninérgica) é confuso e
+  // agitado, nunca sedado. Sem isso, um paciente com agitação 7-8/10
+  // podia aparecer como "sonolento" na tela, contradizendo a própria
+  // história clínica do caso.
+  if (nivel === "sonolento" && sinais.agitacaoPsicomotora >= 6) {
+    nivel = "confuso";
+  }
+
+  return nivel;
 }
 
 // Aplica um efeito a um estado de sinais vitais sem mutar o original.
@@ -116,6 +135,14 @@ export function aplicarEfeito(atual: SinaisVitais, efeito: EfeitoSinaisVitais): 
   if (efeito.riscoIminente !== undefined) {
     proximo.riscoIminente = clamp(atual.riscoIminente + efeito.riscoIminente, 0, 10);
   }
+  if (efeito.parametrosClinicos && atual.parametrosClinicos) {
+    proximo.parametrosClinicos = { ...atual.parametrosClinicos };
+    for (const [chave, delta] of Object.entries(efeito.parametrosClinicos)) {
+      const atual2 = proximo.parametrosClinicos[chave];
+      if (!atual2) continue; // chave sem correspondência em sinaisVitaisIniciais — ignorada, não é erro de autoria aqui (validado no schema)
+      proximo.parametrosClinicos[chave] = { ...atual2, valor: atual2.valor + delta };
+    }
+  }
 
   proximo.nivelConsciencia = calcularNivelConsciencia(proximo);
 
@@ -147,11 +174,18 @@ export function aplicarEvolucaoNatural(
   return resultado;
 }
 
+// Tolerância pra erro de ponto flutuante acumulado por somas repetidas
+// de deltas decimais (ex.: -1.3 três vezes) — sem isso, um valor que
+// deveria ser exatamente 37.5 podia chegar como 37.500000000000014 e
+// falhar um "<=" por um resíduo invisível ao jogador, negando uma
+// estabilização que de fato foi alcançada.
+const EPSILON = 1e-9;
+
 // Direção de "atingiu o limiar" inferida comparando o valor do limiar
 // com o valor inicial do caso: limiar acima do inicial => atingir é
 // subir até lá (ou além); limiar abaixo => atingir é descer até lá.
 function campoNumericoAtingido(atual: number, inicial: number, limiar: number): boolean {
-  return limiar >= inicial ? atual >= limiar : atual <= limiar;
+  return limiar >= inicial ? atual >= limiar - EPSILON : atual <= limiar + EPSILON;
 }
 
 interface CampoAvaliado {
@@ -223,7 +257,27 @@ export function verificarDesfecho(
   const camposObito = avaliarCampos(atual, inicial, caso.limiaresDesfecho.obito, "cima");
   if (camposObito.some((c) => c.atingiu)) return "obito";
 
-  if (atual.riscoIminente <= 0) return "estabilizacao";
+  // Checado ANTES de estabilização: uma ação cujo custoTempo empurra
+  // turnoAtual pra além do prazo não pode "ganhar de última hora" só
+  // porque riscoIminente também zerou nesse mesmo turno — bug real que
+  // já aconteceu (ex.: hemodiálise no turno 9 de um limite de 8).
+  if (turnoAtual > caso.turnosMaximos) return "tempo-esgotado";
+
+  // Estabilização exige riscoIminente <= 0 E, quando o caso especificar
+  // metas em limiaresDesfecho.estabilizacao, que TODAS elas tenham sido
+  // atingidas — não é mais só riscoIminente. Sem isso, "estabilizado"
+  // podia ser declarado com o paciente clinicamente moribundo (PA
+  // 18/55, SpO2 84, temperatura 40,6°C), porque as metas autoradas por
+  // caso eram tratadas como só informativas.
+  if (atual.riscoIminente <= 0) {
+    const camposEstabilizacao = avaliarCampos(
+      atual,
+      inicial,
+      caso.limiaresDesfecho.estabilizacao,
+      "baixo"
+    );
+    if (camposEstabilizacao.every((c) => c.atingiu)) return "estabilizacao";
+  }
 
   if (turnoAtual >= caso.turnosMaximos) return "tempo-esgotado";
 
@@ -259,6 +313,13 @@ export interface EntradaLog {
   acaoId: string;
   acaoLabel: string;
   foiIncorreta: boolean;
+  // Sinais logo após a evolução natural da doença (progressão do
+  // custoTempo decorrido), ANTES do efeito da ação em si — permite à UI
+  // mostrar "o quadro evoluiu" e "sua conduta" como dois deltas
+  // separados, em vez de um único delta misturado (bug de produto: uma
+  // conduta correta podia aparecer com pulso vermelho só porque a
+  // doença continuou progredindo no mesmo turno).
+  sinaisAposEvolucaoNatural: SinaisVitais;
   sinaisAposAcao: SinaisVitais;
   resultadoTexto?: string;
 }
@@ -316,13 +377,13 @@ export function escolherAcao(
 
   const turnosDecorridos = Math.max(0, acao.custoTempo);
 
-  let sinais = aplicarEvolucaoNatural(
+  const sinaisAposEvolucaoNatural = aplicarEvolucaoNatural(
     estado.sinaisAtuais,
     caso.regrasDeEvolucaoNatural,
     turnosDecorridos,
     estado.acoesJaUsadas
   );
-  sinais = aplicarEfeito(sinais, acao.efeitoImediato);
+  let sinais = aplicarEfeito(sinaisAposEvolucaoNatural, acao.efeitoImediato);
 
   const foiIncorreta = Boolean(acao.riscoSeIncorreta);
   if (acao.riscoSeIncorreta) {
@@ -342,6 +403,7 @@ export function escolherAcao(
         acaoId: acao.id,
         acaoLabel: acao.label,
         foiIncorreta,
+        sinaisAposEvolucaoNatural,
         sinaisAposAcao: sinais,
         resultadoTexto: acao.resultadoTexto,
       },

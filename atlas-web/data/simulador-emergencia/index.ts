@@ -1,4 +1,7 @@
 import { CasoSimuladorEmergencia } from "./types";
+import { agitacaoPsicomotoraAgudaPlantaoNoturno } from "./agitacao-psicomotora-aguda-plantao-noturno";
+import { plantaoNoturnoDistonia } from "./plantao-noturno-distonia";
+import { tempestadeAcatisicaPs } from "./tempestade-acatisica-ps";
 import { catatoniaMalignaPlantao } from "./catatonia-maligna-plantao";
 import { overdoseTriciclicosPlantaoUrgencia } from "./overdose-triciclicos-plantao-urgencia";
 import { intoxicacaoLitioDeidratacaoGrave } from "./intoxicacao-litio-deidratacao-grave";
@@ -20,6 +23,9 @@ export const casosSimuladorEmergencia: CasoSimuladorEmergencia[] = [
   intoxicacaoLitioDeidratacaoGrave,
   overdoseTriciclicosPlantaoUrgencia,
   catatoniaMalignaPlantao,
+  tempestadeAcatisicaPs,
+  plantaoNoturnoDistonia,
+  agitacaoPsicomotoraAgudaPlantaoNoturno,
 ];
 
 export * from "./types";

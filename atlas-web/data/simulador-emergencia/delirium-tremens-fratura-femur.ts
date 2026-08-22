@@ -10,6 +10,8 @@ export const deliriumTremensFraturaFemur: CasoSimuladorEmergencia = {
 
   emergenciaBaseId: "delirium-tremens",
 
+  arquetipo: "vitais",
+
   nomeAnedotico: "A Internação que Cortou a Bebida",
 
   historiaClinica:
@@ -55,6 +57,10 @@ export const deliriumTremensFraturaFemur: CasoSimuladorEmergencia = {
         pressaoArterial: { sistolica: -6, diastolica: -4 },
         riscoIminente: -3,
       },
+      // Conduta etiológica central da DT — único item do caso que
+      // reduz riscoIminente de forma repetível, então já satisfaz a
+      // checagem de magnitude mínima por definição.
+      acaoAncora: true,
       repetivel: true,
     },
     {
@@ -99,8 +105,14 @@ export const deliriumTremensFraturaFemur: CasoSimuladorEmergencia = {
       riscoSeIncorreta: {
         frequenciaCardiaca: 15,
         temperatura: 1.0,
-        riscoIminente: 3,
+        riscoIminente: 1.5,
       },
+      // "grave": reduzir o limiar convulsivo sem tratar a abstinência é
+      // sério, mas uma dose isolada de antipsicótico — percebida e
+      // corrigida com benzodiazepínico a seguir — ainda é recuperável;
+      // não é o mesmo tipo de contraindicação absoluta que reintroduzir
+      // o próprio agente causador em outros casos do módulo.
+      gravidadeErro: "grave",
       repetivel: false,
     },
     {
@@ -134,7 +146,34 @@ export const deliriumTremensFraturaFemur: CasoSimuladorEmergencia = {
     },
   ],
 
-  turnosMaximos: 8,
+  turnosMaximos: 11,
+
+  hipotesesDiferenciais: [
+    {
+      id: "delirium-tremens",
+      label: "Delirium tremens",
+      correta: true,
+      porque: "Etilismo de 20 anos + interrupção abrupta há 3 dias + alucinações visuais, tremor, desorientação, sudorese e taquicardia progressiva é o curso temporal clássico da abstinência alcoólica grave (tipicamente 48-96h após a última dose).",
+    },
+    {
+      id: "sindrome-neuroleptica-maligna",
+      label: "Síndrome Neuroléptica Maligna",
+      correta: false,
+      porque: "Não há antipsicótico na história recente, e o achado neuromuscular esperado seria rigidez em cano de chumbo, não tremor fino com hiperatividade autonômica ligada à abstinência.",
+    },
+    {
+      id: "delirium-por-fratura-imobilizacao",
+      label: "Delirium pós-operatório/por imobilização isolado",
+      correta: false,
+      porque: "A fratura e a internação contribuem como fator estressor, mas não explicam sozinhas as alucinações visuais formadas nem o padrão temporal de 3 dias após a última dose de álcool — aponta especificamente para abstinência, não delirium multifatorial genérico.",
+    },
+    {
+      id: "encefalopatia-de-wernicke",
+      label: "Encefalopatia de Wernicke isolada",
+      correta: false,
+      porque: "Compartilha o contexto de etilismo crônico e justifica a reposição de tiamina, mas a tríade clássica (oftalmoplegia, ataxia, confusão) não inclui a hiperatividade autonômica franca e as alucinações vívidas do quadro descrito — e as duas condições podem coexistir, não se excluem.",
+    },
+  ],
 
   limiaresDesfecho: {
     estabilizacao: {
