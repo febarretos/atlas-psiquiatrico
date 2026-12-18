@@ -20,9 +20,7 @@ export const moca: Escala = {
   descricao:
     "Instrumento de rastreio cognitivo breve, heteroaplicado, com maior sensibilidade que o MEEM para comprometimento cognitivo leve (CCL) e para disfunção executiva/visuoespacial predominante. Avalia 7 domínios (visuoespacial/executivo, nomeação, atenção, linguagem, abstração, evocação tardia e orientação) em uma pontuação total de 0 a 30.",
 
-  instrucoes:
-    "Aplicado pelo examinador em ambiente calmo. Some 1 ponto extra ao escore total para indivíduos com 12 anos ou menos de escolaridade formal (correção padrão do instrumento, já incorporada na versão brasileira validada).",
-
+  instrucoes: "Registre os acertos sem acrescentar pontos. O formulário aplica a correção por escolaridade.",
   itens: [
     {
       id: "moca-visuoespacial-executivo",
@@ -64,37 +62,16 @@ export const moca: Escala = {
   ],
 
   faixas: [
-    {
-      min: 25,
-      max: 30,
-      label: "Sem indicativo de comprometimento cognitivo",
-      cor: "green",
-      descricao: "Ponto de corte validado para a população brasileira (Memória et al., 2013).",
-    },
-    {
-      min: 18,
-      max: 24,
-      label: "Sugestivo de comprometimento cognitivo leve a moderado",
-      cor: "yellow",
-      descricao: "Investigar mais detalhadamente; considerar avaliação neuropsicológica complementar.",
-    },
-    {
-      min: 0,
-      max: 17,
-      label: "Sugestivo de comprometimento cognitivo importante",
-      cor: "red",
-      descricao: "Achado compatível com quadro demencial estabelecido, a confirmar com investigação completa.",
-    },
+    { min: 0, max: 24, label: "Abaixo da referência de 25", cor: "yellow" },
+    { min: 25, max: 30, label: "Na referência de 25 ou acima", cor: "gray" },
   ],
-
   notaInterpretacao:
-    "A validação brasileira (Memória et al., 2013, International Journal of Geriatric Psychiatry) identificou ponto de corte ótimo de 25 pontos para rastreio de comprometimento cognitivo leve (sensibilidade 81%, especificidade 77%), discretamente diferente do ponto de corte <26 sugerido na versão original em inglês (Nasreddine et al., 2005) — usar o valor de 25 como referência para a população brasileira. Não esquecer de somar 1 ponto ao escore bruto para indivíduos com ≤12 anos de escolaridade antes de aplicar o ponto de corte. O MoCA tem maior sensibilidade que o MEEM para comprometimento cognitivo leve e para disfunção executiva predominante, mas também maior taxa de falso-positivos em pessoas com baixa escolaridade — interpretar sempre em conjunto com o quadro clínico. Este formulário pede a escolaridade e soma o ponto automaticamente antes de exibir a interpretação — a pontuação bruta exibida acima não é ajustada.",
-
+    "Até 12 anos de estudo, soma-se um ponto, respeitando o máximo de 30. A referência de 25 pontos vem de uma amostra brasileira de idosos com pelo menos quatro anos de estudo (Memória et al., 2013). Avalie a aplicabilidade ao paciente. O escore isolado não determina gravidade.",
   ajusteEscolaridade: [
-    { anosMin: 0, anosMax: 12, rotulo: "12 anos ou menos", ajuste: 1 },
+    { anosMin: 0, anosMax: 3, rotulo: "0 a 3 anos", ajuste: 1 },
+    { anosMin: 4, anosMax: 12, rotulo: "4 a 12 anos", ajuste: 1 },
     { anosMin: 13, anosMax: 99, rotulo: "Mais de 12 anos", ajuste: 0 },
   ],
-
   referencias: [
     "Nasreddine ZS, Phillips NA, Bédirian V, et al. The Montreal Cognitive Assessment, MoCA: a brief screening tool for mild cognitive impairment. J Am Geriatr Soc. 2005.",
     "Memória CM, Yassuda MS, Nakano EY, Forlenza OV. Brief screening for mild cognitive impairment: validation of the Brazilian version of the Montreal cognitive assessment. Int J Geriatr Psychiatry. 2013.",

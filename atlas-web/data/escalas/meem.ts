@@ -18,7 +18,7 @@ export const meem: Escala = {
   categoria: "Rastreio Cognitivo",
 
   descricao:
-    "Instrumento de rastreio cognitivo breve, heteroaplicado, o mais usado mundialmente para triagem de comprometimento cognitivo e demência. Avalia 6 domínios (orientação temporal, orientação espacial, registro, atenção/cálculo, evocação e linguagem/práxis construtiva) em uma pontuação total de 0 a 30. Fortemente influenciado pela escolaridade — a interpretação correta exige ponto de corte ajustado por anos de escolaridade, não um único valor fixo.",
+    "Instrumento de rastreio cognitivo breve, heteroaplicado, o mais usado mundialmente para triagem de comprometimento cognitivo e demência. Avalia 6 domínios (orientação temporal, orientação espacial, registro, atenção/cálculo, evocação e linguagem/práxis construtiva) em uma pontuação total de 0 a 30. A escolaridade influencia o desempenho.",
 
   instrucoes:
     "Aplicado pelo examinador em ambiente calmo, sem pistas ou correções durante a aplicação. Pontue cada domínio conforme o número de itens corretos observados na entrevista.",
@@ -61,44 +61,15 @@ export const meem: Escala = {
     },
   ],
 
-  faixas: [
-    {
-      min: 24,
-      max: 30,
-      label: "Sem indicativo de comprometimento (referência geral)",
-      cor: "green",
-      descricao:
-        "Faixa de referência internacional geral. Para interpretação correta em português/Brasil, usar o ponto de corte ajustado por escolaridade (ver notaInterpretacao) — não este intervalo isoladamente.",
-    },
-    {
-      min: 18,
-      max: 23,
-      label: "Sugestivo de comprometimento cognitivo leve a moderado",
-      cor: "yellow",
-      descricao: "Investigar mais detalhadamente; considerar avaliação neuropsicológica complementar.",
-    },
-    {
-      min: 0,
-      max: 17,
-      label: "Sugestivo de comprometimento cognitivo importante",
-      cor: "red",
-      descricao: "Achado compatível com quadro demencial estabelecido, a confirmar com investigação completa.",
-    },
-  ],
-
+  faixas: [{ min: 0, max: 30, label: "Escore bruto", cor: "gray" }],
   notaInterpretacao:
-    "O MEEM é fortemente influenciado pela escolaridade — os pontos de corte validados para a população brasileira (Bertolucci et al., 1994; Brucki et al., 2003, ambos em Arquivos de Neuro-Psiquiatria) são, por faixa de escolaridade: analfabetos ≈ 20; 1 a 4 anos ≈ 25; 5 a 8 anos ≈ 26,5; 9 a 11 anos ≈ 28; mais de 11 anos ≈ 29. Pontuações abaixo do valor de referência da faixa de escolaridade correspondente sugerem comprometimento cognitivo e indicam investigação adicional, não um diagnóstico por si só. O MEEM tem baixa sensibilidade para comprometimento cognitivo leve e para disfunção executiva predominante (ex.: fases iniciais de demência frontotemporal) — nesses cenários, o MoCA tende a ter melhor sensibilidade. Este formulário pede a escolaridade e reancora a faixa `notaInterpretacao` automaticamente antes de exibir a interpretação — a pontuação bruta exibida acima não é ajustada.",
-
-  // Reancora o corte "sem indicativo" (hoje 24) no corte real da faixa de
-  // escolaridade do paciente (Brucki et al., 2003) — ex.: analfabeto com
-  // corte ≈20 recebe ajuste +4, então 20+4=24 cai no mesmo lugar que hoje
-  // classifica "sem indicativo" para quem tem >11 anos de estudo.
+    "As medianas de Brucki et al. (2003) descrevem grupos de referência. Não estabelecem diagnóstico ou gravidade. Considere funcionalidade, evolução e contexto clínico.",
   ajusteEscolaridade: [
-    { anosMin: 0, anosMax: 0, rotulo: "Analfabeto(a)", ajuste: 4 },
-    { anosMin: 1, anosMax: 4, rotulo: "1 a 4 anos", ajuste: -1 },
-    { anosMin: 5, anosMax: 8, rotulo: "5 a 8 anos", ajuste: -2.5 },
-    { anosMin: 9, anosMax: 11, rotulo: "9 a 11 anos", ajuste: -4 },
-    { anosMin: 12, anosMax: 99, rotulo: "Mais de 11 anos", ajuste: -5 },
+    { anosMin: 0, anosMax: 0, rotulo: "Sem alfabetização", ajuste: 0, mediana: 20 },
+    { anosMin: 1, anosMax: 4, rotulo: "1 a 4 anos", ajuste: 0, mediana: 25 },
+    { anosMin: 5, anosMax: 8, rotulo: "5 a 8 anos", ajuste: 0, mediana: 26.5 },
+    { anosMin: 9, anosMax: 11, rotulo: "9 a 11 anos", ajuste: 0, mediana: 28 },
+    { anosMin: 12, anosMax: 99, rotulo: "12 anos ou mais", ajuste: 0, mediana: 29 },
   ],
 
   referencias: [

@@ -144,36 +144,11 @@ export const asrs18: Escala = {
     },
   ],
 
-  faixas: [
-    {
-      min: 0,
-      max: 3,
-      label: "Baixa probabilidade",
-      cor: "green",
-      descricao: "Poucos itens em zona sombreada no conjunto completo.",
-    },
-    {
-      min: 4,
-      max: 8,
-      label: "Perfil sugestivo — atenção",
-      cor: "yellow",
-      descricao:
-        "Número relevante de itens em zona sombreada; correlacionar com a Parte A isoladamente e com o histórico desenvolvimental.",
-    },
-    {
-      min: 9,
-      max: 18,
-      label: "Perfil fortemente sugestivo",
-      cor: "red",
-      descricao:
-        "Padrão extenso de sintomas em zona sombreada nos domínios de desatenção, hiperatividade e impulsividade.",
-    },
-  ],
-
+  faixas: [{ min: 0, max: 18, label: "Resultado descritivo", cor: "gray" }],
   notaInterpretacao:
-    "O CRITÉRIO DE RASTREIO OFICIAL da ASRS-v1.1 baseia-se apenas na Parte A (os 6 primeiros itens, idênticos à escala ASRS-6 já disponível neste módulo): rastreio positivo se 4 ou mais desses 6 itens caírem na 'caixa sombreada' (aqui, valor 1). Os 12 itens adicionais da Parte B não têm ponto de corte formalmente validado isoladamente — servem para enriquecer o perfil clínico (quais domínios de desatenção, hiperatividade e impulsividade predominam) e apoiar a entrevista clínica, não para redefinir o critério de positividade do rastreio. As faixas acima somam os 18 itens apenas como guia aproximado de intensidade global. Este é um instrumento de rastreio, não diagnóstico: o diagnóstico de TDAH em adultos exige confirmação de início dos sintomas antes dos 12 anos e prejuízo funcional em múltiplos contextos, idealmente com relato de terceiros e revisão de histórico escolar/desenvolvimental.",
-
+    "Parte A (6 itens). A soma de frequência usa corte de 14/24. A regra original exige 4 de 6 itens nos limiares específicos. São métodos diferentes e podem divergir. A Parte B é complementar. Investigue história desde a infância, prejuízo e diagnósticos diferenciais.",
   referencias: [
+    "ASRS v1.1 Scoring update, 2024. https://www.hcp.med.harvard.edu/ncs/ftpdir/adhd/ASRS_v1.1_screener%286Q%29_scoring_update.pdf",
     "Kessler RC, et al. The World Health Organization Adult ADHD Self-Report Scale (ASRS): a short screening scale for use in the general population. Psychol Med. 2005.",
     "Kessler RC, et al. Validity of the World Health Organization Adult ADHD Self-Report Scale (ASRS) Screener in a representative sample of health plan members. Int J Methods Psychiatr Res. 2007.",
     "APA. Diagnostic and Statistical Manual of Mental Disorders, 5th ed., Text Revision (DSM-5-TR).",

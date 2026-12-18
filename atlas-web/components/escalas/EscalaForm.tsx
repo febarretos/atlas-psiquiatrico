@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
+import { interpretarEscala, tituloEscore } from "../../lib/interpretarEscala";
 import Badge from "../Badge";
 import BotaoCopiarProntuario from "../BotaoCopiarProntuario";
 import InfoCard from "../InfoCard";
@@ -37,6 +38,7 @@ export default function EscalaForm({ escala }: Props) {
 
   function reiniciar() {
     setRespostas({});
+    setPacienteLabel("");
     setSalvo(false);
     setEscolaridadeAnos(undefined);
   }
@@ -81,15 +83,9 @@ export default function EscalaForm({ escala }: Props) {
   const aguardandoEscolaridade =
     escala.ajusteEscolaridade !== undefined && escolaridadeAnos === undefined;
 
-  const pontuacaoInterpretada = pontuacao + (faixaEscolaridade?.ajuste ?? 0);
-
-  const faixa = useMemo(() => {
-    if (!completo || aguardandoEscolaridade) return undefined;
-
-    return escala.faixas.find(
-      (f) => pontuacaoInterpretada >= f.min && pontuacaoInterpretada <= f.max
-    );
-  }, [completo, aguardandoEscolaridade, escala.faixas, pontuacaoInterpretada]);
+  const faixa = completo ? interpretarEscala(escala, pontuacao, respostas, faixaEscolaridade) : undefined;
+  const detalhada = ["meem","moca","asrs6","asrs18","mdq"].includes(escala.id);
+  const resumo = faixa && detalhada ? [faixa.label, faixa.descricao].filter(Boolean).join(". ") : "";
 
   const pontuacaoMaxima = useMemo(
     () => Math.max(0, ...escala.faixas.map((f) => f.max)),
@@ -112,7 +108,7 @@ export default function EscalaForm({ escala }: Props) {
       escalaId: escala.id,
       pacienteLabel: pacienteLabel.trim(),
       pontuacao,
-      faixaLabel: faixa.label,
+      faixaLabel: resumo || faixa.label,
       faixaCor: faixa.cor,
     });
 
@@ -152,7 +148,7 @@ export default function EscalaForm({ escala }: Props) {
                       id={inputId}
                       type="radio"
                       name={item.id}
-                      value={opcao.valor}
+                      value={indiceOpcao}
                       checked={selecionado}
                       onChange={() => responder(item.id, indiceOpcao)}
                       className="h-4 w-4 accent-accent"
@@ -163,7 +159,7 @@ export default function EscalaForm({ escala }: Props) {
                     </span>
 
                     <span className="text-xs font-semibold text-ink-3">
-                      {opcao.valor}
+                      {escala.id === "mdq" && index >= 13 ? null : opcao.valor}
                     </span>
                   </label>
                 );
@@ -206,7 +202,7 @@ export default function EscalaForm({ escala }: Props) {
           <div className="flex items-center gap-2">
             {completo && faixa && (
               <BotaoCopiarProntuario
-                texto={gerarTextoEscala(
+                texto={resumo ? `${escala.sigla}. ${tituloEscore(escala.id)}: ${pontuacao}. ${resumo}` : gerarTextoEscala(
                   escala,
                   escala.itens.map((item) => item.opcoes[respostas[item.id]]?.valor ?? 0),
                   pontuacao,
@@ -215,7 +211,7 @@ export default function EscalaForm({ escala }: Props) {
               />
             )}
 
-            {completo && (
+            {completo && faixa && (
               <button
                 type="button"
                 onClick={() => window.print()}
@@ -242,9 +238,11 @@ export default function EscalaForm({ escala }: Props) {
             </label>
             <select
               value={escolaridadeAnos ?? ""}
-              onChange={(e) =>
-                setEscolaridadeAnos(e.target.value === "" ? undefined : Number(e.target.value))
-              }
+              aria-label="Escolaridade do paciente"
+              onChange={(e) => {
+                setSalvo(false);
+                setEscolaridadeAnos(e.target.value === "" ? undefined : Number(e.target.value));
+              }}
               className="w-full max-w-xs rounded-lg border border-rule bg-paper px-4 py-2.5 text-ink outline-none transition-colors focus:border-accent md:w-auto"
             >
               <option value="">Selecionar anos de estudo...</option>
@@ -260,7 +258,7 @@ export default function EscalaForm({ escala }: Props) {
         {completo ? (
           <div className="grid gap-5 md:grid-cols-2">
             <InfoCard
-              titulo="Pontuação total"
+              titulo={tituloEscore(escala.id)}
               valor={
                 <span className="text-2xl font-bold text-ink print:text-black">
                   {pontuacao}
@@ -278,7 +276,7 @@ export default function EscalaForm({ escala }: Props) {
                   </span>
                 ) : faixa ? (
                   <div className="flex flex-col gap-2">
-                    <Badge color={faixa.cor}>{faixa.label}</Badge>
+                    <span className="min-w-0 whitespace-normal break-words"><Badge color={faixa.cor}>{faixa.label}</Badge></span>
 
                     {faixa.descricao && (
                       <span className="text-sm text-ink-2 print:text-black">
@@ -345,7 +343,7 @@ export default function EscalaForm({ escala }: Props) {
             <button
               type="button"
               onClick={salvarNoHistorico}
-              disabled={!pacienteLabel.trim()}
+              disabled={!faixa || !pacienteLabel.trim()}
               className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
               {salvo ? "Salvo ✓" : "Salvar no histórico"}

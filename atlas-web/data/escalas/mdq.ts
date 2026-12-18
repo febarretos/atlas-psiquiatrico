@@ -17,9 +17,7 @@ export const mdq: Escala = {
   descricao:
     "Instrumento de autorrelato para rastreio de transtorno do espectro bipolar, investigando histórico de sintomas de hipomania/mania.",
 
-  instrucoes:
-    "Responda se o paciente já teve, em algum momento da vida, um período em que não estava apenas se sentindo bem ou 'normal', mas apresentava simultaneamente vários dos sintomas abaixo, e isso causou algum tipo de problema.",
-
+  instrucoes: "Considere períodos da vida em que o paciente esteve diferente do habitual. Após os 13 sintomas, informe se ocorreram juntos e qual foi o impacto.",
   itens: [
     {
       id: "mdq-1",
@@ -95,31 +93,22 @@ export const mdq: Escala = {
         "Gastar dinheiro trouxe problemas para o paciente ou sua família",
       opcoes: simNao,
     },
-  ],
-
-  faixas: [
     {
-      min: 0,
-      max: 6,
-      label: "Rastreio negativo",
-      cor: "green",
-      descricao:
-        "Número de sintomas concomitantes abaixo do limiar de rastreio positivo.",
+      id: "mdq-periodo",
+      texto: "Vários dos sintomas assinalados ocorreram no mesmo período?",
+      opcoes: [{ label: "Não ou menos de dois sintomas", valor: 0 }, { label: "Sim", valor: 0 }],
     },
     {
-      min: 7,
-      max: 13,
-      label: "Rastreio positivo (sintomático)",
-      cor: "yellow",
-      descricao:
-        "Número de sintomas atinge o limiar de rastreio; verificar concomitância e impacto funcional para completar a interpretação (ver nota abaixo).",
+      id: "mdq-impacto",
+      texto: "Que grau de problema esses sintomas causaram no trabalho, em casa, nas finanças ou nos relacionamentos?",
+      opcoes: ["Nenhum", "Leve", "Moderado", "Grave"].map(label => ({ label, valor: 0 })),
     },
   ],
-
+  faixas: [{ min: 0, max: 13, label: "Contagem de sintomas", cor: "gray" }],
   notaInterpretacao:
-    "O MDQ é considerado POSITIVO apenas quando três condições são satisfeitas simultaneamente: (1) 7 ou mais dos 13 sintomas acima são endossados como 'Sim'; (2) vários desses sintomas ocorreram no mesmo período de tempo; e (3) esses sintomas causaram problema moderado ou sério (por exemplo, dificuldades no trabalho, em casa, com finanças, com a lei ou em relacionamentos) — e não apenas 'nenhum problema' ou 'problema leve'. A pontuação da soma dos itens 1-13 é apenas o primeiro critério; as perguntas sobre concomitância dos sintomas e sobre a gravidade do impacto funcional devem ser feitas separadamente ao paciente e consideradas em conjunto com a contagem de sintomas antes de concluir se o rastreio é positivo ou negativo. Um rastreio positivo sugere a necessidade de avaliação diagnóstica completa para transtorno bipolar, mas não é, por si só, diagnóstico.",
-
+    "O rastreio requer pelo menos 7 dos 13 sintomas, ocorrência conjunta e prejuízo moderado ou grave. As duas perguntas finais não somam pontos. O resultado não confirma nem exclui transtorno bipolar.",
   referencias: [
+    "Mood Disorder Questionnaire, instruções de pontuação. https://pcl.psychiatry.uw.edu/wp-content/uploads/2021/12/MDQ.pdf",
     "Hirschfeld RM, et al. Development and validation of a screening instrument for bipolar spectrum disorder: the Mood Disorder Questionnaire. Am J Psychiatry. 2000.",
   ],
 };

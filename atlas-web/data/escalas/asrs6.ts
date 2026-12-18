@@ -62,36 +62,11 @@ export const asrs6: Escala = {
     },
   ],
 
-  faixas: [
-    {
-      min: 0,
-      max: 9,
-      label: "Baixa probabilidade",
-      cor: "green",
-      descricao: "Padrão de sintomas pouco sugestivo de TDAH em adultos.",
-    },
-    {
-      min: 10,
-      max: 13,
-      label: "Probabilidade intermediária",
-      cor: "yellow",
-      descricao:
-        "Sintomas presentes em grau que merece atenção; considerar investigação adicional.",
-    },
-    {
-      min: 14,
-      max: 24,
-      label: "Rastreio positivo",
-      cor: "red",
-      descricao:
-        "Padrão de sintomas altamente sugestivo de TDAH em adultos; avaliação diagnóstica completa indicada.",
-    },
-  ],
-
+  faixas: [{ min: 0, max: 24, label: "Resultado descritivo", cor: "gray" }],
   notaInterpretacao:
-    "O método oficial de pontuação da ASRS-6 usa uma tabela de 'caixas sombreadas' específica por item (para os itens 1-3, considera-se positivo a partir da resposta 'Às vezes'; para os itens 4-6, a partir de 'Frequentemente'), sendo o rastreio positivo definido por 4 ou mais respostas na caixa sombreada — a soma simples usada aqui (ponto de corte aproximado ≥14) é uma alternativa amplamente utilizada na prática clínica, mas menos precisa que o método oficial. Este é um instrumento de rastreio, não diagnóstico: o diagnóstico de TDAH em adultos exige confirmação de início dos sintomas antes dos 12 anos e prejuízo funcional em múltiplos contextos, idealmente com relato de terceiros e revisão de histórico escolar/desenvolvimental.",
-
+    "Parte A (6 itens). A soma de frequência usa corte de 14/24. A regra original exige 4 de 6 itens nos limiares específicos. São métodos diferentes e podem divergir. A Parte B é complementar. Investigue história desde a infância, prejuízo e diagnósticos diferenciais.",
   referencias: [
+    "ASRS v1.1 Scoring update, 2024. https://www.hcp.med.harvard.edu/ncs/ftpdir/adhd/ASRS_v1.1_screener%286Q%29_scoring_update.pdf",
     "Kessler RC, et al. The World Health Organization Adult ADHD Self-Report Scale (ASRS): a short screening scale for use in the general population. Psychol Med. 2005.",
     "APA. Diagnostic and Statistical Manual of Mental Disorders, 5th ed., Text Revision (DSM-5-TR).",
   ],

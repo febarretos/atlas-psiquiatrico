@@ -17,19 +17,13 @@ export interface EscalaFaixa {
   descricao?: string;
 }
 
-// Faixas de escolaridade cujo `ajuste` (pontos, pode ser fracionário e
-// negativo) é somado à pontuação bruta ANTES de comparar contra `faixas` —
-// mecanismo genérico o bastante para representar tanto uma correção aditiva
-// simples (MoCA: +1 ponto para <=12 anos) quanto um deslocamento do ponto de
-// corte por faixa de escolaridade (MEEM: cada faixa de Brucki et al. 2003 vira
-// o ajuste que reancora aquele corte no início da faixa "sem indicativo" já
-// cadastrada em `faixas`, sem duplicar o conjunto inteiro de faixas por
-// escolaridade).
+// Medianas de referência não alteram o escore bruto.
 export interface FaixaEscolaridade {
   anosMin: number;
   anosMax: number; // usar um valor alto (ex.: 99) para "sem limite superior"
   rotulo: string;
   ajuste: number;
+  mediana?: number;
 }
 
 export interface Escala {
