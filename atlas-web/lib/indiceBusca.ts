@@ -32,10 +32,11 @@ export function getIndiceBusca(): ItemBusca[] {
     ...diagnosticos.map((d) => ({
       tipo: "Diagnóstico",
       nome: d.nome,
-      aliases: [d.id, ...(sinonimos[d.id] ?? [])],
+      aliases: [d.id, ...(sinonimos[d.id] ?? []), ...([d.cid10,d.cid11].join(" ").match(/\b[A-Z0-9]{3,4}(?:\.\w+)?\b/g) ?? [])],
       sub: d.categoria,
       href: `/diagnosticos/${d.id}`,
     })),
+    { tipo: "Ferramenta", nome: "Interações medicamentosas", sub: "Revisar combinações", aliases: ["interação", "interacoes", "polifarmácia"], href: "/interacoes" },
     ...escalas.map((e) => ({
       tipo: "Escala",
       nome: `${e.nome} (${e.sigla})`,
@@ -96,7 +97,7 @@ export function buscarNoIndice(termo: string, limite = 8): ItemBusca[] {
   const indice = getIndiceBusca();
   const consulta = normalizarBusca(termo.trim());
 
-  if (!consulta) return indice.slice(0, 6);
+  if (!consulta) return indice.slice(0, Math.min(6,limite));
 
   const q = limpar(consulta);
   if (!q) return [];
@@ -149,3 +150,4 @@ function proximo(a: string,b: string): boolean {
   return a.slice(i+1) === b.slice(i+1) ||
     (a[i] === b[i+1] && a[i+1] === b[i] && a.slice(i+2) === b.slice(i+2));
 }
+

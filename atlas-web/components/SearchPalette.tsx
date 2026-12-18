@@ -145,7 +145,7 @@ export default function SearchPalette({ aberto, onFechar }: Props) {
           value={consulta}
           onChange={(e) => setConsulta(e.target.value)}
           onKeyDown={aoTeclarNoInput}
-          placeholder="Fármaco, diagnóstico, emergência…"
+          placeholder="Buscar por nome, sigla ou CID"
           aria-activedescendant={resultados[selecionado] ? `busca-resultado-${selecionado}` : undefined}
           role="combobox"
           aria-expanded="true"
