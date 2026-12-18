@@ -15,6 +15,7 @@ export function GET() {
     "/medicamentos",
     "/diagnosticos",
     "/psicopatologia",
+    "/psicopatologia/exame",
     "/casos-clinicos",
     "/escalas",
     "/fluxogramas",

@@ -85,6 +85,9 @@ export default function Topbar({ onAbrirMenu, onAbrirBusca }: Props) {
           />
           {online ? "online" : "offline"}
         </div>
+        <form method="post" action="/login/sair" className="print:hidden">
+          <button disabled={!online} className="rounded-md border border-rule px-2 py-1.5 text-xs text-ink-2 disabled:opacity-50" title="Encerrar sessão online e remover páginas offline">Sair</button>
+        </form>
       </div>
     </header>
   );

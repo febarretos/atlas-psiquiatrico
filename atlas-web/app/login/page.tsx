@@ -1,7 +1,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { SESSION_COOKIE, expectedSessionValue, excedeuLimiteDeTentativas } from "../../lib/auth";
+import { SESSION_COOKIE, issueSession, localDestination, SESSION_SECONDS, excedeuLimiteDeTentativas } from "../../lib/auth";
 
 interface Props {
   searchParams: Promise<{ from?: string; error?: string }>;
@@ -12,7 +12,7 @@ async function login(formData: FormData) {
 
   const senha = String(formData.get("senha") ?? "");
   const from = String(formData.get("from") ?? "/");
-  const expected = expectedSessionValue();
+  const password = process.env.SITE_PASSWORD;
 
   const cabecalhos = await headers();
   const chaveThrottle = cabecalhos.get("x-forwarded-for") ?? "sem-ip";
@@ -21,20 +21,20 @@ async function login(formData: FormData) {
     redirect(`/login?error=limite&from=${encodeURIComponent(from)}`);
   }
 
-  if (!expected || senha !== process.env.SITE_PASSWORD) {
+  if (!password || senha !== password) {
     redirect(`/login?error=1&from=${encodeURIComponent(from)}`);
   }
 
   const cookieStore = await cookies();
-  cookieStore.set(SESSION_COOKIE, expected, {
+  cookieStore.set(SESSION_COOKIE, issueSession(password), {
     httpOnly: true,
     secure: true,
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 24 * 30,
+    maxAge: SESSION_SECONDS,
   });
 
-  redirect(from || "/");
+  redirect(localDestination(from));
 }
 
 export default async function LoginPage({ searchParams }: Props) {
@@ -59,6 +59,7 @@ export default async function LoginPage({ searchParams }: Props) {
         <input
           type="password"
           name="senha"
+          autoComplete="current-password"
           placeholder="Senha"
           autoFocus
           required

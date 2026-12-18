@@ -37,7 +37,7 @@ export default function ServiceWorkerRegister() {
       } else {
         setEstado({ fase: "concluido", total, falhas });
         if (falhas > 0) {
-          console.warn(`[offline] ${falhas} de ${total} página(s) não puderam ser salvas para uso offline.`);
+          console.warn(`[offline] ${falhas} de ${total} recurso(s) não puderam ser salvos para uso offline.`);
         }
       }
     }
@@ -51,7 +51,12 @@ export default function ServiceWorkerRegister() {
   // mount — senão o gatilho nunca dispara depois do login.
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
-    if (pathname === "/login") return;
+    if (pathname === "/login") {
+      navigator.serviceWorker.ready.then(r => r.active?.postMessage({ type: "CLEAR_PAGES" })).catch(() => {});
+      precacheDisparado.current = false;
+      return;
+    }
+    if (pathname === "/offline") return;
     if (precacheDisparado.current) return;
 
     precacheDisparado.current = true;
@@ -64,7 +69,7 @@ export default function ServiceWorkerRegister() {
       .catch(() => {});
   }, [pathname]);
 
-  if (!estado) return null;
+  if (!estado || pathname === "/login" || pathname === "/offline") return null;
 
   return (
     <div className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 print:hidden md:bottom-6 md:left-6 md:translate-x-0">
@@ -91,7 +96,7 @@ export default function ServiceWorkerRegister() {
           onClick={() => setEstado(null)}
           className="rounded-lg border border-warn-border bg-warn-bg px-4 py-2.5 text-xs text-warn shadow-sm"
         >
-          {estado.falhas} de {estado.total} página(s) não ficaram disponíveis offline — toque para
+          {estado.falhas} de {estado.total} recurso(s) não ficaram disponíveis offline — toque para
           dispensar
         </button>
       )}

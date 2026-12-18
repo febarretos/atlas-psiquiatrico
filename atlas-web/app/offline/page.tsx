@@ -4,9 +4,7 @@ export default function OfflinePage() {
       <h1 className="text-3xl font-bold">Sem conexão</h1>
 
       <p className="text-ink-2">
-        Esta página ainda não foi salva para uso offline. Conecte-se à
-        internet e visite-a uma vez para que fique disponível
-        automaticamente da próxima vez sem conexão.
+        Página indisponível ou sessão offline expirada. Reconecte-se e abra o Atlas para atualizar a biblioteca.
       </p>
     </main>
   );

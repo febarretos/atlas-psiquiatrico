@@ -1,153 +1,116 @@
-const CACHE_NAME = "atlas-psiquiatrico-v3";
-const OFFLINE_URL = "/offline";
-const PRECACHE_URLS = ["/", OFFLINE_URL];
-const ASSET_URL_PATTERN = /\/_next\/static\/[^"'()\s]+/g;
-// Rede "lie-fi" (tecnicamente online, efetivamente travada) não deve
-// prender a navegação — depois desse tempo, cai pro cache/offline em vez
-// de esperar indefinidamente por uma resposta que pode nunca chegar.
-const NAVEGACAO_TIMEOUT_MS = 4000;
+const VERSION = "atlas-psiquiatrico-v4";
+const PAGES = VERSION + "-pages";
+const STATIC = VERSION + "-static";
+const FALLBACK = "/offline";
+const MANIFEST = "/offline-urls.json";
+const ASSETS = /\/_next\/static\/[a-zA-Z0-9_./%~@+()-]+/g;
+let generation = 0;
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    // cache.addAll é tudo-ou-nada: se "/offline" falhar, "/" também não
-    // entrava no cache. cache.add por URL, tolerando falha individual,
-    // evita que uma falha isolada derrube o precache inteiro.
-    caches
-      .open(CACHE_NAME)
-      .then((cache) =>
-        Promise.all(PRECACHE_URLS.map((url) => cache.add(url).catch(() => {})))
-      )
-  );
-  self.skipWaiting();
-});
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-        )
-      )
-  );
-  self.clients.claim();
-});
-
-// Disparado pela página (ServiceWorkerRegister) só depois de autenticado,
-// pra baixar todo o conteúdo de uma vez e o app funcionar offline completo
-// desde o primeiro uso, sem precisar visitar cada página manualmente antes.
-// Falhas individuais de fetch/cache não abortam o precache como um todo
-// (uma página fora do ar não deve impedir as demais de ficarem
-// disponíveis offline), mas precisam ser contadas e reportadas de volta
-// à aba — antes eram engolidas em silêncio e o app anunciava cobertura
-// offline completa mesmo quando parte do precache tinha falhado.
-async function precacheAll(client) {
-  const cache = await caches.open(CACHE_NAME);
-
-  let pageUrls;
-  try {
-    const res = await fetch("/offline-urls.json");
-    pageUrls = await res.json();
-  } catch {
-    client?.postMessage({ type: "PRECACHE_DONE", total: 0, falhas: 0, erro: true });
-    return;
-  }
-
-  let falhas = 0;
-  const assetUrls = new Set();
-
-  await Promise.all(
-    pageUrls.map((url) =>
-      fetch(url)
-        .then(async (res) => {
-          if (!res.ok) {
-            falhas++;
-            return;
-          }
-
-          const texto = await res.clone().text();
-          for (const match of texto.matchAll(ASSET_URL_PATTERN)) {
-            assetUrls.add(match[0]);
-          }
-
-          return cache.put(url, res);
-        })
-        .catch(() => {
-          falhas++;
-        })
-    )
-  );
-
-  await Promise.all(
-    [...assetUrls].map((url) =>
-      fetch(url)
-        .then((res) => {
-          if (res.ok) return cache.put(url, res);
-        })
-        .catch(() => {})
-    )
-  );
-
-  client?.postMessage({ type: "PRECACHE_DONE", total: pageUrls.length, falhas });
+async function clearPages() {
+  generation++;
+  await caches.delete(PAGES);
 }
 
-self.addEventListener("message", (event) => {
-  if (event.data?.type === "PRECACHE_ALL") {
-    event.waitUntil(precacheAll(event.source));
+self.addEventListener("install", e => e.waitUntil((async () => {
+  const cache = await caches.open(STATIC);
+  await cache.add(FALLBACK).catch(() => {});
+  await self.skipWaiting();
+})()));
+
+self.addEventListener("activate", e => e.waitUntil((async () => {
+  for (const key of await caches.keys()) {
+    if (key.startsWith("atlas-psiquiatrico-") && ![PAGES, STATIC].includes(key)) await caches.delete(key);
   }
+  await self.clients.claim();
+})()));
+
+function cacheable(response) {
+  return response.ok && !response.redirected && response.headers.get("content-type")?.includes("text/html");
+}
+
+async function pool(items, work) {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (queue.length) await work(queue.pop());
+  }));
+}
+
+async function prepare(client) {
+  const epoch = generation;
+  const done = data => client?.postMessage({ type: "PRECACHE_DONE", ...data });
+  try {
+    const manifest = await fetch(MANIFEST, { cache: "no-store" });
+    if (manifest.status === 401 || manifest.redirected) await clearPages();
+    const until = Number(manifest.headers.get("X-Atlas-Until"));
+    if (!manifest.ok || !(until > Date.now())) throw Error();
+    const urls = await manifest.clone().json();
+    if (!Array.isArray(urls) || !urls.length || generation !== epoch) throw Error();
+    const pages = await caches.open(PAGES);
+    const assets = new Set();
+    let falhas = 0;
+    await pool(urls, async url => {
+      if (generation !== epoch) return;
+      try {
+        const page = await fetch(url, { cache: "no-store" });
+        if (!cacheable(page)) { falhas++; return; }
+        const html = await page.clone().text();
+        for (const match of html.matchAll(ASSETS)) assets.add(match[0]);
+        if (generation === epoch) await pages.put(url, page);
+      } catch { falhas++; }
+    });
+    if (generation !== epoch) return;
+    const statics = await caches.open(STATIC);
+    await pool(assets, async url => {
+      try {
+        if (!(await statics.match(url))) await statics.add(url);
+      } catch { falhas++; }
+    });
+    if (generation !== epoch) return;
+    await pages.put(MANIFEST, manifest);
+    done({ total: urls.length + assets.size, falhas });
+  } catch { done({ erro: true }); }
+}
+
+self.addEventListener("message", e => {
+  if (e.data?.type === "PRECACHE_ALL") e.waitUntil(prepare(e.source));
+  if (e.data?.type === "CLEAR_PAGES") e.waitUntil(clearPages());
 });
 
-self.addEventListener("fetch", (event) => {
-  const { request } = event;
-
-  if (request.method !== "GET" || !request.url.startsWith(self.location.origin)) {
-    return;
+async function navigate(request) {
+  try {
+    const response = await fetch(request);
+    if (new URL(response.url || request.url).pathname === "/login" || response.status === 401) {
+      await clearPages();
+    }
+    return response;
+  } catch {
+    const pages = await caches.open(PAGES);
+    const manifest = await pages.match(MANIFEST);
+    if (Number(manifest?.headers.get("X-Atlas-Until")) > Date.now()) {
+      const page = await pages.match(request);
+      if (page && cacheable(page)) return page;
+    } else await clearPages();
+    return (await (await caches.open(STATIC)).match(FALLBACK)) ||
+      new Response("Conecte-se para reabrir o Atlas.", { status: 503 });
   }
+}
 
-  if (request.mode === "navigate") {
-    event.respondWith(
-      (async () => {
-        // O fetch em si nunca é cancelado — mesmo que a corrida abaixo
-        // caia pro cache por timeout, esta promise segue rodando em
-        // segundo plano e ainda atualiza o cache se/quando responder.
-        const fetchPromise = fetch(request)
-          .then((response) => {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
-            return response;
-          })
-          .catch(() => null);
-
-        const timeout = new Promise((resolve) =>
-          setTimeout(resolve, NAVEGACAO_TIMEOUT_MS, null)
-        );
-
-        const resposta = await Promise.race([fetchPromise, timeout]);
-        if (resposta) return resposta;
-
-        const cached = await caches.match(request);
-        if (cached) return cached;
-
-        // Sem nada em cache: só aí vale esperar a rede lenta terminar de
-        // verdade, em vez de desistir com o timeout curto.
-        return (await fetchPromise) ?? (await caches.match(OFFLINE_URL));
-      })()
-    );
-    return;
+self.addEventListener("fetch", event => {
+  const req = event.request;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (req.method === "POST" && url.pathname === "/login/sair") event.waitUntil(clearPages());
+  if (req.method !== "GET") return;
+  if (req.mode === "navigate") {
+    event.respondWith(navigate(req));
+  } else if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC);
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const response = await fetch(req);
+      if (response.ok && !response.redirected) await cache.put(req, response.clone()).catch(() => {});
+      return response;
+    })());
   }
-
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const fetchPromise = fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached ?? fetchPromise;
-    })
-  );
 });

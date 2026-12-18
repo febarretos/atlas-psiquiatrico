@@ -197,6 +197,9 @@ export default function CasoLivrePlayer({ caso }: Props) {
 
               {ehAtual && !liberado && (
                 <div className="mt-2">
+                  <p className="mb-2 text-sm text-ink-2">
+                    A resposta será enviada ao Google Gemini para avaliação. Use apenas dados fictícios do caso simulado.
+                  </p>
                   <textarea
                     value={rascunho}
                     onChange={(e) => setRascunho(e.target.value)}

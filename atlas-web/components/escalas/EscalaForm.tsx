@@ -325,9 +325,13 @@ export default function EscalaForm({ escala }: Props) {
           <div className="mt-6 flex flex-wrap items-end gap-3 border-t border-rule pt-6 print:hidden">
             <div className="flex flex-1 flex-col gap-2">
               <label className="text-sm font-medium text-ink-2">
-                Salvar no histórico deste paciente (iniciais/identificador)
+                Código anônimo para o histórico neste navegador
               </label>
 
+              <p className="text-xs text-ink-2">
+                Os resultados ficam sem criptografia neste navegador e permanecem após sair.
+                Evite dados identificáveis e dispositivos compartilhados.
+              </p>
               <input
                 type="text"
                 value={pacienteLabel}
@@ -335,7 +339,10 @@ export default function EscalaForm({ escala }: Props) {
                   setPacienteLabel(e.target.value);
                   setSalvo(false);
                 }}
-                placeholder="Ex: J.S. ou #1234"
+                placeholder="Ex.: A7K9"
+                aria-label="Código anônimo do histórico"
+                maxLength={48}
+                autoComplete="off"
                 className="rounded-lg border border-rule bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-accent"
               />
             </div>
