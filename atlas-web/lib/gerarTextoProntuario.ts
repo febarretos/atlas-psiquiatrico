@@ -14,18 +14,11 @@ import { ACHADOS_EXCLUIDOS_DO_EEM, ACHADOS_REQUEREM_ESPECIFICACAO } from "./exam
 // perolasClinicas e referencias nunca entram aqui: são conteúdo de
 // estudo, não de registro clínico.
 
-// Usa a primeira posologia cadastrada (por convenção, a indicação
-// principal/mais comum do fármaco nos dados deste app) — não há como
-// saber pela função sozinha qual indicação está sendo tratada na
-// consulta atual.
-export function gerarTextoMedicamento(medicamento: Medicamento): string {
-  const posologiaPrincipal = medicamento.posologias[0];
-
-  if (!posologiaPrincipal) {
-    return `${medicamento.nome}, conforme posologia habitual.`;
-  }
-
-  return `${medicamento.nome}, iniciada na dose de ${posologiaPrincipal.doseInicial}, com plano de titulação até dose terapêutica (${posologiaPrincipal.doseUsual}) conforme resposta e tolerabilidade.`;
+export function gerarTextoMedicamento(
+  nome: string,
+  p: Medicamento["posologias"][number]
+): string {
+  return `Referência posológica para ${p.indicacao} — ${nome}. Dose inicial de referência: ${p.doseInicial}. Faixa usual: ${p.doseUsual}.`;
 }
 
 // Os textos de `especificadores` no app são frases descritivas longas,
@@ -65,15 +58,29 @@ export function gerarTextoEscala(
   pontuacaoCalculada: number,
   faixaCorrespondente: EscalaFaixa
 ): string {
-  // Reservado pra uma versão futura mais rica (ex.: sinalizar item
-  // específico positivo em escalas hierárquicas como o C-SSRS) — o
-  // formato atual, validado com o usuário, usa só a pontuação total.
-  void respostasDoUsuario;
+  const alertas: Record<string, string> = {
+    "phq9-9": "pensamentos de morte ou autoagressão",
+    "epds-10": "pensamentos de autoagressão",
+    "madrs-10": "pensamentos suicidas",
+    "msibpd-2": "histórico de autoagressão ou tentativa de suicídio",
+  };
+  const destaques = escala.itens.flatMap((item, i) => {
+    const valor = respostasDoUsuario[i];
+    const tema = escala.id === "cssrs"
+      ? ["desejo de morte", "ideação suicida", "método", "intenção", "plano e intenção", "comportamento suicida"][i]
+      : alertas[item.id];
+    if (!tema || !(valor > 0)) return [];
+    const resposta = item.opcoes.find(o => o.valor === valor)?.label ?? String(valor);
+    return [`Item ${i + 1} (${tema}): ${resposta}.`];
+  });
+  const alerta = destaques.length
+    ? ` ${destaques.join(" ")} Avaliar clinicamente o risco de suicídio.`
+    : "";
 
   const faixaTexto =
     faixaCorrespondente.label.charAt(0).toLowerCase() + faixaCorrespondente.label.slice(1);
 
-  return `Aplicado ${escala.sigla} (${escala.nome}), pontuação total de ${pontuacaoCalculada}, compatível com ${faixaTexto}.`;
+  return `Aplicado ${escala.sigla} (${escala.nome}), ${escala.id === "cssrs" ? "código de classificação do Atlas" : "pontuação total"} de ${pontuacaoCalculada}, compatível com ${faixaTexto}.${alerta}`;
 }
 
 function formatarDataCurta(dataISO: string): string {

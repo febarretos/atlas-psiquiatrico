@@ -147,7 +147,6 @@ export default async function Medicamento({
         </div>
 
         <div className="flex flex-none flex-col gap-2">
-          <BotaoCopiarProntuario texto={gerarTextoMedicamento(medicamento)} />
           <BotaoImprimir />
           <BotaoFavoritar
             tipo="medicamento"
@@ -214,7 +213,12 @@ export default async function Medicamento({
               key={p.indicacao}
               className="grid grid-cols-[2.2fr_1fr_1.1fr_1fr_1.1fr] items-center gap-3.5 border-b border-rule-soft px-[18px] py-3 last:border-b-0"
             >
-              <div className="text-[13.5px] text-ink">{p.indicacao}</div>
+              <div className="text-[13.5px] text-ink">{p.indicacao}
+                <BotaoCopiarProntuario
+                  texto={gerarTextoMedicamento(medicamento.nome, p)}
+                  className="mt-1 block py-1 text-left text-xs font-medium text-accent underline"
+                />
+              </div>
               <div className="font-mono text-[12.5px] text-ink-2">{p.doseInicial}</div>
               <div className="font-mono text-[12.5px] text-ink">{p.doseUsual}</div>
               <div className="font-mono text-[12.5px] text-ink-2">{p.doseMaxima}</div>
@@ -237,7 +241,12 @@ export default async function Medicamento({
               className="rounded-lg border border-rule bg-panel p-4"
             >
               <div className="flex items-center justify-between gap-3">
-                <div className="text-[13.5px] font-medium text-ink">{p.indicacao}</div>
+                <div className="text-[13.5px] font-medium text-ink">{p.indicacao}
+                <BotaoCopiarProntuario
+                  texto={gerarTextoMedicamento(medicamento.nome, p)}
+                  className="mt-1 block py-1 text-left text-xs font-medium text-accent underline"
+                />
+              </div>
                 {p.nivelEvidencia ? (
                   <EvidenciaStars nivel={p.nivelEvidencia} />
                 ) : (

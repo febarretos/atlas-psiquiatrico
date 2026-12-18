@@ -1,3 +1,4 @@
+import { escalas } from "../data/escalas/index.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 
@@ -116,12 +117,12 @@ const condutaCardiopatiaFixture: FluxogramaNode = {
 };
 
 test("gerarTextoMedicamento: sertralina em prosa, sem pérolas/referências", () => {
-  const texto = gerarTextoMedicamento(sertralinaFixture);
+  const texto = gerarTextoMedicamento(sertralinaFixture.nome, sertralinaFixture.posologias[0]);
   console.log("\n[medicamento]\n" + texto);
 
   assert.equal(
     texto,
-    "Sertralina, iniciada na dose de 25–50 mg/dia, com plano de titulação até dose terapêutica (50–200 mg/dia) conforme resposta e tolerabilidade."
+    "Referência posológica para Transtorno Depressivo Maior — Sertralina. Dose inicial de referência: 25–50 mg/dia. Faixa usual: 50–200 mg/dia."
   );
   assert.ok(!texto.toLowerCase().includes("diarreia"));
 });
@@ -147,7 +148,7 @@ test("gerarTextoDiagnostico: com especificadores selecionados, remove o parênte
 });
 
 test("gerarTextoEscala: PHQ-9 respondido, pontuação 14 -> depressão moderada", () => {
-  const valoresEscolhidos = [3, 2, 2, 2, 1, 1, 1, 1, 1]; // soma = 14
+  const valoresEscolhidos = [3, 2, 2, 2, 2, 1, 1, 1, 0]; // soma = 14
   const pontuacao = valoresEscolhidos.reduce((a, b) => a + b, 0);
   const faixa = phq9Fixture.faixas.find((f) => pontuacao >= f.min && pontuacao <= f.max)!;
 
@@ -463,3 +464,36 @@ test("limparRotuloParaTrilha: remove prefixo sim/não e ajusta caixa", () => {
   assert.equal(limparRotuloParaTrilha("Moderada a grave"), "moderada a grave");
   assert.equal(limparRotuloParaTrilha("Sim"), "sim");
 });
+
+test("PHQ-9 com total 1 distingue resposta positiva no item 9", () => {
+  for (const i of [0, 8]) {
+    const valores = Array(9).fill(0);
+    valores[i] = 1;
+    const texto = gerarTextoEscala(phq9Fixture, valores, 1, phq9Fixture.faixas[0]);
+    assert.equal(texto.includes("Item 9"), i === 8);
+    assert.equal(texto.includes("risco de suicídio"), i === 8);
+  }
+});
+
+test("posologia respeita a indicação selecionada sem registrar início", () => {
+  const p = { ...sertralinaFixture.posologias[0], indicacao: "Pânico", doseInicial: "25 mg/dia" };
+  const texto = gerarTextoMedicamento(sertralinaFixture.nome, p);
+  assert.match(texto, /Pânico.*25 mg/);
+  assert.doesNotMatch(texto, /iniciada|25-50|Depressivo/);
+});
+
+for (const id of ["phq9-9", "epds-10", "madrs-10", "msibpd-2", "cssrs-6"]) {
+  test("cópia conserva a resposta do item " + id, () => {
+    const escala = escalas.find(e => e.itens.some(t => t.id === id))!;
+    const i = escala.itens.findIndex(t => t.id === id);
+    const opcoes = escala.itens[i].opcoes.filter(o => o.valor > 0);
+    assert.ok(opcoes.length);
+    for (const opcao of opcoes) {
+      const valores = escala.itens.map(t => t.id === id ? opcao.valor : 0);
+      const faixa = escala.faixas.find(f => opcao.valor >= f.min && opcao.valor <= f.max)!;
+      const texto = gerarTextoEscala(escala, valores, opcao.valor, faixa);
+      assert.ok(texto.includes(opcao.label));
+      assert.match(texto, /risco de suicídio/);
+    }
+  });
+}
