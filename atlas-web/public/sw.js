@@ -35,12 +35,20 @@ async function pool(items, work) {
   }));
 }
 
+function denied(response) {
+  return response.status === 401 || response.status === 403 ||
+    (response.url && new URL(response.url).pathname === "/login");
+}
+
 async function prepare(client) {
   const epoch = generation;
   const done = data => client?.postMessage({ type: "PRECACHE_DONE", ...data });
   try {
     const manifest = await fetch(MANIFEST, { cache: "no-store" });
-    if (manifest.status === 401 || manifest.redirected) await clearPages();
+    if (denied(manifest) || manifest.redirected) {
+      await clearPages();
+      throw Error();
+    }
     const until = Number(manifest.headers.get("X-Atlas-Until"));
     if (!manifest.ok || !(until > Date.now())) throw Error();
     const urls = await manifest.clone().json();
@@ -52,21 +60,31 @@ async function prepare(client) {
       if (generation !== epoch) return;
       try {
         const page = await fetch(url, { cache: "no-store" });
+        if (generation !== epoch) return;
+        if (denied(page) || page.redirected) {
+          await clearPages();
+          return;
+        }
         if (!cacheable(page)) { falhas++; return; }
         const html = await page.clone().text();
         for (const match of html.matchAll(ASSETS)) assets.add(match[0]);
         if (generation === epoch) await pages.put(url, page);
       } catch { falhas++; }
     });
-    if (generation !== epoch) return;
+    if (generation !== epoch) throw Error();
     const statics = await caches.open(STATIC);
     await pool(assets, async url => {
       try {
         if (!(await statics.match(url))) await statics.add(url);
       } catch { falhas++; }
     });
-    if (generation !== epoch) return;
+    if (generation !== epoch) throw Error();
+    if (until <= Date.now()) {
+      await clearPages();
+      throw Error();
+    }
     await pages.put(MANIFEST, manifest);
+    if (generation !== epoch) throw Error();
     done({ total: urls.length + assets.size, falhas });
   } catch { done({ erro: true }); }
 }
@@ -77,9 +95,10 @@ self.addEventListener("message", e => {
 });
 
 async function navigate(request) {
+  const epoch = generation;
   try {
     const response = await fetch(request);
-    if (new URL(response.url || request.url).pathname === "/login" || response.status === 401) {
+    if (denied(response)) {
       await clearPages();
     }
     return response;
@@ -88,8 +107,8 @@ async function navigate(request) {
     const manifest = await pages.match(MANIFEST);
     if (Number(manifest?.headers.get("X-Atlas-Until")) > Date.now()) {
       const page = await pages.match(request);
-      if (page && cacheable(page)) return page;
-    } else await clearPages();
+      if (generation === epoch && Number(manifest.headers.get("X-Atlas-Until")) > Date.now() && page && cacheable(page)) return page;
+    } else if (manifest && generation === epoch) await clearPages();
     return (await (await caches.open(STATIC)).match(FALLBACK)) ||
       new Response("Conecte-se para reabrir o Atlas.", { status: 503 });
   }
