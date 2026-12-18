@@ -1,17 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import { interpretarEscala, tituloEscore } from "../../lib/interpretarEscala";
 import Badge from "../Badge";
 import BotaoCopiarProntuario from "../BotaoCopiarProntuario";
 import InfoCard from "../InfoCard";
+import ProtecaoHistorico, { useHistorico } from "./ProtecaoHistorico";
 import HistoricoEscala from "./HistoricoEscala";
 
 import { Escala } from "../../data/escalas/types";
 import { fluxogramas } from "../../data/fluxogramas";
-import { salvarEntrada } from "../../lib/historicoEscalas";
+import { escutar, estado, salvarEntrada } from "../../lib/historicoEscalas";
 import { gerarTextoEscala } from "../../lib/gerarTextoProntuario";
 import { encontrarVinculoEscalaFluxograma } from "../../lib/escalaFluxogramaLinks";
 
@@ -23,10 +24,20 @@ export default function EscalaForm({ escala }: Props) {
   // Guarda o índice da opção escolhida (não o valor), pois opções distintas
   // de um mesmo item podem compartilhar o mesmo valor de pontuação (ex: AQ-10).
   const [respostas, setRespostas] = useState<Record<string, number>>({});
+  const modo = useHistorico();
+  const [falha,setFalha] = useState(false);
+  const [gravando,setGravando] = useState(false);
   const [pacienteLabel, setPacienteLabel] = useState("");
   const [historicoVersao, setHistoricoVersao] = useState(0);
   const [salvo, setSalvo] = useState(false);
   const [escolaridadeAnos, setEscolaridadeAnos] = useState<number | undefined>(undefined);
+
+  useEffect(() => escutar(() => {
+    if (estado() !== "aberto") {
+      setPacienteLabel("");
+      setSalvo(false);
+    }
+  }), []);
 
   function responder(itemId: string, indiceOpcao: number) {
     setRespostas((atual) => ({
@@ -101,10 +112,13 @@ export default function EscalaForm({ escala }: Props) {
     ? fluxogramas.find((f) => f.id === vinculoFluxograma.fluxogramaId)
     : undefined;
 
-  function salvarNoHistorico() {
+  async function salvarNoHistorico() {
     if (!completo || !faixa || !pacienteLabel.trim()) return;
 
-    salvarEntrada({
+    setFalha(false);
+    setGravando(true);
+    try {
+      await salvarEntrada({
       escalaId: escala.id,
       pacienteLabel: pacienteLabel.trim(),
       pontuacao,
@@ -114,6 +128,7 @@ export default function EscalaForm({ escala }: Props) {
 
     setSalvo(true);
     setHistoricoVersao((v) => v + 1);
+    } catch { setFalha(true); } finally { setGravando(false); }
   }
 
   return (
@@ -321,7 +336,8 @@ export default function EscalaForm({ escala }: Props) {
           substitui avaliação médica.
         </p>
 
-        {completo && (
+        <div className="mt-5 print:hidden"><ProtecaoHistorico /></div>
+        {modo==="aberto" && completo && (
           <div className="mt-6 flex flex-wrap items-end gap-3 border-t border-rule pt-6 print:hidden">
             <div className="flex flex-1 flex-col gap-2">
               <label className="text-sm font-medium text-ink-2">
@@ -329,7 +345,7 @@ export default function EscalaForm({ escala }: Props) {
               </label>
 
               <p className="text-xs text-ink-2">
-                Os resultados ficam sem criptografia neste navegador e permanecem após sair.
+                Os resultados são criptografados neste navegador e permanecem após sair.
                 Evite dados identificáveis e dispositivos compartilhados.
               </p>
               <input
@@ -350,20 +366,21 @@ export default function EscalaForm({ escala }: Props) {
             <button
               type="button"
               onClick={salvarNoHistorico}
-              disabled={!faixa || !pacienteLabel.trim()}
+              disabled={gravando || salvo || !faixa || !pacienteLabel.trim()}
               className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {salvo ? "Salvo ✓" : "Salvar no histórico"}
+              {gravando ? "Salvando…" : salvo ? "Salvo ✓" : "Salvar no histórico"}
             </button>
           </div>
         )}
       </div>
 
-      <HistoricoEscala
+      {falha && <p role="alert">Falha ao salvar. Verifique o espaço disponível e se o histórico está desbloqueado.</p>}
+      {modo==="aberto" && <HistoricoEscala
         escalaId={escala.id}
         pontuacaoMaxima={pontuacaoMaxima}
         versao={historicoVersao}
-      />
+      />}
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import ProtecaoHistorico, { useHistorico } from "../escalas/ProtecaoHistorico";
 import BotaoCopiarProntuario from "../BotaoCopiarProntuario";
 
 import type { FluxogramaNode } from "../../data/fluxogramas/types";
@@ -18,6 +19,7 @@ interface Props {
 // vazaria de um node de conduta pro próximo ao navegar no fluxograma —
 // ver FluxogramaViewer.tsx.
 export default function CondutaProntuarioPanel({ node, trilhaDeDecisoes }: Props) {
+  const modo = useHistorico();
   const [aberto, setAberto] = useState(false);
   const [texto, setTexto] = useState(() => gerarTextoConduta(node, trilhaDeDecisoes));
 
@@ -50,7 +52,7 @@ export default function CondutaProntuarioPanel({ node, trilhaDeDecisoes }: Props
     const lista = obterPacientes(escalaSelecionadaId);
     setPacientes(lista);
     setPacienteSelecionado((atual) => (atual && lista.includes(atual) ? atual : lista[0] ?? ""));
-  }, [escalaSelecionadaId]);
+  }, [escalaSelecionadaId, modo]);
 
   useEffect(() => {
     if (!escalaSelecionadaId || !pacienteSelecionado) {
@@ -64,7 +66,7 @@ export default function CondutaProntuarioPanel({ node, trilhaDeDecisoes }: Props
     ).length;
 
     setEntradasDoPaciente(quantidade);
-  }, [escalaSelecionadaId, pacienteSelecionado]);
+  }, [escalaSelecionadaId, pacienteSelecionado, modo]);
 
   function adicionarTendencia() {
     const escala = escalasDoNode.find((e) => e.id === escalaSelecionadaId);
@@ -104,7 +106,8 @@ export default function CondutaProntuarioPanel({ node, trilhaDeDecisoes }: Props
         className="w-full rounded-lg border border-rule bg-paper p-3 text-[16px] text-ink outline-none focus:border-accent"
       />
 
-      {escalasDoNode.length > 0 && (
+      {escalasDoNode.length > 0 && modo !== "novo" && <ProtecaoHistorico />}
+      {escalasDoNode.length > 0 && modo === "aberto" && (
         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-rule-soft pt-3">
           {escalasDoNode.length > 1 && (
             <select

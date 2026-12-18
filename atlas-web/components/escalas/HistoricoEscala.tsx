@@ -64,15 +64,17 @@ export default function HistoricoEscala({
     );
   }, [escalaId, pacienteSelecionado, versao]);
 
-  function excluirEntrada(id: string) {
-    removerEntrada(id);
+  async function excluirEntrada(id: string) {
+    if (!window.confirm("Remover este resultado do histórico local?")) return;
+    try { await removerEntrada(id); } catch { window.alert("Não foi possível remover o resultado."); return; }
     setEntradas((atual) => atual.filter((e) => e.id !== id));
   }
 
-  function excluirPaciente() {
+  async function excluirPaciente() {
     if (!pacienteSelecionado) return;
 
-    removerPaciente(escalaId, pacienteSelecionado);
+    if (!window.confirm("Remover os resultados deste código somente nesta escala?")) return;
+    try { await removerPaciente(escalaId, pacienteSelecionado); } catch { window.alert("Não foi possível remover o histórico."); return; }
     setPacientes((atual) => atual.filter((p) => p !== pacienteSelecionado));
     setEntradas([]);
     setPacienteSelecionado("");
