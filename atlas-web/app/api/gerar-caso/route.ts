@@ -1,3 +1,4 @@
+import { conferirCaso } from "../../../lib/qualidadeCaso";
 import { NextRequest, NextResponse } from "next/server";
 
 import { casoSemAlternativasSchema } from "../../../lib/casoSemAlternativasSchema";
@@ -33,6 +34,7 @@ interface CorpoRequisicao {
   modo?: Modo;
   // Quando true, devolve o prompt e o responseSchema montados sem chamar
   // o Gemini — útil para revisar antes de gastar uma chamada de verdade.
+  eixo?: string;
   preview?: boolean;
 }
 
@@ -45,15 +47,15 @@ function paraFontes(inspiracao: ArtigoInspiracao[]): FonteInspiracao[] {
   return inspiracao.map((a) => ({ titulo: a.titulo, url: a.url }));
 }
 
-async function gerarEtapa1UmaVez(prompt: string) {
+async function gerarEtapa1UmaVez(prompt: string, alvo:string) {
   const texto = await chamarGemini(prompt, casoSemAlternativasJsonSchema);
-  return casoSemAlternativasSchema.parse(extrairJson(texto));
+  return conferirCaso(casoSemAlternativasSchema.parse(extrairJson(texto)),alvo);
 }
 
-async function gerarCasoLivreUmaVez(prompt: string): Promise<CasoLivre> {
+async function gerarCasoLivreUmaVez(prompt: string, alvo:string): Promise<CasoLivre> {
   const texto = await chamarGemini(prompt, casoLivreJsonSchema);
   const validado = casoLivreSchema.parse(extrairJson(texto));
-  return limparReferenciasInvalidas(validado);
+  return limparReferenciasInvalidas(conferirCaso(validado,alvo));
 }
 
 export async function POST(request: NextRequest) {
@@ -64,13 +66,14 @@ export async function POST(request: NextRequest) {
     corpo = {};
   }
 
+  if(!corpo || typeof corpo!=="object" || Array.isArray(corpo)) return NextResponse.json({erro:"Solicitação inválida."},{status:400});
   const modo: Modo = corpo.modo === "resposta-livre" ? "resposta-livre" : "multipla-escolha";
   const diagnosticoId = resolverDiagnosticoId(corpo.diagnosticoId);
   const termoIngles = termoInglesDoDiagnostico(diagnosticoId);
   const inspiracao = termoIngles ? await buscarInspiracao(termoIngles) : [];
 
   if (modo === "resposta-livre") {
-    const { prompt, dificuldade } = montarPromptCasoLivre(diagnosticoId, corpo.dificuldade, inspiracao);
+    const { prompt, dificuldade } = montarPromptCasoLivre(diagnosticoId, corpo.dificuldade, inspiracao, corpo.eixo);
 
     if (corpo.preview) {
       return NextResponse.json({
@@ -82,7 +85,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const resultado = await comUmaRetentativa(() => gerarCasoLivreUmaVez(prompt));
+    const resultado = await comUmaRetentativa(() => gerarCasoLivreUmaVez(prompt, diagnosticoId));
     if (resultado.ok) {
       return NextResponse.json({ casoLivre: resultado.valor, inspiracao: paraFontes(inspiracao) });
     }
@@ -90,7 +93,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(falha.corpo, { status: falha.status });
   }
 
-  const { prompt, dificuldade } = montarPromptEtapa1(diagnosticoId, corpo.dificuldade, inspiracao);
+  const { prompt, dificuldade } = montarPromptEtapa1(diagnosticoId, corpo.dificuldade, inspiracao, corpo.eixo);
 
   if (corpo.preview) {
     return NextResponse.json({
@@ -102,7 +105,7 @@ export async function POST(request: NextRequest) {
     });
   }
 
-  const resultado = await comUmaRetentativa(() => gerarEtapa1UmaVez(prompt));
+  const resultado = await comUmaRetentativa(() => gerarEtapa1UmaVez(prompt, diagnosticoId));
   if (resultado.ok) {
     return NextResponse.json({
       casoSemAlternativas: resultado.valor,

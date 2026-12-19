@@ -1,3 +1,4 @@
+import { conferirAlternativas } from "../../../lib/qualidadeCaso";
 import { NextRequest, NextResponse } from "next/server";
 
 import { casoGeradoSchema, type CasoGerado } from "../../../lib/casoGeradoSchema";
@@ -94,6 +95,7 @@ async function gerarDistratoresUmaVez(casoSemAlternativas: CasoSemAlternativas):
   const texto = await chamarGemini(prompt, distratoresJsonSchema);
   const distratores = distratoresRespostaSchema.parse(extrairJson(texto));
 
+  conferirAlternativas(casoSemAlternativas,distratores);
   const combinado = combinarComDistratores(casoSemAlternativas, distratores);
   const validado = casoGeradoSchema.parse(combinado);
   return limparReferenciasInvalidas(validado);

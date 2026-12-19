@@ -46,6 +46,7 @@ export default function CasosClinicosPage({
 
   const [painelAberto, setPainelAberto] = useState(false);
   const [diagnosticoEscolhido, setDiagnosticoEscolhido] = useState("");
+  const [eixo,setEixo]=useState("");
   const [dificuldade, setDificuldade] = useState<Dificuldade>("classico");
   const [carregandoModo, setCarregandoModo] = useState<ModoGeracao | null>(null);
   // Só usada no modo múltipla-escolha, que agora são 2 chamadas ao
@@ -72,7 +73,7 @@ export default function CasosClinicosPage({
               headers: { "content-type": "application/json" },
               body: JSON.stringify({
                 diagnosticoId: diagnosticoEscolhido || undefined,
-                dificuldade,
+                dificuldade, eixo,
                 modo,
               }),
             }),
@@ -109,7 +110,7 @@ export default function CasosClinicosPage({
             headers: { "content-type": "application/json" },
             body: JSON.stringify({
               diagnosticoId: diagnosticoEscolhido || undefined,
-              dificuldade,
+              dificuldade, eixo,
               modo,
             }),
           }),
@@ -202,8 +203,8 @@ export default function CasosClinicosPage({
               </p>
 
               {fontes.length > 0 && (
-                <p className="mt-2 text-xs text-alert-muted">
-                  Inspirado em:{" "}
+                <details className="mt-2 text-sm text-alert-muted">
+                  <summary className="cursor-pointer">Artigos de inspiração · podem revelar o diagnóstico</summary>
                   {fontes.map((f, i) => (
                     <span key={f.url}>
                       {i > 0 && "; "}
@@ -217,7 +218,7 @@ export default function CasosClinicosPage({
                       </a>
                     </span>
                   ))}
-                </p>
+                </details>
               )}
             </div>
 
@@ -263,6 +264,14 @@ export default function CasosClinicosPage({
                   clinicamente, e pode conter erros.
                 </p>
 
+                <label className="block text-sm font-medium">Objetivo da consulta
+                  <select value={eixo} onChange={e=>setEixo(e.target.value)} className="mt-2 block w-full rounded-lg border border-rule bg-paper p-3">
+                    <option value="">Variar a cada caso</option>
+                    <option value="curso">Anamnese e evolução longitudinal</option>
+                    <option value="diferencial">Diferenciar hipóteses próximas</option>
+                    <option value="manejo">Resposta parcial e decisão terapêutica</option>
+                  </select>
+                </label>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label className="mb-2 block text-sm font-medium text-ink-2">

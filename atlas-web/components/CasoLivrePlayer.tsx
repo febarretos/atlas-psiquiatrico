@@ -56,6 +56,7 @@ export default function CasoLivrePlayer({ caso }: Props) {
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify({
+              contexto: [caso.vinheta,...caso.perguntasAbertas.slice(0,etapaAtual+1).map(p=>p.contextoAdicional)].filter(Boolean).join("\n"),
               pergunta: etapa.pergunta,
               gabaritoInterno: etapa.gabaritoInterno,
               respostaDoUsuario: rascunho,
@@ -145,7 +146,7 @@ export default function CasoLivrePlayer({ caso }: Props) {
         {caso.perguntasAbertas.slice(0, etapaAtual + 1).map((p, i) => {
           const tentativasDaEtapa = tentativas[i] ?? [];
           const ultimaTentativa = tentativasDaEtapa[tentativasDaEtapa.length - 1];
-          const liberado = ultimaTentativa?.avaliacao.proximaEtapaLiberada ?? false;
+          const liberado = !!ultimaTentativa;
           const ehAtual = i === etapaAtual && !concluido;
 
           return (
@@ -204,7 +205,7 @@ export default function CasoLivrePlayer({ caso }: Props) {
                     value={rascunho}
                     onChange={(e) => setRascunho(e.target.value)}
                     rows={4}
-                    placeholder="Escreva sua resposta..."
+                    maxLength={4000} placeholder="Justifique com os achados da consulta…"
                     disabled={enviando}
                     className="w-full rounded-lg border border-rule bg-paper p-4 text-ink outline-none focus:border-accent"
                   />

@@ -2,9 +2,10 @@ import { z } from "zod";
 
 // Corpo aceito por app/api/avaliar-resposta-livre.
 export const avaliarRespostaLivreRequestSchema = z.object({
+  contexto: z.string().max(20000).optional(),
   pergunta: z.string().min(1),
   gabaritoInterno: z.string().min(1),
-  respostaDoUsuario: z.string().min(1),
+  respostaDoUsuario: z.string().trim().min(1).max(4000),
 });
 
 export type AvaliarRespostaLivreRequest = z.infer<typeof avaliarRespostaLivreRequestSchema>;
