@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
+import { ordemDaRodada } from "../lib/apresentacaoSimulador";
 import Badge from "./Badge";
 import BotaoCopiarProntuario from "./BotaoCopiarProntuario";
 import MedicamentoMiniCard from "./fluxogramas/MedicamentoMiniCard";
@@ -59,7 +60,7 @@ function gerarFeedbackQualidade(opcoesEscolhidas: OpcaoInterativa[]): string {
   const problematicas = comQualidade.filter((o) => o.qualidadeDecisao === "problematica").length;
 
   if (problematicas === 0 && ideais === total) {
-    return "Conduta exemplar: todas as decisões tomadas ao longo do caso foram as mais adequadas clinicamente. Esse é o padrão a manter na prática real.";
+    return "Suas escolhas coincidiram com as opções preferidas nesta vinheta.";
   }
 
   if (problematicas === 0) {
@@ -101,6 +102,7 @@ function gerarFeedbackCorreta(opcoesComCorreta: OpcaoInterativa[]): string {
 // dispara o modo MCQ (trava a etapa, exige "Continuar" pra avançar);
 // `qualidadeDecisao` dispara o modo narrativo (avança direto, sem travar).
 export default function CasoInterativoPlayer({ caso }: Props) {
+  const [rodada, mudarRodada] = useState(0);
   const [historico, setHistorico] = useState<PassoHistorico[]>([{ noId: caso.noInicialId }]);
   const [aguardandoContinuar, setAguardandoContinuar] = useState(false);
 
@@ -156,6 +158,7 @@ export default function CasoInterativoPlayer({ caso }: Props) {
   }
 
   function reiniciar() {
+    mudarRodada(n=>n+1);
     setHistorico([{ noId: caso.noInicialId }]);
     setAguardandoContinuar(false);
   }
@@ -183,7 +186,7 @@ export default function CasoInterativoPlayer({ caso }: Props) {
   return (
     <div>
       {usaTurno && (
-        <div className="mb-6 flex items-center gap-2">
+        <div className="mb-6 flex items-center gap-2 overflow-x-auto">
           {TURNOS.map((turno, i) => (
             <div key={turno} className="flex flex-1 flex-col items-center gap-1.5">
               <div
@@ -211,13 +214,13 @@ export default function CasoInterativoPlayer({ caso }: Props) {
       </div>
 
       {caminhoPercorrido.length > 0 && (
-        <div className="mb-6 max-h-80 overflow-y-auto rounded-xl border border-rule bg-panel p-5">
+        <div className="mb-6 max-h-56 overflow-y-auto rounded-xl border border-rule bg-panel p-4">
           <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-3">
-            Histórico
+            Histórico · recentes primeiro
           </div>
 
           <ol className="space-y-4">
-            {caminhoPercorrido.map((passo, index) => {
+            {[...caminhoPercorrido].reverse().map((passo, index) => {
               const no = nosPorId.get(passo.noId);
               if (!no) return null;
 
@@ -263,7 +266,7 @@ export default function CasoInterativoPlayer({ caso }: Props) {
           )}
 
           <div className={noAtual.pergunta ? "mt-4 flex flex-col gap-3" : "mt-6 flex flex-col gap-3"}>
-            {noAtual.opcoes.map((opcao, idx) => {
+            {ordemDaRodada(noAtual.opcoes, caso.id + "/" + noAtual.id, rodada).map((opcao, idx) => {
               const respondida = aguardandoContinuar && passoAtual.opcaoEscolhida !== undefined;
               const selecionada = respondida && passoAtual.opcaoEscolhida === opcao;
               const mostrarCorreta = respondida && opcao.correta;
@@ -271,7 +274,7 @@ export default function CasoInterativoPlayer({ caso }: Props) {
               const ehMcq = opcao.correta !== undefined;
 
               return (
-                <div key={idx}>
+                <div key={noAtual.id + "-" + idx}>
                   <button
                     type="button"
                     disabled={respondida}

@@ -26,9 +26,7 @@ export default function SimuladorEmergenciaPage() {
         <h1 className="text-4xl font-bold text-ink">Simulador de Emergência</h1>
 
         <p className="mt-3 text-ink-2">
-          Sinais vitais evoluem a cada turno e a conduta certa precisa vir a tempo. Você entra na
-          sala vermelha sem saber o diagnóstico — a primeira decisão é a hipótese clínica, antes de
-          qualquer conduta.
+          Registre sua hipótese, escolha as condutas iniciais e reavalie a resposta. Cada cenário termina com uma pergunta clínica e uma revisão das decisões. Os sinais vitais são ilustrativos.
         </p>
       </div>
 

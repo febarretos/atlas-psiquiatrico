@@ -21,6 +21,8 @@ export function GET() {
     "/fluxogramas",
     "/emergencias",
     "/assistente",
+    "/gestacao",
+    "/interacoes",
     // Estes módulos ficavam de fora da lista — quem abrisse qualquer um
     // deles offline caía em erro, mesmo com o indicador do topo dizendo
     // "offline" como se o app inteiro estivesse disponível.

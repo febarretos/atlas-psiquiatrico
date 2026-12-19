@@ -30,11 +30,12 @@ export default function ResultadoBadge({ casoId }: { casoId: string }) {
 
   if (!melhor) return null;
 
-  if (melhor.desfecho === "estabilizacao") {
-    return <Badge color="green">✓ estabilizado em {melhor.turnosUsados} turnos</Badge>;
+  if (melhor.desfecho === "concluido") {
+    return <Badge color="green">Objetivos cumpridos</Badge>;
   }
   if (melhor.desfecho === "tempo-esgotado") {
     return <Badge color="yellow">tempo esgotado</Badge>;
   }
-  return <Badge color="red">óbito</Badge>;
+  if (melhor.desfecho === "revisar") return <Badge color="yellow">Revisar decisões</Badge>;
+  return <Badge color="red">Cenário crítico</Badge>;
 }

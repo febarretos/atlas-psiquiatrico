@@ -139,7 +139,7 @@ export const aLigacaoDeDespedida: CasoClinico = {
           consequencia:
             "Dado o risco iminente já identificado (plano específico + meio letal acessível + comportamento preparatório em curso), essa conduta subestima a gravidade do momento.",
           qualidadeDecisao: "problematica",
-          proximoNoId: "evolucao-tensa",
+          proximoNoId: "evolucao-critica",
         },
       ],
     },
@@ -220,7 +220,7 @@ export const aLigacaoDeDespedida: CasoClinico = {
           consequencia:
             "Na reavaliação, Marcos ainda hesita ao ser perguntado sobre a arma — ela nunca foi removida da casa. Isso muda a decisão.",
           qualidadeDecisao: "ideal",
-          proximoNoId: "conduta-protetiva",
+          proximoNoId: "reavaliacao-final",
         },
         {
           texto: "Aceitar a melhora aparente e liberar Marcos para casa.",
@@ -228,6 +228,25 @@ export const aLigacaoDeDespedida: CasoClinico = {
             "A arma carregada continua na residência, e o fator de risco mais concreto do caso nunca foi endereçado.",
           qualidadeDecisao: "problematica",
           proximoNoId: "evolucao-critica",
+        },
+      ],
+    },
+    {
+      id: "reavaliacao-final",
+      turno: "evolucao",
+      narrativa: "Ao ser reavaliado, Marcos confirma que ainda pensa em morrer e que a arma continua acessível. Rafael diz que não consegue garantir supervisão em casa. Como conduzir a situação agora?",
+      opcoes: [
+        {
+          texto:"Manter a proteção no serviço, articular internação com Marcos e a equipe e providenciar restrição segura de acesso ao meio letal.",
+          consequencia:"Marcos aceita a internação, e a equipe coordena com a rede de apoio a restrição de acesso à arma.",
+          qualidadeDecisao:"ideal",
+          proximoNoId:"evolucao-boa",
+        },
+        {
+          texto:"Liberar Marcos com retorno ambulatorial agendado e contato telefônico com Rafael.",
+          consequencia:"Persistem a ideação, o acesso ao meio letal e a dificuldade de supervisão.",
+          qualidadeDecisao:"problematica",
+          proximoNoId:"evolucao-critica",
         },
       ],
     },
@@ -267,6 +286,7 @@ export const aLigacaoDeDespedida: CasoClinico = {
   ],
 
   referencias: [
+    "Betz e Boudreaux. Managing Suicidal Patients in the Emergency Department. https://pmc.ncbi.nlm.nih.gov/articles/PMC4724471/",
     "American Psychiatric Association (APA). Practice Guideline for the Assessment and Treatment of Patients with Suicidal Behaviors.",
     "Posner K, et al. The Columbia-Suicide Severity Rating Scale (C-SSRS). Am J Psychiatry. 2011.",
     "World Health Organization (WHO). Preventing suicide: a resource for primary health care workers.",

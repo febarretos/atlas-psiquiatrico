@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
+import { estadoMonitor } from "../../lib/apresentacaoSimulador";
 import type { SinaisVitais } from "../../data/simulador-emergencia/types";
 import type { Desfecho } from "../../lib/motorSimuladorEmergencia";
 import { ALTURA_MONITOR, LARGURA_MONITOR } from "./monitorConstantes";
@@ -16,10 +17,7 @@ interface Props {
   emAlarme: boolean;
   pulso: PulsoAcao | null;
   mudo: boolean;
-  // Quando não-nulo, o monitor congela o traçado (flatline) e silencia
-  // o áudio — antes desta troca, o monitor em Phaser continuava
-  // batendo/alarmando depois do óbito do paciente (achado de auditoria
-  // de produto), porque nada tratava o desfecho como estado visual.
+  // Fim da rodada silencia o áudio. Apenas óbito produz linha reta.
   desfecho: Desfecho | null;
 }
 
@@ -93,22 +91,26 @@ export default function MonitorCanvas({ sinais, emAlarme, pulso, mudo, desfecho 
   }, [sinais, emAlarme, mudo, desfecho]);
 
   useEffect(() => {
-    if (!pulso || pulso.nonce === ultimoPulsoNonceRef.current) return;
+    if (!pulso) { pulsoRef.current = null; }
+    if (pulso && pulso.nonce !== ultimoPulsoNonceRef.current) {
     ultimoPulsoNonceRef.current = pulso.nonce;
     pulsoRef.current = { tipo: pulso.tipo, inicioMs: performance.now() };
 
+    }
+    if (mudo) return;
     // Gesto de usuário real (clique numa conduta) — é o que os
     // navegadores exigem antes de liberar áudio.
     if (!audioCtxRef.current) {
       const AudioContextCtor =
         window.AudioContext ??
         (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      audioCtxRef.current = new AudioContextCtor();
+      if (!AudioContextCtor) return;
+      try { audioCtxRef.current = new AudioContextCtor(); } catch { return; }
     }
     if (audioCtxRef.current.state === "suspended") {
-      void audioCtxRef.current.resume();
+      void audioCtxRef.current.resume().catch(() => undefined);
     }
-  }, [pulso]);
+  }, [pulso, mudo]);
 
   useEffect(() => {
     return () => {
@@ -133,7 +135,7 @@ export default function MonitorCanvas({ sinais, emAlarme, pulso, mudo, desfecho 
 
     function tocarTom(frequenciaHz: number, duracaoMs: number, tipo: OscillatorType, volume: number) {
       const audioCtx = audioCtxRef.current;
-      if (mudoRef.current || !audioCtx || audioCtx.state !== "running") return;
+      if (desfechoRef.current !== null || mudoRef.current || !audioCtx || audioCtx.state !== "running") return;
       const osc = audioCtx.createOscillator();
       const ganho = audioCtx.createGain();
       osc.type = tipo;
@@ -278,7 +280,6 @@ export default function MonitorCanvas({ sinais, emAlarme, pulso, mudo, desfecho 
         12,
         36
       );
-      ctx!.fillText(`risco ${sinaisAtuais.riscoIminente.toFixed(0)}/10`, 12, 54);
 
       ctx!.font = "16px monospace";
       ctx!.fillStyle = "#38bdf8";
@@ -291,7 +292,7 @@ export default function MonitorCanvas({ sinais, emAlarme, pulso, mudo, desfecho 
 
     function quadro(tempoMs: number) {
       if (!ativo) return;
-      const morto = desfechoRef.current !== null;
+      const { linhaReta: morto, ativo: emCurso } = estadoMonitor(desfechoRef.current);
 
       ctx!.fillStyle = COR_FUNDO;
       ctx!.fillRect(0, 0, LARGURA_MONITOR, ALTURA_MONITOR);
@@ -300,9 +301,9 @@ export default function MonitorCanvas({ sinais, emAlarme, pulso, mudo, desfecho 
       desenharTraco(tempoMs, morto);
       desenharSpo2();
       desenharCalor(tempoMs, morto);
-      desenharAlarme(tempoMs, morto);
+      if (emCurso) desenharAlarme(tempoMs, morto);
       desenharTextos();
-      desenharPulso(tempoMs);
+      if (emCurso) desenharPulso(tempoMs);
 
       animId = requestAnimationFrame(quadro);
     }

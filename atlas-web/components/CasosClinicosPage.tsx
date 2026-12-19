@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
+import { resumoCaminhos } from "../lib/apresentacaoSimulador";
 import Badge from "./Badge";
 import CasoInterativoPlayer from "./CasoInterativoPlayer";
 import CasoLivrePlayer from "./CasoLivrePlayer";
@@ -370,8 +371,8 @@ export default function CasosClinicosPage({
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-2">
-                  <Badge color="blue">{c.categoria}</Badge>
-                  <Badge color="gray">{c.nos.length} etapa(s)</Badge>
+                  <Badge color="blue">{c.nos.some(n=>n.turno) ? "Decisões clínicas" : "Múltipla escolha"}</Badge>
+                  <Badge color="gray">{resumoCaminhos(c)}</Badge>
                 </div>
               </Link>
             ))}

@@ -31,7 +31,7 @@ export default async function CasoClinicoDetalhe({
           </h1>
 
           <div className="mt-5">
-            <Badge color="blue">{caso.categoria}</Badge>
+            <Badge color="blue">{caso.nos.some(n=>n.turno) ? "Decisões clínicas" : "Múltipla escolha"}</Badge>
           </div>
         </div>
 

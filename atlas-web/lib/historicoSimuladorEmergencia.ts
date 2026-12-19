@@ -5,15 +5,15 @@
 // não havia motivo mecânico pra jogar de novo (achado de auditoria de
 // produto).
 
-import type { Desfecho } from "./motorSimuladorEmergencia";
+import type { Resultado } from "./rodadaEmergencia";
 
-const CHAVE_ARMAZENAMENTO = "atlas-psiquiatrico:historico-simulador-emergencia";
+const CHAVE_ARMAZENAMENTO = "atlas-psiquiatrico:historico-simulador-emergencia:v2";
 
 export interface EntradaHistoricoSimulador {
   id: string;
   casoId: string;
   dataISO: string;
-  desfecho: Desfecho;
+  desfecho: Resultado;
   turnosUsados: number;
   acoesIncorretasCount: number;
   // null quando o caso não tem hipotesesDiferenciais (não deveria
@@ -38,7 +38,7 @@ function carregarTudo(): EntradaHistoricoSimulador[] {
 function salvarTudo(entradas: EntradaHistoricoSimulador[]) {
   if (typeof window === "undefined") return;
 
-  window.localStorage.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify(entradas));
+  try { window.localStorage.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify(entradas)); } catch { /* A revisão funciona sem armazenamento. */ }
 }
 
 export function obterHistoricoDoCaso(casoId: string): EntradaHistoricoSimulador[] {
@@ -47,12 +47,8 @@ export function obterHistoricoDoCaso(casoId: string): EntradaHistoricoSimulador[
     .sort((a, b) => a.dataISO.localeCompare(b.dataISO));
 }
 
-// "Melhor" = estabilizado (sempre melhor que tempo-esgotado, que é
-// sempre melhor que óbito); entre estabilizações, menos turnos e menos
-// condutas incorretas ganha. Usado só pra decidir o que mostrar no
-// badge da listagem — não afeta o motor do jogo.
 function pontuarParaRanking(e: EntradaHistoricoSimulador): number {
-  const pesoDesfecho = e.desfecho === "estabilizacao" ? 0 : e.desfecho === "tempo-esgotado" ? 1000 : 2000;
+  const pesoDesfecho = e.desfecho === "concluido" ? 0 : e.desfecho === "revisar" ? 500 : e.desfecho === "tempo-esgotado" ? 1000 : 2000;
   return pesoDesfecho + e.turnosUsados + e.acoesIncorretasCount * 2;
 }
 
@@ -71,7 +67,7 @@ export function salvarEntrada(
   entrada: Omit<EntradaHistoricoSimulador, "id" | "dataISO"> & { dataISO?: string }
 ): EntradaHistoricoSimulador {
   const nova: EntradaHistoricoSimulador = {
-    id: `${entrada.casoId}-${window.crypto.randomUUID()}`,
+    id: `${entrada.casoId}-${window.crypto.randomUUID?.() ?? Date.now()}`,
     dataISO: entrada.dataISO ?? new Date().toISOString(),
     ...entrada,
   };
