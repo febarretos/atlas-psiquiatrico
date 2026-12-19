@@ -1,9 +1,9 @@
+import Link from "next/link";
+import { resumoGestacao } from "../lib/gestacao";
 import { Medicamento } from "../data/types";
 import {
   corCargaAnticolinergica,
-  corGravidez,
   corLactacao,
-  rotuloGravidez,
   rotuloLactacao,
 } from "../lib/populacoesEspeciais";
 import Badge from "./Badge";
@@ -150,13 +150,7 @@ export default function ComparisonTable({
     {
       titulo: "Gravidez",
       render: (m: Medicamento) =>
-        m.gravidezCategoria ? (
-          <Badge color={corGravidez[m.gravidezCategoria]}>
-            {rotuloGravidez[m.gravidezCategoria]}
-          </Badge>
-        ) : (
-          <span className="text-ink-4">—</span>
-        ),
+        <Link href={"/gestacao?farmaco="+encodeURIComponent(m.nome)} className="text-sm text-accent underline">{resumoGestacao(m.nome) ?? "Consultar guia"}</Link>,
     },
     {
       titulo: "Lactação",

@@ -1,3 +1,4 @@
+import { resumoGestacao, seguimento, porIndicacao, niveis } from "../../../lib/gestacao";
 import Link from "next/link";
 import { medicamentos } from "../../../data/medicamentos";
 import { diagnosticos } from "../../../data/diagnosticos";
@@ -17,7 +18,6 @@ import Rating from "../../../components/Rating";
 import VisitaTracker from "../../../components/VisitaTracker";
 import {
   corCargaAnticolinergica,
-  corGravidez,
   corLactacao,
 } from "../../../lib/populacoesEspeciais";
 import { normalizeEffectKey } from "../../../lib/effectScale";
@@ -29,11 +29,7 @@ interface Props {
   }>;
 }
 
-const ROTULO_GESTACAO_CURTO: Record<string, string> = {
-  preferencial: "Preferencial",
-  cautela: "Cautela",
-  evitar: "Evitar",
-};
+
 
 const ROTULO_LACTACAO_CURTO: Record<string, string> = {
   compativel: "Compatível",
@@ -82,6 +78,8 @@ export default async function Medicamento({
     notFound();
   }
 
+  const gestacao = porIndicacao(medicamento.nome).filter(l=>l.titulo !== "Valproato por indicação");
+  const acompanhamento = seguimento.find(g=>g.nomes.includes(medicamento.nome));
   const qtKey = normalizeEffectKey(medicamento.qt);
   const qtAlto = qtKey === "alto" || qtKey === "muitoalto";
 
@@ -301,13 +299,15 @@ export default async function Medicamento({
                 <span className="font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
                   Gravidez
                 </span>
-                {medicamento.gravidezCategoria && (
-                  <Badge color={corGravidez[medicamento.gravidezCategoria]}>
-                    {ROTULO_GESTACAO_CURTO[medicamento.gravidezCategoria]}
-                  </Badge>
-                )}
+                <span className="text-xs text-accent">{resumoGestacao(medicamento.nome) ?? "Avaliação individual"}</span>
               </div>
-              <div className="mt-1.5 text-[13px] text-ink-2">{medicamento.gravidez}</div>
+              <div className="mt-1.5 text-[13px] text-ink-2">
+                {gestacao.map(l=><p key={l.titulo}>{l.titulo} · {niveis[l.nivel]}</p>)}
+                {acompanhamento && <p className="mt-2">{acompanhamento.nota}</p>}
+                {medicamento.nome === "Valproato" && <p className="mt-2">A bula brasileira de Depakote contraindica a profilaxia de enxaqueca na gestação.</p>}
+                {!gestacao.length && !acompanhamento && medicamento.gravidez}
+              </div>
+              <Link className="mt-2 inline-block text-sm font-medium text-accent underline" href={"/gestacao?farmaco="+encodeURIComponent(medicamento.nome)}>Consultar gestação por indicação →</Link>
             </div>
 
             <div className="rounded-xl border border-rule bg-panel px-[18px] py-3.5">

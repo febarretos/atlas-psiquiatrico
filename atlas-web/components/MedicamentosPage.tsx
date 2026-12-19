@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { resumoGestacao, porIndicacao } from "../lib/gestacao";
 import Link from "next/link";
 
 import { Medicamento } from "../data/types";
@@ -21,24 +22,12 @@ interface Filtro {
 }
 
 const filtrosDisponiveis: Filtro[] = [
-  { chave: "gravidez", rotulo: "Preferencial na gravidez" },
+  { chave: "gravidez", rotulo: "1ª linha em alguma indicação na gestação" },
   { chave: "sedacao", rotulo: "Sedação baixa" },
   { chave: "peso", rotulo: "Baixo ganho de peso" },
 ];
 
 const NIVEIS_BAIXOS: EffectLevel[] = ["nenhum", "muitobaixo", "baixo"];
-
-const ROTULO_GESTACAO: Record<string, string> = {
-  preferencial: "Preferencial",
-  cautela: "Cautela",
-  evitar: "Evitar",
-};
-
-const SELO_GESTACAO_CLASSES: Record<string, string> = {
-  preferencial: "border-ok-border bg-ok-bg text-ok",
-  cautela: "border-warn-border bg-warn-bg text-warn",
-  evitar: "border-alert-border bg-alert-bg text-alert",
-};
 
 function EixoRisco({ valor }: { valor: string }) {
   const key = normalizeEffectKey(valor);
@@ -78,7 +67,7 @@ export default function MedicamentosPage({
 
         if (termo && !texto.includes(termo)) return false;
 
-        if (filtrosAtivos.has("gravidez") && m.gravidezCategoria !== "preferencial") {
+        if (filtrosAtivos.has("gravidez") && !porIndicacao(m.nome).some(item=>item.nivel==="primeira")) {
           return false;
         }
 
@@ -109,13 +98,14 @@ export default function MedicamentosPage({
           </p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Link
             href="/medicamentos/classes"
             className="whitespace-nowrap rounded-md border border-rule bg-panel px-3 py-[7px] font-mono text-[11px] text-ink-2 transition-colors hover:border-accent hover:text-accent"
           >
             por classe
           </Link>
+          <Link className="rounded-md border border-accent-border bg-accent-soft px-3 py-2 text-xs text-accent" href="/gestacao">Gestação</Link>
           <Link
             href="/assistente"
             title="Comparação lado a lado está no Assistente de Medicação, modo manual"
@@ -187,13 +177,7 @@ export default function MedicamentosPage({
                 <EixoRisco valor={m.ganhoPeso} />
                 <EixoRisco valor={m.sexual} />
                 <div>
-                  {m.gravidezCategoria && (
-                    <span
-                      className={`rounded-full border px-2.5 py-[3px] text-[11px] ${SELO_GESTACAO_CLASSES[m.gravidezCategoria]}`}
-                    >
-                      {ROTULO_GESTACAO[m.gravidezCategoria]}
-                    </span>
-                  )}
+                  <span className="text-[11px] text-accent">{resumoGestacao(m.nome) ?? "Ver ficha"}</span>
                 </div>
               </Link>
             ))}
@@ -209,13 +193,7 @@ export default function MedicamentosPage({
               >
                 <div className="flex items-baseline justify-between gap-3">
                   <div className="text-[14.5px] font-medium text-ink">{m.nome}</div>
-                  {m.gravidezCategoria && (
-                    <span
-                      className={`whitespace-nowrap rounded-full border px-2.5 py-[3px] text-[11px] ${SELO_GESTACAO_CLASSES[m.gravidezCategoria]}`}
-                    >
-                      {ROTULO_GESTACAO[m.gravidezCategoria]}
-                    </span>
-                  )}
+                  <span className="text-[11px] text-accent">{resumoGestacao(m.nome) ?? "Ver ficha"}</span>
                 </div>
                 <div className="mt-0.5 text-[12px] text-ink-4">
                   {m.classe}

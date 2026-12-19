@@ -36,6 +36,7 @@ export function getIndiceBusca(): ItemBusca[] {
       sub: d.categoria,
       href: `/diagnosticos/${d.id}`,
     })),
+    { tipo: "Ferramenta", nome: "Psicofármacos na gestação", sub: "Psiquiatria perinatal", aliases: ["gestação", "gravidez", "gestante", "perinatal"], href: "/gestacao" },
     { tipo: "Ferramenta", nome: "Interações medicamentosas", sub: "Revisar combinações", aliases: ["interação", "interacoes", "polifarmácia"], href: "/interacoes" },
     ...escalas.map((e) => ({
       tipo: "Escala",

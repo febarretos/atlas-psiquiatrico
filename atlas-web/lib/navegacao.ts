@@ -31,6 +31,7 @@ export const grupos: GrupoMenu[] = [
   {
     titulo: "Ferramentas",
     itens: [
+      { nome: "Gestação", href: "/gestacao" },
       { nome: "Interações medicamentosas", href: "/interacoes" },
       { nome: "Assistente de Medicação", href: "/assistente" },
       { nome: "Entrevista Estruturada", href: "/entrevista-estruturada" },
