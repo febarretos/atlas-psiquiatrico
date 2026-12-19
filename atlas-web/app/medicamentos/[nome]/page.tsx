@@ -157,6 +157,7 @@ export default async function Medicamento({
       </div>
 
       <nav aria-label="Consultar este medicamento" className="mt-5 flex flex-wrap gap-3 text-sm font-medium text-accent print:hidden">
+        <Link className="rounded-lg border border-rule bg-panel px-4 py-3 hover:underline" href={"/comparar?farmaco="+encodeURIComponent(medicamento.nome)}>Comparar →</Link>
         <Link className="rounded-lg border border-accent-border bg-accent-soft px-4 py-3 hover:underline" href={"/interacoes?farmaco="+encodeURIComponent(medicamento.nome)}>Verificar interações →</Link>
         <Link className="rounded-lg border border-rule bg-panel px-4 py-3 hover:underline" href={"/gestacao?farmaco="+encodeURIComponent(medicamento.nome)}>Gestação por indicação →</Link>
       </nav>

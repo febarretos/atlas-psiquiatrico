@@ -37,6 +37,7 @@ test("encaminha consultas compostas e sinaliza termos ausentes",()=>{
     assert.deepEqual(u.searchParams.getAll("farmaco").sort(),["Escitalopram","Quetiapina"]);
   }
   assert.match(buscarNoIndice("interação lítio")[0].href,/interacoes\?farmaco=/);
-  assert.match(buscarNoIndice("lítio ibuprofeno")[0].href,/parcial=1/);
+  assert.match(buscarNoIndice("lítio ibuprofeno")[0].href,/farmaco=Ibuprofeno/);
+  assert.match(buscarNoIndice("lítio desconhecido")[0].href,/parcial=1/);
   assert.equal(buscarNoIndice("venvanse gravidez")[0].href,"/gestacao?farmaco=Lisdexanfetamina");
 });

@@ -31,6 +31,7 @@ export const grupos: GrupoMenu[] = [
   {
     titulo: "Ferramentas",
     itens: [
+      { nome: "Comparador farmacológico", href: "/comparar" },
       { nome: "Gestação", href: "/gestacao" },
       { nome: "Interações medicamentosas", href: "/interacoes" },
       { nome: "Assistente de Medicação", href: "/assistente" },
@@ -40,6 +41,7 @@ export const grupos: GrupoMenu[] = [
   {
     titulo: "Casos & prática",
     itens: [
+      { nome: "Consultório virtual", href: "/consultorio-virtual" },
       { nome: "Casos Clínicos", href: "/casos-clinicos" },
       { nome: "Simulador de Emergência", href: "/simulador-emergencia" },
     ],

@@ -22,6 +22,8 @@ export function GET() {
     "/emergencias",
     "/assistente",
     "/gestacao",
+    "/comparar",
+    "/consultorio-virtual",
     "/interacoes",
     // Estes módulos ficavam de fora da lista — quem abrisse qualquer um
     // deles offline caía em erro, mesmo com o indicador do topo dizendo

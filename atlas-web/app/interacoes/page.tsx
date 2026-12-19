@@ -7,7 +7,11 @@ import { medicamentos } from "../../data/medicamentos";
 import { avaliarPares, cobertura, especificos, avaliarConjunto, linkFonte } from "../../lib/interacoes";
 import { normalizarBusca } from "../../lib/normalizarBusca";
 
-const catalogo = [...medicamentos].sort((a,b) => a.nome.localeCompare(b.nome, "pt-BR"));
+import { externos } from "../../lib/externos";
+function ficha(n:string){
+  return externos.some(x=>x.nome===n)?<span>{n}</span>:<Link target="_blank" rel="noreferrer" className="text-accent underline" href={"/medicamentos/"+encodeURIComponent(n)}>{n}</Link>;
+}
+const catalogo = [...medicamentos,...externos].sort((a,b) => a.nome.localeCompare(b.nome, "pt-BR"));
 const total = catalogo.length * (catalogo.length - 1) / 2;
 
 export default function Interacoes() {
@@ -40,7 +44,7 @@ function Calculadora({inicial,parcial}:{inicial:string[];parcial:boolean}){
     <header>
       <p className="text-xs font-semibold uppercase tracking-widest text-accent">Ferramentas · Triagem em validação · 18 dez 2026</p>
       <h1 className="mt-2 font-serif text-4xl">Interações medicamentosas</h1>
-      <p className="mt-2 text-ink-2">Selecione dois ou mais medicamentos para consultar os alertas cadastrados.</p>
+      <p className="mt-2 text-ink-2">Selecione dois ou mais medicamentos. Há {medicamentos.length} fichas e {externos.length} itens adicionais exclusivos desta triagem.</p>
     </header>
     <aside className="rounded-xl border border-warn-border bg-warn-bg p-4 text-sm">
       <strong>Regras parciais · {cobertura} de {total.toLocaleString("pt-BR")} pares</strong>
@@ -106,14 +110,15 @@ function Calculadora({inicial,parcial}:{inicial:string[];parcial:boolean}){
       <p className="my-2 text-sm text-ink-2">Estes pares não têm regra específica nem por classe. Verifique também os riscos do conjunto. Abra as fichas para consultar as interações de cada medicamento.</p>
       <ul className="max-h-72 divide-y divide-rule overflow-auto">{pendentes.map(({a,b}) =>
         <li key={a+b} className="py-2">
-          <Link target="_blank" rel="noreferrer" className="text-accent underline" href={"/medicamentos/" + encodeURIComponent(a)}>{a}</Link> + <Link target="_blank" rel="noreferrer" className="text-accent underline" href={"/medicamentos/" + encodeURIComponent(b)}>{b}</Link>
+          {ficha(a)} + {ficha(b)}
         </li>)}</ul>
     </section>}
     {!!lista.length && <section className="space-y-3 rounded-xl border border-rule bg-panel p-5">
       <h2 className="font-semibold">Conferência das fichas do Atlas</h2>
       <p className="text-sm text-ink-2">Consulte também grupos de medicamentos e substâncias fora do catálogo. Cada lista descreve a ficha individual, sem confirmar uma interação entre os itens selecionados.</p>
       {lista.map(nome => {
-        const m = catalogo.find(item => item.nome === nome);
+        const m = medicamentos.find(item => item.nome === nome);
+        if(!m) return <p key={nome}>{nome} · apenas triagem de interações, sem ficha completa.</p>;
         return <details key={nome} className="border-t border-rule pt-3">
           <summary className="cursor-pointer font-medium">{nome} · {m?.interacoes?.length ?? 0} itens na ficha</summary>
           <ul className="my-3 list-disc space-y-1 pl-5 text-sm">

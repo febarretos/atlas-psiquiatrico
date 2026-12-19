@@ -1,3 +1,4 @@
+import { externos } from "./externos";
 import { medicamentos } from "../data/medicamentos";
 import { diagnosticos } from "../data/diagnosticos";
 import { escalas } from "../data/escalas";
@@ -36,6 +37,9 @@ export function getIndiceBusca(): ItemBusca[] {
       sub: d.categoria,
       href: `/diagnosticos/${d.id}`,
     })),
+    ...externos.map(m=>({tipo:"Interações",nome:m.nome,aliases:m.nomeComercial,sub:"Somente na calculadora",href:"/interacoes?farmaco="+encodeURIComponent(m.nome)})),
+    {tipo:"Ferramenta",nome:"Comparador farmacológico",sub:"Até quatro medicamentos",aliases:["comparar"],href:"/comparar"},
+    {tipo:"Ferramenta",nome:"Consultório virtual",sub:"Entrevista simulada",href:"/consultorio-virtual"},
     { tipo: "Ferramenta", nome: "Psicofármacos na gestação", sub: "Psiquiatria perinatal", aliases: ["gestação", "gravidez", "gestante", "perinatal"], href: "/gestacao" },
     { tipo: "Ferramenta", nome: "Interações medicamentosas", sub: "Revisar combinações", aliases: ["interação", "interacoes", "polifarmácia"], href: "/interacoes" },
     ...escalas.map((e) => ({
@@ -161,7 +165,7 @@ function atalhosClinicos(q:string): ItemBusca[] {
   if (!q.includes(" ")) return [];
   const gravidez = /\b(gestacao|gestante|gravidez|gravida)\b/.test(q);
   const interacao = /\b(interacao|interacoes|interage)\b/.test(q);
-  const termos = medicamentos.flatMap(m=>[m.nome,...(m.nomeComercial ?? [])]
+  const termos = [...medicamentos,...externos].flatMap(m=>[m.nome,...(m.nomeComercial ?? [])]
     .map(n=>({nome:m.nome, termo:limpar(n)}))).filter(t=>t.termo.length>=3)
     .sort((a,b)=>b.termo.length-a.termo.length);
   let resto=" "+q+" ";
@@ -176,9 +180,11 @@ function atalhosClinicos(q:string): ItemBusca[] {
   const extras=resto.split(" ").filter(t=>t&&!/^(gestacao|gestante|gravidez|gravida|na|em|a|o|de|da|do|e|ou|com|entre|interacao|interacoes|interage|medicamentosa|medicamentosas)$/.test(t));
   if(!gravidez&&!interacao&&lista.length===1&&!extras.length) return [];
   const itens:ItemBusca[]=[];
-  if(gravidez) for(const n of lista) itens.push({tipo:"Gestação",nome:n+" na gestação",
+  if(gravidez && lista.some(n=>externos.some(m=>m.nome===n)))
+    itens.push({tipo:"Gestação",nome:"Cobertura perinatal incompleta",sub:"Há medicamento sem ficha. Abrir guia geral",href:"/gestacao"});
+  if(gravidez) for(const n of lista.filter(x=>medicamentos.some(m=>m.nome===x))) itens.push({tipo:"Gestação",nome:n+" na gestação",
     sub:"Consultar por indicação",href:"/gestacao?farmaco="+encodeURIComponent(n)});
-  if(interacao||lista.length>1||extras.length) {
+  if(interacao||lista.length>1||extras.length||!itens.length) {
     const params=new URLSearchParams();
     for(const n of lista) params.append("farmaco",n);
     if(extras.length) params.set("parcial","1");

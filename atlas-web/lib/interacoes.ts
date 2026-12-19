@@ -172,6 +172,26 @@ for (const base of ["Citalopram","Escitalopram"]) {
     "A MHRA britânica contraindica o uso com outros prolongadores do QT. Aplicação da regra por classe. Confirmar a bula local e avaliar QTc e eletrólitos.", true);
 }
 const ordem: Regra["nivel"][] = [contra, evitar, "Revisão prioritária", ajustar, monitorar];
+const bulaLitio="bfececc8-b2ab-47d1-b126-1c6592bc9c26";
+const aines=["Ibuprofeno","Naproxeno","Indometacina"];
+regras.push(
+  {base:"Lítio",outros:aines,nivel:"Revisão prioritária",fonte:bulaLitio,
+   detalhe:"O anti-inflamatório pode reduzir a depuração renal do lítio e elevar a litemia. Rever a necessidade do AINE e intensificar o controle da litemia ao alterar o esquema."},
+  {base:"Lítio",outros:["Hidroclorotiazida","Furosemida"],nivel:"Revisão prioritária",fonte:bulaLitio,
+   detalhe:"A perda de sódio associada ao diurético pode reduzir a eliminação de lítio. Monitorar eletrólitos e litemia mais frequentemente e reavaliar a dose conforme evolução."},
+  {base:"Lítio",outros:["Enalapril","Captopril","Lisinopril","Valsartana"],nivel:"Revisão prioritária",fonte:bulaLitio,
+   detalhe:"O bloqueio do sistema renina-angiotensina pode elevar a litemia. Intensificar a monitorização dos níveis de lítio e avaliar sinais de toxicidade."},
+  {base:"Lítio",outros:["Losartana"],nivel:"Revisão prioritária",fonte:"0f3a6984-e601-4a74-9910-49ee5e352d6b",
+   detalhe:"Há relatos de aumento da litemia e toxicidade com antagonistas da angiotensina II. Monitorar o lítio sérico durante a associação."},
+  {base:"Clozapina",outros:["Ciprofloxacino"],nivel:"Revisão prioritária",fonte:clozapina,
+   detalhe:"Inibição forte da CYP1A2 com possível elevação importante da exposição à clozapina. Conferir o ajuste de dose na bula ao iniciar e ao retirar o antibiótico."},
+  {base:"Tramadol",outros:recap,classe:true,nivel:"Revisão prioritária",
+   fonte:"https://www.medsafe.govt.nz/profs/PUArticles/September2022/Opioids-and-serotonergic%20medicines-risk-of-serotonin-syndrome.html",
+   detalhe:"O tramadol tem alto potencial de interação serotoninérgica com ISRS e IRSN. Rever a analgesia e avaliar sinais de síndrome serotoninérgica, como clônus, agitação e hipertermia."}
+);
+for(const base of isrs) regras.push({base,classe:true,outros:[...aines,"Ácido acetilsalicílico","Varfarina"],nivel:"Monitorar",
+  detalhe:"ISRS podem comprometer a função plaquetária e aumentar o risco de sangramento, sobretudo gastrointestinal, com AINE, antiagregante ou anticoagulante. Rever história de sangramento e medicamentos concomitantes.",
+  fonte:"https://cpd.mhra.gov.uk/ssri/CON146583_16"});
 const indice = new Map<string, Regra[]>();
 const chave = (a: string,b: string) => [a,b].sort().join("|");
 for (const r of regras) for (const b of r.outros) {

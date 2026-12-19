@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { medicamentos } from "../data/medicamentos";
 import { avaliarPares, avaliarConjunto, cobertura, especificos, regras, linkFonte } from "./interacoes";
-const nomes = medicamentos.map(m => m.nome);
+import { externos } from "./externos";
+const nomes = [...medicamentos,...externos].map(m => m.nome);
 const todos = avaliarPares(nomes);
 
 test("cobertura por par sem duplicar mecanismos ou aceitar regras inválidas", () => {
@@ -50,7 +51,7 @@ test("sinais qualitativos simultâneos, sem duplicar uso, com limiar geriátrico
   assert.ok(avaliarConjunto(nomes,true).every(r=>r.envolvidos.length === new Set(r.envolvidos).size));
 });
 test("nomes de outros fármacos citados nas fichas têm regra para revisão", () => {
-  for (const m of medicamentos) for (const n of nomes) {
+  for (const m of medicamentos) for (const n of medicamentos.map(x=>x.nome)) {
     if (m.nome !== n && m.interacoes?.some(x => x.toLowerCase().includes(n.toLowerCase()))) {
       assert.ok(avaliarPares([m.nome,n])[0].regra, m.nome + n);
     }
@@ -63,4 +64,11 @@ test("prioriza a restrição de QT e preserva outros mecanismos", () => {
   assert.ok(par.alertas.some(r => r.detalhe.includes("serotoninérgica")));
   assert.equal(avaliarPares(["Risperidona","Paliperidona"])[0].regra.nivel,"Revisão prioritária");
   assert.ok(avaliarPares(["Bupropiona","Clozapina"])[0].alertas.some(r=>r.detalhe.includes("convulsivo")));
+});
+
+test("cada entrada adicional tem regra e pares não revisados continuam sem alerta inferido",()=>{
+  for(const e of externos) assert.ok(todos.some(p=>(p.a===e.nome||p.b===e.nome)&&p.regra));
+  assert.match(avaliarPares(["Lítio","Ibuprofeno"])[0].regra.detalhe,/litemia/);
+  assert.equal(avaliarPares(["Sertralina","Tramadol"])[0].regra.classe,true);
+  assert.ok(!avaliarPares(["Naproxeno","Ibuprofeno"])[0].regra);
 });

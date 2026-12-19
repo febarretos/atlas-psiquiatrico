@@ -11,10 +11,11 @@ import Rating from "./Rating";
 
 interface Props {
   medicamentos: Medicamento[];
+  foco?: string;
 }
 
 export default function ComparisonTable({
-  medicamentos,
+  medicamentos, foco="Tudo",
 }: Props) {
   const linhas = [
     {
@@ -174,42 +175,53 @@ export default function ComparisonTable({
           </Badge>
         ),
     },
+    {titulo:"Indicações da ficha",render:(m:Medicamento)=>m.indicacoes.join(" · ")||"—"},
+    {titulo:"Metabolização",render:(m:Medicamento)=>m.metabolizacao||"—"},
+    {titulo:"Função renal",render:(m:Medicamento)=>m.renal||"—"},
+    {titulo:"Função hepática",render:(m:Medicamento)=>m.hepatica||"—"},
+    {titulo:"Contraindicações",render:(m:Medicamento)=>m.contraIndicacoes?.join(" · ")||"—"},
+    {titulo:"Fontes da ficha",render:(m:Medicamento)=>m.referencias?.length?
+      <ul className="space-y-2 text-sm">{m.referencias.map((r,i)=><li key={i}>{r}</li>)}</ul>:"Sem referências cadastradas"},
   ];
+  const clinica=["Classe","Subclasse","Posologias","Meia-vida","Indicações da ficha","Metabolização","Contraindicações"];
+  const especiais=["Gravidez","Lactação","Insuficiência renal","Função renal","Função hepática"];
+  const visiveis=linhas.filter(({titulo:t})=>foco==="Tudo"||t==="Fontes da ficha"||
+    (foco==="Uso clínico"?clinica.includes(t):foco==="Populações especiais"?especiais.includes(t):!clinica.includes(t)&&!especiais.includes(t)));
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-rule bg-panel">
+    <div className="max-h-[70dvh] overflow-auto rounded-xl border border-rule bg-panel">
       <table className="min-w-full border-collapse">
-        <thead>
+        <thead className="sticky top-0 z-20 bg-panel">
           <tr className="border-b border-rule">
-            <th className="px-6 py-4 text-left text-sm font-semibold text-ink-2">
+            <th scope="col" className="sticky left-0 z-10 bg-panel px-2 py-4 text-left text-sm font-semibold text-ink-2">
               Característica
             </th>
 
             {medicamentos.map((m) => (
               <th
                 key={m.id}
-                className="px-6 py-4 text-left text-lg font-bold text-ink"
+                scope="col" className="min-w-52 bg-panel px-4 py-4 text-left text-lg font-bold text-ink"
               >
-                {m.nome}
+                <Link className="text-accent hover:underline" href={"/medicamentos/"+encodeURIComponent(m.nome)}>{m.nome}</Link>
               </th>
             ))}
           </tr>
         </thead>
 
         <tbody>
-          {linhas.map((linha) => (
+          {visiveis.map((linha) => (
             <tr
               key={linha.titulo}
               className="border-t border-rule"
             >
-              <td className="whitespace-nowrap px-6 py-4 font-medium text-ink-2">
+              <th scope="row" className="sticky left-0 w-32 min-w-28 break-words bg-paper px-2 py-4 text-left text-sm font-medium text-ink-2">
                 {linha.titulo}
-              </td>
+              </th>
 
               {medicamentos.map((m) => (
                 <td
                   key={`${m.id}-${linha.titulo}`}
-                  className="px-6 py-4 align-top text-ink"
+                  className="max-w-96 break-words px-4 py-4 align-top text-ink"
                 >
                   {linha.render(m)}
                 </td>
