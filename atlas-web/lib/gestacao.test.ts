@@ -29,3 +29,9 @@ test("separa restrições formais de dados insuficientes e localiza o guia", () 
   assert.equal(resumoGestacao("Vilazodona"), "Dados limitados");
   assert.equal(buscarNoIndice("gravidez")[0].href,"/gestacao");
 });
+
+test("todo o catálogo é abordado sem tratar antídoto de emergência como contraindicado", () => {
+  for (const m of medicamentos) assert.ok(resumoGestacao(m.nome),m.nome);
+  assert.equal(porIndicacao("Naloxona")[0].nivel,"indicado");
+  assert.equal(porIndicacao("Tiamina")[0].nivel,"indicado");
+});

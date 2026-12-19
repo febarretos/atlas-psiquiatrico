@@ -1,4 +1,4 @@
-import { resumoGestacao, seguimento, porIndicacao, niveis } from "../../../lib/gestacao";
+import { resumoGestacao, seguimento, porIndicacao, niveis, cenarios } from "../../../lib/gestacao";
 import Link from "next/link";
 import { medicamentos } from "../../../data/medicamentos";
 import { diagnosticos } from "../../../data/diagnosticos";
@@ -79,7 +79,8 @@ export default async function Medicamento({
   }
 
   const gestacao = porIndicacao(medicamento.nome).filter(l=>l.titulo !== "Valproato por indicação");
-  const acompanhamento = seguimento.find(g=>g.nomes.includes(medicamento.nome));
+  const acompanhamento = seguimento.find(g=>g.nomes.includes(medicamento.nome))
+    ?? cenarios.flatMap(c=>c.grupos).find(g=>g.nomes.includes(medicamento.nome));
   const qtKey = normalizeEffectKey(medicamento.qt);
   const qtAlto = qtKey === "alto" || qtKey === "muitoalto";
 

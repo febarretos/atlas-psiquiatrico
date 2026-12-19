@@ -1,4 +1,20 @@
 export const fontes = {
+  gab: ["UKTIS/BUMPS · Gabapentina","https://www.medicinesinpregnancy.org/leaflets-a-z/gabapentin/"],
+  pro: ["UKTIS/BUMPS · Propranolol","https://www.medicinesinpregnancy.org/leaflets-a-z/propranolol/"],
+  zol: ["UKTIS/BUMPS · Zolpidem","https://www.medicinesinpregnancy.org/leaflets-a-z/zolpidem/"],
+  nalt: ["Reino Unido · Tratamento do uso de álcool, seção 10","https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/10-pharmacological-interventions"],
+  alc: ["UKTIS · Acamprosato","https://uktis.org/monographs/use-of-acamprosate-in-pregnancy/"],
+  th2: ["RCOG · Hiperêmese, 2024","https://pubmed.ncbi.nlm.nih.gov/38311315/"],
+  nal4: ["ACOG · Opioides na gestação","https://www.ncsbn.org/public-files/2017_ACOG_Committee_Opinion.pdf"],
+  fluma: ["DailyMed · Flumazenil","https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1855bb03-392f-4a0d-8361-24fc2a0e635e"],
+  dan: ["MHAUS · Hipertermia maligna na gestação","https://www.mhaus.org/faqs/category/frequently-asked-questions-about/mh-and-pregnancy/"],
+  prol: ["Endocrine Society · Hiperprolactinemia, seção 6","https://academic.oup.com/jcem/article/96/2/273/2709487"],
+  bip: ["HPRA · Akineton","https://assets.hpra.ie/products/Human/25753/Licence_PA1253-001-001_17122020173233.pdf"],
+  cip: ["DailyMed · Ciproeptadina","https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e6d91eae-db29-4e62-89da-1ad764de7ae1"],
+  done: ["SmPC · Donepezila","https://www.medicines.org.uk/emc/product/15004/smpc"],
+  gala: ["SmPC · Galantamina","https://www.medicines.org.uk/emc/product/10499/smpc"],
+  riva: ["SmPC · Rivastigmina","https://www.medicines.org.uk/emc/product/8494/smpc"],
+  mem: ["SmPC · Memantina","https://www.medicines.org.uk/emc/product/718/smpc"],
   adhd: ["Bröms et al. · Atomoxetina, 2023", "https://pubmed.ncbi.nlm.nih.gov/36652686/"],
   st: ["Huybrechts et al. · Estimulantes, 2018", "https://pubmed.ncbi.nlm.nih.gov/29238795/"],
   rec: ["Viguera et al. · Recorrência bipolar, 2007", "https://pubmed.ncbi.nlm.nih.gov/18056236/"],
@@ -49,6 +65,7 @@ export const fontes = {
 } as const;
 export type Fonte = keyof typeof fontes;
 export const niveis = {
+  indicado: "Indicado neste contexto",
   primeira: "Primeira linha farmacológica",
   segunda: "Segunda linha",
   terceira: "Terceira linha",
@@ -159,6 +176,49 @@ export const cenarios: Cenario[] = [
     ],
   },
   {
+    titulo: "Insônia e tratamentos adjuvantes",
+    contexto: "Indicações distintas. A segurança reprodutiva não estabelece eficácia para sintomas psiquiátricos fora da bula.",
+    grupos: [
+      grupo("possivel","Zolpidem","Considerar ocasionalmente para insônia grave quando outras medidas falharam. Perto do parto, discutir observação do recém-nascido por sintomas transitórios, inclusive respiratórios.","zol"),
+      grupo("possivel","Gabapentina","Se necessária para dor neuropática ou epilepsia, ponderar alternativas e controle da doença de base. Pode ocorrer abstinência neonatal com exposição próxima ao parto. Não é uma recomendação para ansiedade.","gab"),
+      grupo("possivel","Propranolol","Confirmar indicação e avaliar necessidade de acompanhar o crescimento fetal. Na exposição tardia, avisar a equipe neonatal sobre a possibilidade de hipoglicemia.","pro"),
+      grupo("poucos","Biperideno","Para sintomas extrapiramidais, reservar para necessidade clínica clara. A bula irlandesa de Akineton restringe o uso a situações essenciais.","bip"),
+    ],
+  },
+  {
+    titulo: "Álcool e prevenção de recaídas",
+    contexto: "O objetivo é evitar exposição fetal ao álcool. Dependência física exige avaliação e planejamento de retirada supervisionada. Estes fármacos não tratam a abstinência aguda.",
+    grupos: [
+      grupo("evitar","Naltrexona|Acamprosato","Para prevenção de recaída no uso de álcool, evitar início de rotina. Se o risco de retorno ao consumo for elevado apesar do suporte psicossocial, discutir em equipe especializada. A orientação não se aplica automaticamente à dependência de opioides.","nalt","alc"),
+    ],
+  },
+  {
+    titulo: "Urgências e antídotos",
+    contexto: "Não são alternativas entre si. Priorizar estabilização materna e protocolo específico de emergência. Os alertas a seguir não substituem toxicologia ou avaliação obstétrica.",
+    grupos: [
+      grupo("indicado","Naloxona","Em overdose materna de opioides com depressão respiratória, não retardar a reversão pela gestação. Pode precipitar abstinência, mas a prioridade é salvar a vida materna.","nal4"),
+      grupo("indicado","Tiamina","Prevenir encefalopatia de Wernicke em gestantes hospitalizadas com vômitos ou ingestão alimentar muito reduzida, sobretudo antes de dextrose ou nutrição parenteral.","th2"),
+      grupo("possivel","Dantroleno","Na crise de hipertermia maligna, pode ser usado na gestação. Atravessa a placenta. Esta referência não estabelece eficácia na síndrome neuroléptica maligna.","dan"),
+      grupo("evitar","Flumazenil","Não utilizar de rotina em intoxicação indiferenciada. Ponderar risco de convulsões, sobretudo com dependência de benzodiazepínicos ou intoxicação mista por tricíclicos. Reservar para situações selecionadas com apoio toxicológico.","fluma"),
+      grupo("poucos","Ciproeptadina","A bula americana restringe o uso a necessidade clara. A evidência reprodutiva não estabelece o benefício como antídoto na síndrome serotoninérgica na gravidez.","cip"),
+    ],
+  },
+  {
+    titulo: "Prolactinoma",
+    contexto: "A indicação endocrinológica não deve ser extrapolada para hiperprolactinemia induzida por antipsicóticos ou para emergências psiquiátricas.",
+    grupos: [
+      grupo("possivel","Bromocriptina","O agonista dopaminérgico costuma ser retirado ao confirmar a gestação, com exceções em macroadenomas selecionados. Se houver crescimento sintomático do prolactinoma, a Endocrine Society recomenda bromocriptina sob supervisão especializada.","prol"),
+    ],
+  },
+  {
+    titulo: "Medicamentos para demência",
+    contexto: "Situações incomuns na idade reprodutiva. As bulas britânicas abaixo não sustentam uma classificação universal de contraindicação. Confirmar diagnóstico e indicação com neurologia.",
+    grupos: [
+      grupo("poucos","Donepezila|Rivastigmina|Memantina","Evitar na gestação salvo necessidade clara. Há pouca informação clínica para estimar o risco fetal.","done","riva","mem"),
+      grupo("poucos","Galantamina","A bula recomenda cautela pela ausência de dados clínicos suficientes na gestação.","gala"),
+    ],
+  },
+  {
     titulo: "Valproato por indicação",
     contexto: "O alcance de uma contraindicação depende da indicação, do produto e do país. Conferir a bula vigente da apresentação prescrita.",
     grupos: [
@@ -181,6 +241,8 @@ export function porIndicacao(nome: string) {
   })));
 }
 export function resumoGestacao(nome: string) {
+  if (nome === "Naloxona") return "Indicada na overdose";
+  if (nome === "Tiamina") return "Indicada na deficiência";
   if (nome === "Clonazepam") return "Evitar rotina · ver indicação";
   if (nome === "Paroxetina") return "Menor preferência para início";
   if (nome === "Valproato") return "Evitar no TAB · ver bula";
@@ -190,5 +252,5 @@ export function resumoGestacao(nome: string) {
   if (linhas.some(l=>l.nivel==="terceira")) return "3ª linha por indicação";
   if (linhas.some(l=>l.nivel==="evitar")) return "Evitar de rotina";
   if (linhas.some(l=>l.nivel==="poucos")) return "Dados limitados";
-  if (linhas.length) return "Individualizar";
+  if (linhas.length || seguimento.some(g=>g.nomes.includes(nome))) return "Individualizar";
 }
