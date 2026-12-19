@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { casosSimuladorEmergencia } from "../data/simulador-emergencia";
 import { casosClinicos } from "../data/casos-clinicos";
-import { avancar, iniciar, achados, balanco, opcoesCaso, type Rodada } from "./rodadaEmergencia";
+import { tendencia, avancar, iniciar, achados, balanco, opcoesCaso, type Rodada } from "./rodadaEmergencia";
 import { planoCaso } from "./objetivosEmergencia";
 
 for (const caso of casosSimuladorEmergencia) {
@@ -11,8 +11,24 @@ for (const caso of casosSimuladorEmergencia) {
   const inicio=()=>avancar(caso,iniciar(caso),{tipo:"hipotese",id:caso.hipotesesDiferenciais.find(h=>h.correta)!.id});
   function jogar(r:Rodada,id:string) {
     const proxima=avancar(caso,r,{tipo:"agir",id});
-    return avancar(caso,proxima,{tipo:"reavaliar"});
+    return avancar(caso,proxima,{tipo:"reavaliar",id:tendencia(caso,proxima).resposta});
   }
+  test(caso.id+" · hipótese revisável e interpretação obrigatória",()=>{
+    const outra=caso.hipotesesDiferenciais.find(h=>!h.correta)!;
+    const r=avancar(caso,iniciar(caso),{tipo:"hipotese",id:outra.id});
+    const revista=avancar(caso,r,{tipo:"hipotese",id:inicio().hipotese!});
+    assert.equal(revista.inicial,outra.id);
+    assert.ok(balanco(caso,revista).hipotese?.correta);
+    for(const a of opcoes){
+      const p=avancar(caso,revista,{tipo:"agir",id:a.id});
+      if(!p.pendente) continue;
+      const t=tendencia(caso,p);
+      const erro=avancar(caso,p,{tipo:"reavaliar",id:t.para>t.de?"Diminuiu":"Aumentou"});
+      assert.ok(erro.pendente && erro.leituraIncorreta);
+      assert.equal(avancar(caso,erro,{tipo:"entregar"}),erro);
+      assert.equal(avancar(caso,erro,{tipo:"reavaliar",id:t.resposta}).pendente,false);
+    }
+  });
   function concluir(r:Rodada) {
     return avancar(caso,avancar(caso,r,{tipo:"entregar"}),{tipo:"responder",id:plano.resposta});
   }

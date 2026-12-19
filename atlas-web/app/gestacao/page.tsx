@@ -29,8 +29,11 @@ function Linha({g, manutencao=false}: {g:Grupo; manutencao?:boolean}) {
 }
 
 function Guia() {
-  const params = useSearchParams();
-  const [termo, buscar] = useState(params.get("farmaco") ?? "");
+  const inicial = useSearchParams().get("farmaco") ?? "";
+  return <Filtro key={inicial} inicial={inicial}/>;
+}
+function Filtro({inicial}:{inicial:string}) {
+  const [termo, buscar] = useState(inicial);
   const [modo, selecionar] = useState("Escolher tratamento");
   const [indice, trocar] = useState(0);
   const q = normalizarBusca(termo.trim());

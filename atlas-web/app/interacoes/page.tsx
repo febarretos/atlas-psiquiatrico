@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { medicamentos } from "../../data/medicamentos";
 import { avaliarPares, cobertura, especificos, avaliarConjunto, linkFonte } from "../../lib/interacoes";
 import { normalizarBusca } from "../../lib/normalizarBusca";
@@ -10,7 +11,17 @@ const catalogo = [...medicamentos].sort((a,b) => a.nome.localeCompare(b.nome, "p
 const total = catalogo.length * (catalogo.length - 1) / 2;
 
 export default function Interacoes() {
-  const [lista, definir] = useState<string[]>([]);
+  return <Suspense fallback={<p>Carregando seleção…</p>}><Selecao/></Suspense>;
+}
+function Selecao(){
+  const params=useSearchParams();
+  const nomes=[...new Set(params.getAll("farmaco"))];
+  const validos=nomes.filter(n=>catalogo.some(m=>m.nome===n));
+  return <Calculadora key={params.toString()} inicial={validos} parcial={params.has("parcial")||nomes.length!==validos.length}/>;
+}
+function Calculadora({inicial,parcial}:{inicial:string[];parcial:boolean}){
+  const [lista, definir] = useState<string[]>(inicial);
+  const [incompleta, avisar] = useState(parcial);
   const [idoso, marcarIdoso] = useState(false);
   const conjunto = avaliarConjunto(lista, idoso);
   const [busca, buscar] = useState("");
@@ -25,6 +36,7 @@ export default function Interacoes() {
   }
 
   return <main className="mx-auto max-w-4xl space-y-6 text-ink">
+    {incompleta && <p role="alert" className="rounded-xl border border-alert bg-alert-bg p-4 text-alert-deep">Busca parcial. Alguns termos não foram reconhecidos e ficaram fora da análise. Confira a lista e consulte outra fonte para os itens ausentes.</p>}
     <header>
       <p className="text-xs font-semibold uppercase tracking-widest text-accent">Ferramentas · Triagem em validação · 18 dez 2026</p>
       <h1 className="mt-2 font-serif text-4xl">Interações medicamentosas</h1>
@@ -42,7 +54,7 @@ export default function Interacoes() {
     <section className="space-y-4 rounded-xl border border-rule bg-panel p-5">
       <div className="flex items-center justify-between">
         <h2 className="font-semibold">Medicamentos selecionados ({lista.length})</h2>
-        {!!lista.length && <button className="text-sm text-accent underline" onClick={() => { definir([]); buscar(""); marcarIdoso(false); }}>Limpar tudo</button>}
+        {!!lista.length && <button className="text-sm text-accent underline" onClick={() => { avisar(false); definir([]); buscar(""); marcarIdoso(false); }}>Limpar tudo</button>}
       </div>
       {!!lista.length && <div className="flex flex-wrap gap-2">{lista.map(n =>
         <button className="rounded-full bg-accent-soft px-3 py-2 text-sm text-accent" key={n}

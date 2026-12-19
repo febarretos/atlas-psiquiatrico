@@ -27,3 +27,16 @@ test("distingue os tipos de TAB e prioriza siglas clínicas", () => {
 test("interações na busca global", () => {
   assert.equal(buscarNoIndice("interacoes")[0]?.href, "/interacoes");
 });
+
+test("encaminha consultas compostas e sinaliza termos ausentes",()=>{
+  for(const t of ["sertralina gestação","gravidez e sertralina"])
+    assert.equal(buscarNoIndice(t)[0]?.href,"/gestacao?farmaco=Sertralina");
+  for(const t of ["escitalopram quetiapina","quetiapina + escitalopram"]){
+    const u=new URL(buscarNoIndice(t)[0].href,"https://atlas.test");
+    assert.equal(u.pathname,"/interacoes");
+    assert.deepEqual(u.searchParams.getAll("farmaco").sort(),["Escitalopram","Quetiapina"]);
+  }
+  assert.match(buscarNoIndice("interação lítio")[0].href,/interacoes\?farmaco=/);
+  assert.match(buscarNoIndice("lítio ibuprofeno")[0].href,/parcial=1/);
+  assert.equal(buscarNoIndice("venvanse gravidez")[0].href,"/gestacao?farmaco=Lisdexanfetamina");
+});

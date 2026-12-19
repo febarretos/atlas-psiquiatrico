@@ -8,7 +8,7 @@ import { ordemDaRodada } from "../../lib/apresentacaoSimulador";
 import { estaEmAlarme } from "../../lib/motorSimuladorEmergencia";
 import { salvarEntrada } from "../../lib/historicoSimuladorEmergencia";
 import { planoCaso } from "../../lib/objetivosEmergencia";
-import { achados, avancar, balanco, iniciar, opcoesCaso, restricao, rotuloAcao, type Evento } from "../../lib/rodadaEmergencia";
+import { tendencia, achados, avancar, balanco, iniciar, opcoesCaso, restricao, rotuloAcao, type Evento } from "../../lib/rodadaEmergencia";
 import MonitorCanvas from "./monitorCanvas";
 
 const painel = "rounded-xl border border-rule bg-panel p-4 sm:p-5";
@@ -43,6 +43,7 @@ export default function SimuladorEmergenciaPlayer({caso}:{caso:Caso}) {
   const {log,sinaisAtuais:s,turnoAtual} = jogo;
   const ultimo = log.at(-1);
   const anterior = log.at(-2)?.sinaisAposAcao ?? caso.sinaisVitaisIniciais;
+  const sinal=tendencia(caso,r);
   const plano = planoCaso(caso);
   const revisao = balanco(caso,r);
   const correta = caso.hipotesesDiferenciais.find(h=>h.correta);
@@ -66,7 +67,7 @@ export default function SimuladorEmergenciaPlayer({caso}:{caso:Caso}) {
     salvo.current=false;
     setRodada(n=>n+1);
     setR(iniciar(caso));
-    window.scrollTo({top:0});
+    foco.current?.closest("main")?.scrollTo({top:0});
   }
   return <div className="space-y-4 text-ink">
     <section className={painel}>
@@ -97,9 +98,20 @@ export default function SimuladorEmergenciaPlayer({caso}:{caso:Caso}) {
         <strong>{ultimo.acaoLabel}</strong>
         {ultimo.resultadoTexto && <p className="mt-1">{ultimo.resultadoTexto}</p>}
         <p className="mt-2">{diferencas(anterior,s)||"Sem mudança nos sinais exibidos."}</p>
-        {r.pendente && <button className={"mt-3 block "+botao} onClick={()=>agir({tipo:"reavaliar"})}>Revi a resposta · continuar</button>}
+        {r.pendente && <div className="mt-4 border-t border-rule pt-3">
+          <p className="font-semibold">Como evoluiu o indicador “{sinal.nome}” desde o registro anterior?</p>
+          <p className="my-2 text-sm">Antes {sinal.de.toLocaleString("pt-BR")} {sinal.unidade} · Agora {sinal.para.toLocaleString("pt-BR")} {sinal.unidade}</p>
+          <div className="flex flex-wrap gap-2">{["Diminuiu","Não mudou","Aumentou"].map(id=>
+            <button key={id} className={botao} onClick={()=>agir({tipo:"reavaliar",id})}>{id}</button>)}</div>
+          {r.leituraIncorreta && <p role="alert" className="mt-3 text-alert">Confira a ordem dos valores e tente novamente. O relógio está pausado.</p>}
+        </div>}
       </section>}
-      {!r.hipotese ? <section className={painel}>
+      {r.hipotese && !r.resposta && !r.pendente && <label className="block text-sm font-medium">Hipótese atual · revise conforme a evolução
+        <select className="mt-2 block w-full rounded-lg border border-rule bg-panel p-3" value={r.hipotese} onChange={e=>setR(avancar(caso,r,{tipo:"hipotese",id:e.target.value}))}>
+          {ordemDaRodada(caso.hipotesesDiferenciais,caso.id,rodada).map(h=><option key={h.id} value={h.id}>{h.label}</option>)}
+        </select>
+      </label>}
+      {r.pendente ? null : !r.hipotese ? <section className={painel}>
         <h2 className="font-serif text-2xl">Qual é sua hipótese inicial?</h2>
         <p className="mb-4 text-sm text-ink-2">Você verá a discussão diagnóstica ao final. O tempo só avança pelas ações escolhidas.</p>
         <div className="grid gap-2 sm:grid-cols-2">{ordemDaRodada(caso.hipotesesDiferenciais,caso.id,rodada).map(h=>
@@ -125,7 +137,9 @@ export default function SimuladorEmergenciaPlayer({caso}:{caso:Caso}) {
         <p className="text-xs font-semibold uppercase tracking-wider text-accent">Revisão da partida</p>
         <h2 className="my-2 font-serif text-3xl">{titulos[revisao.resultado]}</h2>
         <p className="text-sm">O resultado avalia as decisões da vinheta. Não confirma estabilização clínica ou condição de alta.</p>
-        <h3 className="mt-5 font-semibold">Hipótese inicial · {revisao.hipotese?.label}</h3>
+        <h3 className="mt-5 font-semibold">Hipótese final · {revisao.hipotese?.label}</h3>
+        {r.inicial!==r.hipotese && <p>Hipótese inicial · {caso.hipotesesDiferenciais.find(h=>h.id===r.inicial)?.label}</p>}
+        {!!r.revisoes && <p>Leituras de tendência corrigidas · {r.revisoes}</p>}
         <p className="mt-1 text-sm">{revisao.hipotese?.porque}</p>
         {!revisao.hipotese?.correta && <p className="mt-2 text-sm"><strong>{correta?.label}</strong> · {correta?.porque}</p>}
         <h3 className="mt-5 font-semibold">Objetivos do caso</h3>

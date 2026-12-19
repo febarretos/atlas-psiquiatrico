@@ -6,6 +6,9 @@ export type Resultado = "concluido" | "revisar" | "tempo-esgotado" | "critico";
 export interface Rodada {
   jogo: EstadoJogo;
   hipotese?: string;
+  inicial?: string;
+  leituraIncorreta?: boolean;
+  revisoes?: number;
   pendente: boolean;
   entregue: boolean;
   resposta?: string;
@@ -40,17 +43,39 @@ export function restricao(r:Rodada,a:Acao) {
   return "";
 }
 
-export type Evento = {tipo:"hipotese"|"agir"|"responder"; id:string} | {tipo:"reavaliar"|"entregar"};
+export function tendencia(caso:Caso,r:Rodada){
+  const antes=r.jogo.log.at(-2)?.sinaisAposAcao ?? caso.sinaisVitaisIniciais;
+  const agora=r.jogo.sinaisAtuais;
+  const dados = [
+    ["FC",Math.round(antes.frequenciaCardiaca),Math.round(agora.frequenciaCardiaca),"bpm"],
+    ["PA sistólica",Math.round(antes.pressaoArterial.sistolica),Math.round(agora.pressaoArterial.sistolica),"mmHg"],
+    ["SpO₂",Math.round(antes.saturacaoO2),Math.round(agora.saturacaoO2),"%"],
+    ["Temperatura",Number(antes.temperatura.toFixed(1)),Number(agora.temperatura.toFixed(1)),"°C"],
+    ["Agitação",Number(antes.agitacaoPsicomotora.toFixed(1)),Number(agora.agitacaoPsicomotora.toFixed(1)),"/10"]
+  ] as const;
+  const i = r.jogo.log.length % dados.length;
+  const ordenados=[...dados.slice(i),...dados.slice(0,i)];
+  const [nome,de,para,unidade]=ordenados.find(t=>t[1]!==t[2])??dados[i];
+  return {nome,de,para,unidade,resposta:para>de?"Aumentou":para<de?"Diminuiu":"Não mudou"};
+}
+
+export type Evento = {tipo:"hipotese"|"agir"|"responder"; id:string} | {tipo:"reavaliar";id:string}|{tipo:"entregar"};
 export function avancar(caso:Caso, r:Rodada, evento:Evento):Rodada {
   if(r.resposta) return r;
+  if(r.hipotese && !r.pendente && evento.tipo==="hipotese" && caso.hipotesesDiferenciais.some(h=>h.id===evento.id))
+    return {...r,hipotese:evento.id};
   if(r.entregue) {
     if(evento.tipo!=="responder") return r;
     const p = planoCaso(caso);
     return [p.resposta,...p.distratores].includes(evento.id) ? {...r,resposta:evento.id}:r;
   }
   if(!r.hipotese) return evento.tipo==="hipotese" && caso.hipotesesDiferenciais.some(h=>h.id===evento.id)
-    ? {...r,hipotese:evento.id}:r;
-  if(r.pendente) return evento.tipo==="reavaliar" ? {...r,pendente:false}:r;
+    ? {...r,hipotese:evento.id,inicial:evento.id}:r;
+  if(r.pendente) {
+    if(evento.tipo!=="reavaliar") return r;
+    if(evento.id===tendencia(caso,r).resposta) return {...r,pendente:false,leituraIncorreta:false};
+    return {...r,leituraIncorreta:true,revisoes:(r.revisoes??0)+1};
+  }
   if(evento.tipo==="entregar" && r.jogo.log.length) return {...r,entregue:true};
   if(evento.tipo!=="agir") return r;
   const a = opcoesCaso(caso).find(o=>o.id===evento.id);

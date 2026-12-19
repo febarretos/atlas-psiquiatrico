@@ -156,15 +156,19 @@ export default async function Medicamento({
         </div>
       </div>
 
+      <nav aria-label="Consultar este medicamento" className="mt-5 flex flex-wrap gap-3 text-sm font-medium text-accent print:hidden">
+        <Link className="rounded-lg border border-accent-border bg-accent-soft px-4 py-3 hover:underline" href={"/interacoes?farmaco="+encodeURIComponent(medicamento.nome)}>Verificar interações →</Link>
+        <Link className="rounded-lg border border-rule bg-panel px-4 py-3 hover:underline" href={"/gestacao?farmaco="+encodeURIComponent(medicamento.nome)}>Gestação por indicação →</Link>
+      </nav>
       <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-rule bg-rule lg:grid-cols-4">
         <div className="bg-panel px-4 py-3.5">
-          <div className="font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+          <div className="font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
             Meia-vida
           </div>
           <div className="mt-1 font-mono text-[15px] text-ink">{medicamento.meiaVida ?? "—"}</div>
         </div>
         <div className="bg-panel px-4 py-3.5">
-          <div className="font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+          <div className="font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
             Dose usual
           </div>
           <div className="mt-1 font-mono text-[15px] text-ink">
@@ -172,7 +176,7 @@ export default async function Medicamento({
           </div>
         </div>
         <div className="bg-panel px-4 py-3.5">
-          <div className="font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+          <div className="font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
             Dose máxima
           </div>
           <div className="mt-1 font-mono text-[15px] text-ink">
@@ -180,7 +184,7 @@ export default async function Medicamento({
           </div>
         </div>
         <div className="bg-panel px-4 py-3.5">
-          <div className="font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+          <div className="font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
             Carga anticolinérgica
           </div>
           <div className="mt-1 font-mono text-[15px] text-ink">
@@ -199,7 +203,7 @@ export default async function Medicamento({
 
         {/* Tabela densa — telas largas o bastante pra 5 colunas com conforto */}
         <div className="hidden overflow-hidden rounded-xl border border-rule bg-panel tab:block">
-          <div className="grid grid-cols-[2.2fr_1fr_1.1fr_1fr_1.1fr] gap-3.5 border-b border-rule bg-paper px-[18px] py-2.5 font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-3">
+          <div className="grid grid-cols-[2.2fr_1fr_1.1fr_1fr_1.1fr] gap-3.5 border-b border-rule bg-paper px-[18px] py-2.5 font-mono text-[12px] tracking-[0.13em] uppercase text-ink-3">
             <div>Indicação</div>
             <div>Inicial</div>
             <div>Usual</div>
@@ -254,15 +258,15 @@ export default async function Medicamento({
               </div>
               <div className="mt-2.5 grid grid-cols-3 gap-2 font-mono text-[12px]">
                 <div>
-                  <div className="text-[9.5px] uppercase tracking-wider text-ink-4">Inicial</div>
+                  <div className="text-[12px] uppercase tracking-wider text-ink-4">Inicial</div>
                   <div className="mt-0.5 text-ink-2">{p.doseInicial}</div>
                 </div>
                 <div>
-                  <div className="text-[9.5px] uppercase tracking-wider text-ink-4">Usual</div>
+                  <div className="text-[12px] uppercase tracking-wider text-ink-4">Usual</div>
                   <div className="mt-0.5 text-ink">{p.doseUsual}</div>
                 </div>
                 <div>
-                  <div className="text-[9.5px] uppercase tracking-wider text-ink-4">Máxima</div>
+                  <div className="text-[12px] uppercase tracking-wider text-ink-4">Máxima</div>
                   <div className="mt-0.5 text-ink-2">{p.doseMaxima}</div>
                 </div>
               </div>
@@ -297,7 +301,7 @@ export default async function Medicamento({
           <div className="flex flex-col gap-2.5">
             <div className="rounded-xl border border-rule bg-panel px-[18px] py-3.5">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+                <span className="font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
                   Gravidez
                 </span>
                 <span className="text-xs text-accent">{resumoGestacao(medicamento.nome) ?? "Avaliação individual"}</span>
@@ -313,7 +317,7 @@ export default async function Medicamento({
 
             <div className="rounded-xl border border-rule bg-panel px-[18px] py-3.5">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+                <span className="font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
                   Lactação
                 </span>
                 {medicamento.lactacaoCategoria && (
@@ -327,7 +331,7 @@ export default async function Medicamento({
 
             <div className="rounded-xl border border-rule bg-panel px-[18px] py-3.5">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+                <span className="font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
                   Insuficiência renal
                 </span>
                 {medicamento.ajusteRenalNecessario !== undefined && (
@@ -340,7 +344,7 @@ export default async function Medicamento({
             </div>
 
             <div className="rounded-xl border border-rule bg-panel px-[18px] py-3.5">
-              <div className="font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+              <div className="font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
                 Insuficiência hepática
               </div>
               <div className="mt-1.5 text-[13px] text-ink-2">{medicamento.hepatica}</div>
@@ -373,7 +377,7 @@ export default async function Medicamento({
       <div className="mt-10 border-t border-rule pt-6">
         <h2 className="mb-3.5 font-serif text-2xl font-medium text-ink">Uso clínico</h2>
         <div className="rounded-xl border border-rule bg-panel p-6">
-          <div className="mb-1.5 font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+          <div className="mb-1.5 font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
             Indicações
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -384,13 +388,13 @@ export default async function Medicamento({
 
           <div className="mt-5 grid gap-6 md:grid-cols-2">
             <div>
-              <div className="mb-2 font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+              <div className="mb-2 font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
                 Vantagens
               </div>
               <Lista itens={medicamento.vantagens} />
             </div>
             <div>
-              <div className="mb-2 font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+              <div className="mb-2 font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
                 Desvantagens
               </div>
               <Lista itens={medicamento.desvantagens} />
@@ -399,7 +403,7 @@ export default async function Medicamento({
 
           {medicamento.efeitosAdversos && (
             <div className="mt-5">
-              <div className="mb-2 font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+              <div className="mb-2 font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
                 Efeitos adversos mais comuns
               </div>
               <Lista itens={medicamento.efeitosAdversos} />
@@ -501,7 +505,7 @@ export default async function Medicamento({
           <div className="grid gap-6 rounded-xl border border-rule bg-panel p-6 md:grid-cols-2">
             {diagnosticosQueUsam.length > 0 && (
               <div>
-                <h3 className="mb-2.5 font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+                <h3 className="mb-2.5 font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
                   Primeira linha para
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -516,7 +520,7 @@ export default async function Medicamento({
 
             {fluxogramasQueUsam.length > 0 && (
               <div>
-                <h3 className="mb-2.5 font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+                <h3 className="mb-2.5 font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
                   Usado nestes fluxogramas
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -531,7 +535,7 @@ export default async function Medicamento({
 
             {casosEmergenciaQueUsam.length > 0 && (
               <div>
-                <h3 className="mb-2.5 font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+                <h3 className="mb-2.5 font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
                   Aparece no Simulador de Emergência
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -546,7 +550,7 @@ export default async function Medicamento({
 
             {casosClinicosQueUsam.length > 0 && (
               <div>
-                <h3 className="mb-2.5 font-mono text-[9.5px] tracking-[0.13em] uppercase text-ink-4">
+                <h3 className="mb-2.5 font-mono text-[12px] tracking-[0.13em] uppercase text-ink-4">
                   Aparece em Casos Clínicos
                 </h3>
                 <div className="flex flex-wrap gap-2">

@@ -102,6 +102,8 @@ export function buscarNoIndice(termo: string, limite = 8): ItemBusca[] {
 
   const q = limpar(consulta);
   if (!q) return [];
+  const clinicos = atalhosClinicos(q);
+  if (clinicos.length) return clinicos.slice(0,limite);
   const unido = q.replaceAll(" ", "");
   const resultados = indice.map(item => {
     const nome = limpar(item.nome);
@@ -152,3 +154,36 @@ function proximo(a: string,b: string): boolean {
     (a[i] === b[i+1] && a[i+1] === b[i] && a.slice(i+2) === b.slice(i+2));
 }
 
+
+
+// Só nomes completos entram na seleção. Não sugerir que um par incompleto foi avaliado.
+function atalhosClinicos(q:string): ItemBusca[] {
+  if (!q.includes(" ")) return [];
+  const gravidez = /\b(gestacao|gestante|gravidez|gravida)\b/.test(q);
+  const interacao = /\b(interacao|interacoes|interage)\b/.test(q);
+  const termos = medicamentos.flatMap(m=>[m.nome,...(m.nomeComercial ?? [])]
+    .map(n=>({nome:m.nome, termo:limpar(n)}))).filter(t=>t.termo.length>=3)
+    .sort((a,b)=>b.termo.length-a.termo.length);
+  let resto=" "+q+" ";
+  const lista:string[]=[];
+  for (const {nome,termo} of termos) {
+    const token=" "+termo+" ";
+    if(!resto.includes(token)) continue;
+    if(!lista.includes(nome)) lista.push(nome);
+    while(resto.includes(token)) resto=resto.replace(token," ");
+  }
+  if(!lista.length) return [];
+  const extras=resto.split(" ").filter(t=>t&&!/^(gestacao|gestante|gravidez|gravida|na|em|a|o|de|da|do|e|ou|com|entre|interacao|interacoes|interage|medicamentosa|medicamentosas)$/.test(t));
+  if(!gravidez&&!interacao&&lista.length===1&&!extras.length) return [];
+  const itens:ItemBusca[]=[];
+  if(gravidez) for(const n of lista) itens.push({tipo:"Gestação",nome:n+" na gestação",
+    sub:"Consultar por indicação",href:"/gestacao?farmaco="+encodeURIComponent(n)});
+  if(interacao||lista.length>1||extras.length) {
+    const params=new URLSearchParams();
+    for(const n of lista) params.append("farmaco",n);
+    if(extras.length) params.set("parcial","1");
+    itens.push({tipo:"Interações",nome:lista.join(" + "),sub:extras.length?
+      "Busca parcial · termos não reconhecidos: "+extras.join(" "):"Abrir seleção na calculadora",href:"/interacoes?"+params});
+  }
+  return itens.concat(getIndiceBusca().filter(i=>i.tipo==="Medicamento"&&lista.includes(i.nome)));
+}

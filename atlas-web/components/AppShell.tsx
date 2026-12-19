@@ -25,8 +25,10 @@ export default function AppShell({ children }: Props) {
       if (e.key === "Escape") setBuscaAberta(false);
     }
 
+    const abrir=()=>setBuscaAberta(true);
+    window.addEventListener("atlas:buscar",abrir);
     window.addEventListener("keydown", aoTeclar);
-    return () => window.removeEventListener("keydown", aoTeclar);
+    return () => { window.removeEventListener("keydown", aoTeclar); window.removeEventListener("atlas:buscar",abrir); };
   }, []);
 
   if (pathname === "/login") {
