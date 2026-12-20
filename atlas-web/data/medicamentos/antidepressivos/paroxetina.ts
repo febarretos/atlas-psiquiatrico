@@ -22,43 +22,43 @@ export const paroxetina: Medicamento = {
     {
       indicacao: "Transtorno Depressivo Maior",
       doseInicial: "20 mg/dia",
-      doseUsual: "20–40 mg/dia",
-      doseMaxima: "50 mg/dia",
+      doseUsual: "20 mg/dia. Se necessário, aumentar gradualmente em 10 mg conforme a resposta.",
+      doseMaxima: "50 mg/dia (idosos: 40 mg/dia)",
       nivelEvidencia: 4,
     },
     {
       indicacao: "Transtorno de Ansiedade Generalizada",
-      doseInicial: "10–20 mg/dia",
-      doseUsual: "20–40 mg/dia",
-      doseMaxima: "50 mg/dia",
+      doseInicial: "20 mg/dia",
+      doseUsual: "20 mg/dia. Se a resposta for insuficiente, considerar aumentos de 10 mg.",
+      doseMaxima: "50 mg/dia (idosos: 40 mg/dia)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Transtorno do Pânico",
       doseInicial: "10 mg/dia",
-      doseUsual: "20–40 mg/dia",
-      doseMaxima: "60 mg/dia",
+      doseUsual: "40 mg/dia como alvo. Aumentar em 10 mg a cada semana conforme a resposta.",
+      doseMaxima: "50 mg/dia (idosos: 40 mg/dia)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Transtorno Obsessivo-Compulsivo",
       doseInicial: "20 mg/dia",
-      doseUsual: "40–60 mg/dia",
-      doseMaxima: "60 mg/dia",
+      doseUsual: "40 mg/dia como alvo. Aumentar em 10 mg a cada semana conforme a resposta.",
+      doseMaxima: "60 mg/dia (idosos: 40 mg/dia)",
       nivelEvidencia: 4,
     },
     {
       indicacao: "Fobia Social",
       doseInicial: "20 mg/dia",
-      doseUsual: "20–50 mg/dia",
-      doseMaxima: "50 mg/dia",
+      doseUsual: "20 mg/dia. Se necessário, aumentar em 10 mg com intervalo mínimo de uma semana.",
+      doseMaxima: "50 mg/dia (idosos: 40 mg/dia)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Transtorno de Estresse Pós-Traumático",
       doseInicial: "20 mg/dia",
-      doseUsual: "20–50 mg/dia",
-      doseMaxima: "50 mg/dia",
+      doseUsual: "20 mg/dia. Se a resposta for insuficiente, considerar aumentos de 10 mg.",
+      doseMaxima: "50 mg/dia (idosos: 40 mg/dia)",
       nivelEvidencia: 4,
     },
   ],
@@ -153,15 +153,15 @@ export const paroxetina: Medicamento = {
   lactacaoCategoria: "cautela",
 
   renal:
-    "Considerar redução da dose em insuficiência renal grave.",
+    "Se a depuração de creatinina for inferior a 30 mL/min, a bula brasileira recomenda 20 mg/dia. Limitar a titulação à menor dose eficaz.",
 
   ajusteRenalNecessario: true,
 
   hepatica:
-    "Recomenda-se iniciar com doses menores e titular lentamente.",
+    "Em insuficiência hepática, a bula brasileira recomenda 20 mg/dia. Limitar a titulação à menor dose eficaz.",
 
   observacoes:
-    "ISRS bastante eficaz para transtornos de ansiedade, porém associado a maior incidência de síndrome de descontinuação, ganho de peso e disfunção sexual. Deve ser retirado gradualmente. É um potente inibidor da CYP2D6, aumentando o potencial de interações medicamentosas.",
+    "Esquemas para adultos com comprimidos convencionais, em tomada única pela manhã com alimento. Não extrapolar para formulações de liberação controlada. Em idosos, se necessário, aumentar em 10 mg por semana até o máximo de 40 mg/dia. ISRS bastante eficaz para transtornos de ansiedade, porém associado a maior incidência de síndrome de descontinuação, ganho de peso e disfunção sexual. Deve ser retirado gradualmente. É um potente inibidor da CYP2D6, aumentando o potencial de interações medicamentosas.",
 
   perolasClinicas: [
     "Tem a maior taxa de síndrome de descontinuação entre os ISRS, pela combinação de meia-vida curta e propriedades anticolinérgicas leves — retirar sempre de forma muito gradual (reduções de 10% a cada 1-2 semanas nas doses finais), especialmente após uso prolongado.",
@@ -171,6 +171,8 @@ export const paroxetina: Medicamento = {
   ],
 
   referencias: [
+    "Posologias orais em adultos revisadas em 20/12/2026. GSK, Aropax 20 mg, bula profissional brasileira, seção 8 (seis indicações e populações especiais). https://br.gsk.com/media/i53n3s0b/aropax.pdf",
+    "Eurofarma, cloridrato de paroxetina, bula profissional brasileira, seção 8. Máximos de 50 mg/dia no pânico e 60 mg/dia no TOC em adultos não idosos. https://eurofarma.com.br/produtos/bulas/healthcare/pt/bula-cloridrato-de-paroxetina.pdf",
     "CANMAT 2023",
     "APA Practice Guideline",
     "NICE Guideline",
