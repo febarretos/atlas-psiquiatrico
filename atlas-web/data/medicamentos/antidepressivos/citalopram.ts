@@ -21,37 +21,35 @@ export const citalopram: Medicamento = {
     {
       indicacao: "Transtorno Depressivo Maior",
       doseInicial: "20 mg/dia",
-      doseUsual: "20–40 mg/dia",
-      doseMaxima: "40 mg/dia*",
+      doseUsual: "20 mg/dia, com ajuste conforme gravidade e resposta.",
+      doseMaxima: "40 mg/dia. Limite de 20 mg/dia em insuficiência hepática, metabolizadores lentos de CYP2C19 ou uso de inibidor de CYP2C19. Por idade, 20 mg/dia acima de 65 anos (Città, Brasil) ou acima de 60 anos (Celexa, EUA).",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Transtorno do Pânico",
-      doseInicial: "10 mg/dia",
-      doseUsual: "20–40 mg/dia",
-      doseMaxima: "40 mg/dia*",
+      doseInicial: "10 mg/dia na primeira semana, depois 20 mg/dia",
+      doseUsual: "20 mg/dia, com ajuste conforme resposta.",
+      doseMaxima: "40 mg/dia. Limite de 20 mg/dia em insuficiência hepática, metabolizadores lentos de CYP2C19 ou uso de inibidor de CYP2C19. Por idade, 20 mg/dia acima de 65 anos (Città, Brasil) ou acima de 60 anos (Celexa, EUA).",
       nivelEvidencia: 3,
     },
     {
       indicacao: "Transtorno Obsessivo-Compulsivo",
       doseInicial: "20 mg/dia",
-      doseUsual: "20–40 mg/dia",
-      doseMaxima: "40 mg/dia*",
+      doseUsual: "20 mg/dia, com ajuste conforme resposta.",
+      doseMaxima: "40 mg/dia. Limite de 20 mg/dia em insuficiência hepática, metabolizadores lentos de CYP2C19 ou uso de inibidor de CYP2C19. Por idade, 20 mg/dia acima de 65 anos (Città, Brasil) ou acima de 60 anos (Celexa, EUA).",
       nivelEvidencia: 3,
     },
     {
       indicacao: "Transtorno de Ansiedade Generalizada",
-      doseInicial: "10–20 mg/dia",
-      doseUsual: "20–40 mg/dia",
-      doseMaxima: "40 mg/dia*",
-      nivelEvidencia: 3,
+      doseInicial: "Uso off-label. Sem dose inicial definida na bula brasileira.",
+      doseUsual: "Uma série retrospectiva de 13 pacientes não permite estabelecer dose usual para TAG.",
+      doseMaxima: "Sem máximo específico para TAG. Respeitar os limites gerais e por população.",
     },
     {
       indicacao: "Fobia Social",
-      doseInicial: "10–20 mg/dia",
-      doseUsual: "20–40 mg/dia",
-      doseMaxima: "40 mg/dia*",
-      nivelEvidencia: 2,
+      doseInicial: "Uso off-label. Sem dose inicial definida na bula brasileira.",
+      doseUsual: "Um estudo aberto com 22 pacientes usou 40 mg/dia por 12 semanas. Trata-se da dose estudada, sem recomendação de rotina.",
+      doseMaxima: "Sem máximo específico para fobia social. Respeitar os limites gerais e por população.",
     },
   ],
 
@@ -71,7 +69,7 @@ export const citalopram: Medicamento = {
   contraIndicacoes: [
     "Uso concomitante com IMAO",
     "Uso concomitante com pimozida",
-    "Síndrome do QT longo congênito",
+    "Prolongamento conhecido do QT ou síndrome congênita do QT longo",
     "Hipersensibilidade ao citalopram",
   ],
 
@@ -141,24 +139,27 @@ export const citalopram: Medicamento = {
   lactacaoCategoria: "cautela",
 
   renal:
-    "Não necessita ajuste de dose na insuficiência renal leve a moderada.",
+    "Sem ajuste na insuficiência renal leve a moderada. Para depuração de creatinina abaixo de 30 mL/min, a bula de Città informa ausência de dados.",
 
-  ajusteRenalNecessario: false,
+  ajusteRenalNecessario: true,
 
   hepatica:
-    "Recomenda-se dose máxima de 20 mg/dia em insuficiência hepática.",
+    "Na insuficiência hepática leve ou moderada, iniciar com 10 mg/dia por duas semanas. Na grave, titular com cautela. Máximo de 20 mg/dia.",
 
   observacoes:
-    "ISRS eficaz e bem tolerado. Seu principal fator limitante é o risco dose-dependente de prolongamento do intervalo QT, motivo pelo qual recomenda-se evitar doses acima de 40 mg/dia (20 mg/dia em idosos, insuficiência hepática ou metabolizadores lentos de CYP2C19). O escitalopram costuma ser preferido por apresentar melhor relação entre eficácia e tolerabilidade.",
+    "Adultos, via oral, uma vez ao dia. O risco de prolongamento do QT aumenta com a dose. 40 mg/dia. Limite de 20 mg/dia em insuficiência hepática, metabolizadores lentos de CYP2C19 ou uso de inibidor de CYP2C19. Por idade, 20 mg/dia acima de 65 anos (Città, Brasil) ou acima de 60 anos (Celexa, EUA).",
 
   perolasClinicas: [
-    "O alerta da FDA (2011) sobre QT limitou a dose máxima a 40 mg/dia (20 mg em idosos, hepatopatas ou uso concomitante de inibidor da CYP2C19) — muitos prescritores mais antigos ainda usam 60 mg/dia por hábito de bulas anteriores; vale checar e ajustar em pacientes legados de tratamentos antigos.",
-    "Como é uma mistura racêmica que contém o escitalopram, na prática 40 mg de citalopram equivalem a aproximadamente 20 mg de escitalopram em termos de fração ativa — útil para pensar equivalência de dose ao trocar entre os dois.",
-    "Solicitar ECG basal antes de iniciar em pacientes com cardiopatia estrutural, uso de outros medicamentos que prolongam QT, hipocalemia/hipomagnesemia ou histórico familiar de morte súbita — o risco de Torsades de pointes é real, ainda que raro.",
-    "Hoje tem pouca vantagem prática sobre o escitalopram (que tem perfil de QT mais favorável na mesma potência antidepressiva) — geralmente reservado para continuidade em pacientes já estáveis há anos, não como escolha nova de primeira linha.",
+    "Na bula brasileira de Città, acima de 65 anos usar metade da dose habitual. Em metabolizadores lentos de CYP2C19, começar com 10 mg/dia por duas semanas e ajustar conforme a resposta até 20 mg/dia.",
+    "Evitar associação com outros medicamentos que prolongam o QT. Se a associação for indispensável após avaliação de risco e benefício, monitorar com ECG.",
+    "Se houver risco de distúrbio eletrolítico relevante, dosar potássio e magnésio antes e periodicamente durante o tratamento. Corrigir hipocalemia ou hipomagnesemia antes de iniciar.",
   ],
 
   referencias: [
+    "Cinco posologias adultas revisadas em 21/12/2026. Eurofarma, Città, bula profissional brasileira, seções 1, 4 e 8. https://eurofarma.com.br/produtos/bulas/healthcare/pt/bula-citalopram.pdf",
+    "Celexa, bula dos EUA, seções 2 e 5.2. Limites por exposição e precauções relativas ao QT. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4259d9b1-de34-43a4-85a8-41dd214e9177",
+    "TAG, série retrospectiva. https://pubmed.ncbi.nlm.nih.gov/11981350/",
+    "Fobia social generalizada, estudo aberto. https://pubmed.ncbi.nlm.nih.gov/9574863/",
     "CANMAT 2023",
     "APA Practice Guideline",
     "NICE Guideline",
