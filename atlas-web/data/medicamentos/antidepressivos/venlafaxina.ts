@@ -20,38 +20,37 @@ export const venlafaxina: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Depressivo Maior",
-      doseInicial: "37,5–75 mg/dia",
-      doseUsual: "75–225 mg/dia",
-      doseMaxima: "375 mg/dia",
+      doseInicial: "XR 75 mg/dia (Brasil). Para adaptação, a bula dos EUA admite 37,5 mg/dia por 4 a 7 dias antes de 75 mg/dia.",
+      doseUsual: "75 mg/dia. Se necessário, aumentar em até 75 mg/dia por vez, com intervalo mínimo de 4 dias (EUA).",
+      doseMaxima: "225 mg/dia (XR)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Transtorno de Ansiedade Generalizada",
-      doseInicial: "37,5 mg/dia",
-      doseUsual: "75–225 mg/dia",
-      doseMaxima: "225 mg/dia",
+      doseInicial: "XR 75 mg/dia (Brasil). Para adaptação, a bula dos EUA admite 37,5 mg/dia por 4 a 7 dias antes de 75 mg/dia.",
+      doseUsual: "75 mg/dia. Se necessário, aumentar em até 75 mg/dia por vez, com intervalo mínimo de 4 dias (EUA).",
+      doseMaxima: "225 mg/dia (XR)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Transtorno do Pânico",
-      doseInicial: "37,5 mg/dia",
-      doseUsual: "75–225 mg/dia",
-      doseMaxima: "225 mg/dia",
+      doseInicial: "XR 37,5 mg/dia por 7 dias, depois 75 mg/dia",
+      doseUsual: "75 mg/dia. Se necessário, aumentar em até 75 mg/dia por vez, com intervalo mínimo de 7 dias (EUA).",
+      doseMaxima: "225 mg/dia (XR)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Transtorno de Ansiedade Social",
-      doseInicial: "37,5–75 mg/dia",
-      doseUsual: "75–225 mg/dia",
-      doseMaxima: "225 mg/dia",
+      doseInicial: "XR 75 mg/dia",
+      doseUsual: "75 mg/dia. Não há evidência de benefício adicional com doses maiores.",
+      doseMaxima: "75 mg/dia (máximo na bula dos EUA)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Transtorno Obsessivo-Compulsivo",
-      doseInicial: "37,5–75 mg/dia",
-      doseUsual: "150–225 mg/dia",
-      doseMaxima: "300 mg/dia",
-      nivelEvidencia: 2,
+      doseInicial: "Uso off-label. Sem dose inicial aprovada para TOC.",
+      doseUsual: "Sem dose usual definida na bula. Um ensaio de 12 semanas comparou venlafaxina com paroxetina.",
+      doseMaxima: "Sem máximo aprovado para TOC. Os 300 mg/dia do ensaio são um limite de pesquisa, não uma recomendação para XR.",
     },
   ],
 
@@ -84,7 +83,7 @@ export const venlafaxina: Medicamento = {
 
   desvantagens: [
     "Síndrome de descontinuação frequente",
-    "Pode elevar pressão arterial em doses elevadas",
+    "Pode elevar a pressão arterial de forma dose-dependente",
     "Náusea no início do tratamento",
     "Disfunção sexual",
     "Pode aumentar ansiedade nas primeiras semanas",
@@ -142,24 +141,25 @@ export const venlafaxina: Medicamento = {
   lactacaoCategoria: "cautela",
 
   renal:
-    "Reduzir a dose em insuficiência renal moderada a grave.",
+    "Efexor XR (Brasil). Para TFG de 10 a 70 mL/min, reduzir a dose diária total em 25% a 50%. Em hemodiálise, reduzir em até 50%. Individualizar o ajuste.",
 
   ajusteRenalNecessario: true,
 
   hepatica:
-    "Recomenda-se redução da dose e titulação mais lenta em insuficiência hepática.",
+    "Efexor XR (Brasil). Na insuficiência hepática leve a moderada, reduzir a dose diária total em até 50%. Alguns pacientes podem exigir redução maior.",
 
   observacoes:
-    "Um dos antidepressivos de maior eficácia para depressão e transtornos de ansiedade. Em doses acima de aproximadamente 150 mg/dia ocorre maior efeito noradrenérgico, podendo beneficiar pacientes com fadiga, lentificação psicomotora e sintomas cognitivos. Deve-se monitorar pressão arterial em doses elevadas e realizar retirada gradual devido ao elevado risco de síndrome de descontinuação.",
+    "Esquemas de bula para adultos com cápsulas de liberação prolongada (XR). Administrar uma vez ao dia com alimento, aproximadamente no mesmo horário. Controlar hipertensão preexistente antes de iniciar e monitorar a pressão arterial regularmente durante o tratamento.",
 
   perolasClinicas: [
-    "É, junto com a paroxetina, o antidepressivo com maior taxa de síndrome de descontinuação — sua meia-vida curta (5h para a molécula-mãe) faz com que sintomas de retirada apareçam já 1-2 dias após esquecer uma dose; útil explicar isso ao paciente para reduzir alarme desnecessário e reforçar adesão.",
-    "Considerada por muitos como um dos antidepressivos mais eficazes disponíveis para depressão grave/melancólica, junto com os TCAs e a mirtazapina, mas com melhor tolerabilidade — é uma opção de escalonamento razoável antes de partir para tricíclicos em depressão resistente.",
-    "A formulação XR (liberação prolongada) tem incidência de náusea significativamente menor que a formulação IR de liberação imediata — ao trocar de IR para XR na mesma dose diária total, a tolerabilidade costuma melhorar.",
-    "Hipertensão arterial dose-dependente é clinicamente relevante sobretudo acima de 225 mg/dia — medir PA antes de iniciar e reavaliar a cada aumento de dose, não apenas na consulta de retorno padrão.",
+    "Ao suspender, reduzir a dose gradualmente. Individualizar o ritmo conforme a dose, a duração do tratamento e os sintomas de retirada. Alguns pacientes precisam de vários meses ou mais.",
+    "Para Efexor XR, engolir a cápsula inteira ou abrir e colocar todo o conteúdo em uma colher de purê de maçã. Engolir imediatamente sem mastigar e beber um copo de água. Não fracionar o conteúdo.",
   ],
 
   referencias: [
+    "Cinco posologias adultas revisadas em 22/12/2026. Viatris, Efexor XR, bula profissional brasileira, seções 5 e 8. https://www.viatris.com.br/-/media/project/common/viatriscombr/pdf/leaflets_legacy_myl_brazil/efexor-xr_bula_profissional.pdf",
+    "Venlafaxina de liberação prolongada, bula dos EUA, seções 2.1 a 2.4 e 5.3. https://labeling.pfizer.com/ShowLabeling.aspx?id=612",
+    "TOC, ensaio randomizado com comparador ativo, Denys et al. https://pubmed.ncbi.nlm.nih.gov/14624187/",
     "CANMAT 2023",
     "APA Practice Guideline",
     "NICE Guideline",
