@@ -21,30 +21,27 @@ export const desvenlafaxina: Medicamento = {
     {
       indicacao: "Transtorno Depressivo Maior",
       doseInicial: "50 mg/dia",
-      doseUsual: "50 mg/dia",
-      doseMaxima: "100 mg/dia",
+      doseUsual: "50 mg uma vez ao dia. Se necessário, aumentar gradualmente em intervalos de pelo menos 7 dias.",
+      doseMaxima: "200 mg/dia (adultos, bula brasileira)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Transtorno de Ansiedade Generalizada",
-      doseInicial: "50 mg/dia",
-      doseUsual: "50–100 mg/dia",
-      doseMaxima: "100 mg/dia",
-      nivelEvidencia: 3,
+      doseInicial: "Off-label no Brasil. Sem dose inicial aprovada.",
+      doseUsual: "Sem esquema validado nesta revisão.",
+      doseMaxima: "Não estabelecida para esta indicação.",
     },
     {
       indicacao: "Transtorno do Pânico",
-      doseInicial: "50 mg/dia",
-      doseUsual: "50–100 mg/dia",
-      doseMaxima: "100 mg/dia",
-      nivelEvidencia: 2,
+      doseInicial: "Off-label no Brasil. Sem dose inicial aprovada.",
+      doseUsual: "Sem esquema validado nesta revisão.",
+      doseMaxima: "Não estabelecida para esta indicação.",
     },
     {
       indicacao: "Transtorno de Ansiedade Social",
-      doseInicial: "50 mg/dia",
-      doseUsual: "50–100 mg/dia",
-      doseMaxima: "100 mg/dia",
-      nivelEvidencia: 2,
+      doseInicial: "Off-label no Brasil. Sem dose inicial aprovada.",
+      doseUsual: "Sem esquema validado nesta revisão.",
+      doseMaxima: "Não estabelecida para esta indicação.",
     },
   ],
 
@@ -55,9 +52,9 @@ export const desvenlafaxina: Medicamento = {
 
   indicacoes: [
     "Transtorno Depressivo Maior",
-    "Transtorno de Ansiedade Generalizada",
+    "Transtorno de Ansiedade Generalizada (off-label)",
     "Transtorno do Pânico",
-    "Transtorno de Ansiedade Social",
+    "Transtorno de Ansiedade Social (off-label)",
   ],
 
   contraIndicacoes: [
@@ -69,7 +66,7 @@ export const desvenlafaxina: Medicamento = {
     "Farmacocinética previsível",
     "Menor potencial de interações medicamentosas",
     "Não depende significativamente da CYP2D6",
-    "Boa eficácia para depressão e ansiedade",
+    "Indicação aprovada para depressão maior em adultos",
     "Posologia simples (1x ao dia)",
   ],
 
@@ -132,12 +129,12 @@ export const desvenlafaxina: Medicamento = {
   lactacaoCategoria: "cautela",
 
   renal:
-    "Reduzir a dose na insuficiência renal moderada e grave.",
+    "Insuficiência moderada: manter 50 mg/dia sem escalonar. Grave (ClCr < 30 mL/min) ou doença renal terminal: iniciar com 50 mg em dias alternados, sem escalonar.",
 
   ajusteRenalNecessario: true,
 
   hepatica:
-    "Geralmente não necessita ajuste importante, porém recomenda-se cautela em insuficiência hepática grave.",
+    "Na insuficiência hepática, não se recomenda ultrapassar 100 mg/dia.",
 
   observacoes:
     "A desvenlafaxina é o metabólito ativo da venlafaxina e apresenta farmacocinética mais previsível, com menor influência genética da CYP2D6. A dose de 50 mg/dia costuma proporcionar o benefício terapêutico máximo para a maioria dos pacientes; aumentos acima dessa dose tendem a elevar os efeitos adversos mais do que a eficácia. Assim como outros ISRSN, pode elevar a pressão arterial e deve ser retirada gradualmente para minimizar sintomas de descontinuação.",
@@ -150,10 +147,6 @@ export const desvenlafaxina: Medicamento = {
   ],
 
   referencias: [
-    "CANMAT 2023",
-    "APA Practice Guideline",
-    "NICE Guideline",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines",
+    "Pfizer Brasil. Pristiq, bula profissional de 03/10/2025, itens 1, 5 e 8. https://www.pfizer.com.br/files/Pristiq_Profissional_de_Saude_30.pdf",
   ],
 };
