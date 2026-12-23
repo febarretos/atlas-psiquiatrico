@@ -20,38 +20,33 @@ export const mirtazapina: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Depressivo Maior",
-      doseInicial: "15 mg/dia",
-      doseUsual: "30–45 mg/dia",
+      doseInicial: "15 ou 30 mg/dia em adultos, preferencialmente ao deitar.",
+      doseUsual: "15–45 mg/dia. Avaliar a resposta em 2 a 4 semanas antes de considerar aumento.",
       doseMaxima: "45 mg/dia",
-      nivelEvidencia: 5,
     },
     {
       indicacao: "Transtorno de Ansiedade Generalizada",
-      doseInicial: "15 mg/dia",
-      doseUsual: "15–45 mg/dia",
-      doseMaxima: "45 mg/dia",
-      nivelEvidencia: 3,
+      doseInicial: "Uso off-label no Brasil, sem dose inicial aprovada.",
+      doseUsual: "Estudo aberto de 12 semanas com dose fixa de 30 mg/dia. Dado de pesquisa, sem esquema padrão aprovado.",
+      doseMaxima: "Não estabelecida para esta indicação.",
     },
     {
       indicacao: "Transtorno do Pânico",
-      doseInicial: "15 mg/dia",
-      doseUsual: "15–45 mg/dia",
-      doseMaxima: "45 mg/dia",
-      nivelEvidencia: 2,
+      doseInicial: "Uso off-label no Brasil, sem dose inicial aprovada.",
+      doseUsual: "Ensaio comparativo com fluoxetina. Média final de 18,3 mg/dia entre os participantes que concluíram o estudo. Dado de pesquisa, sem esquema padrão aprovado.",
+      doseMaxima: "Não estabelecida para esta indicação.",
     },
     {
       indicacao: "Transtorno Obsessivo-Compulsivo",
-      doseInicial: "15 mg/dia",
-      doseUsual: "30–45 mg/dia",
-      doseMaxima: "45 mg/dia",
-      nivelEvidencia: 2,
+      doseInicial: "Uso off-label no Brasil, sem dose inicial aprovada.",
+      doseUsual: "Estudo de adição à sertralina após resposta insuficiente. Média de 39,56 mg/dia de mirtazapina. Dado de pesquisa, sem esquema padrão aprovado.",
+      doseMaxima: "Não estabelecida para esta indicação.",
     },
     {
       indicacao: "Insônia associada à depressão",
-      doseInicial: "7,5–15 mg/dia",
-      doseUsual: "15–30 mg/dia",
-      doseMaxima: "45 mg/dia",
-      nivelEvidencia: 4,
+      doseInicial: "Se o alvo for depressão maior, seguir a posologia do antidepressivo.",
+      doseUsual: "Estudo piloto aberto em depressão avaliou o sono com 15 mg à noite na primeira semana e 30 mg na segunda. Não define dose hipnótica.",
+      doseMaxima: "Sem máximo aprovado específico para insônia.",
     },
   ],
 
@@ -62,14 +57,14 @@ export const mirtazapina: Medicamento = {
 
   indicacoes: [
     "Transtorno Depressivo Maior",
-    "Transtorno de Ansiedade Generalizada",
-    "Transtorno do Pânico",
-    "Transtorno Obsessivo-Compulsivo",
-    "Insônia associada à depressão",
+    "Transtorno de Ansiedade Generalizada (off-label)",
+    "Transtorno do Pânico (off-label)",
+    "Transtorno Obsessivo-Compulsivo (off-label)",
+    "Insônia associada à depressão (sintoma)",
   ],
 
   contraIndicacoes: [
-    "Uso concomitante com IMAO",
+    "Uso concomitante com IMAO ou intervalo inferior a duas semanas na troca em qualquer direção",
     "Hipersensibilidade à mirtazapina",
   ],
 
@@ -146,21 +141,18 @@ export const mirtazapina: Medicamento = {
     "Iniciar com doses menores e titular lentamente.",
 
   observacoes:
-    "A mirtazapina é especialmente útil em pacientes com depressão acompanhada de insônia, ansiedade importante, perda ponderal ou redução do apetite. O efeito sedativo costuma ser mais pronunciado em doses de 15 mg ou menos devido ao predomínio do bloqueio H1; com doses mais elevadas, o aumento da atividade noradrenérgica pode reduzir parcialmente essa sedação. É um dos antidepressivos com menor incidência de disfunção sexual.",
+    "A indicação aprovada no Brasil é depressão maior. As doses dos estudos em outras condições não devem ser usadas como metas de titulação.",
 
   perolasClinicas: [
-    "Paradoxalmente, doses mais baixas (7,5-15 mg) tendem a ser MAIS sedativas que doses mais altas — se o objetivo for efeito hipnótico com menor sedação diurna residual, considerar manter a dose baixa em vez de aumentar, contraintuitivo para quem está acostumado a titular para cima quando o efeito parece insuficiente.",
-    "É uma das combinações mais usadas em depressão resistente junto com ISRS/IRSN ('California Rocket Fuel' quando associada à venlafaxina/bupropiona) por atuar em receptores complementares (bloqueio de 5-HT2A/5-HT3 reduz náusea e disfunção sexual do parceiro serotoninérgico).",
-    "Aumento de apetite e peso costuma ser dose-dependente de forma inversa à sedação (mais pronunciado em doses baixas também) — em pacientes caquéticos, oncológicos ou com anorexia associada a depressão, essa é frequentemente a indicação primária de escolha, não apenas efeito colateral.",
-    "Orientar o paciente a tomar a dose próxima da hora de deitar, não logo após o jantar — tomar cedo demais em relação ao horário de dormir aumenta a sensação de sedação residual ao acordar.",
+    "Avaliar sonolência diurna, apetite e peso durante o tratamento. Não presumir que aumentar a dose reduzirá a sedação.",
     "Agranulocitose é rara mas descrita; não requer monitorização hematológica rotineira como a clozapina, mas deve ser investigada se houver febre, faringite ou sinais de infecção inexplicados no início do tratamento.",
   ],
 
   referencias: [
-    "CANMAT 2023",
-    "APA Practice Guideline",
-    "NICE Guideline",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines",
+    "Organon Brasil. Remeron SolTab, bula profissional, itens 1, 4, 6 e 8. https://www.organon.com/brazil/wp-content/uploads/sites/33/2023/06/remeron_soltab_bula_profissional.pdf",
+    "TAG. https://pubmed.ncbi.nlm.nih.gov/16166185/",
+    "Pânico. https://pubmed.ncbi.nlm.nih.gov/11593305/",
+    "TOC. https://pubmed.ncbi.nlm.nih.gov/35695582/",
+    "Sono na depressão. https://pubmed.ncbi.nlm.nih.gov/10913511/",
   ],
 };
