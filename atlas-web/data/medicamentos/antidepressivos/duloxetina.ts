@@ -20,37 +20,37 @@ export const duloxetina: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Depressivo Maior",
-      doseInicial: "30 mg/dia",
+      doseInicial: "40 mg/dia (20 mg duas vezes ao dia) ou 60 mg/dia (uma tomada ou duas de 30 mg). Para adaptação, pode-se iniciar com 30 mg/dia por 1 semana.",
       doseUsual: "60 mg/dia",
-      doseMaxima: "120 mg/dia",
+      doseMaxima: "120 mg/dia (adultos, EUA)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Transtorno de Ansiedade Generalizada",
-      doseInicial: "30 mg/dia",
-      doseUsual: "60–120 mg/dia",
-      doseMaxima: "120 mg/dia",
+      doseInicial: "Abaixo de 65 anos, 60 mg/dia ou 30 mg/dia por 1 semana para adaptação. A partir de 65 anos, 30 mg/dia por 2 semanas antes de considerar 60 mg/dia.",
+      doseUsual: "60 mg/dia. Se necessário, aumentar em passos de 30 mg/dia.",
+      doseMaxima: "120 mg/dia (adultos, EUA)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Dor Neuropática Diabética",
-      doseInicial: "30 mg/dia",
+      doseInicial: "60 mg uma vez ao dia. Considerar início com dose menor se houver preocupação com tolerabilidade.",
       doseUsual: "60 mg/dia",
-      doseMaxima: "120 mg/dia",
+      doseMaxima: "60 mg/dia (adultos, EUA)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Fibromialgia",
-      doseInicial: "30 mg/dia",
+      doseInicial: "30 mg uma vez ao dia por 1 semana.",
       doseUsual: "60 mg/dia",
-      doseMaxima: "120 mg/dia",
+      doseMaxima: "60 mg/dia (adultos, EUA)",
       nivelEvidencia: 5,
     },
     {
       indicacao: "Dor Musculoesquelética Crônica",
-      doseInicial: "30 mg/dia",
+      doseInicial: "30 mg uma vez ao dia por 1 semana.",
       doseUsual: "60 mg/dia",
-      doseMaxima: "120 mg/dia",
+      doseMaxima: "60 mg/dia (adultos, EUA)",
       nivelEvidencia: 4,
     },
   ],
@@ -152,17 +152,17 @@ export const duloxetina: Medicamento = {
     "Evitar em pacientes com doença hepática crônica ou insuficiência hepática.",
 
   observacoes:
-    "A duloxetina é um dos antidepressivos de escolha quando depressão ou ansiedade coexistem com dor crônica, fibromialgia ou neuropatia diabética. A dose de 60 mg/dia costuma oferecer o melhor equilíbrio entre eficácia e tolerabilidade, enquanto doses superiores raramente aumentam significativamente a eficácia clínica. Deve ser utilizada com cautela em pacientes com hipertensão arterial e evitada na presença de doença hepática importante.",
+    "Posologias para adultos segundo a bula dos EUA. Nas três indicações de dor, doses acima de 60 mg/dia têm pior tolerabilidade sem benefício adicional demonstrado. Em depressão e TAG abaixo de 65 anos, 120 mg/dia é o limite, sem vantagem demonstrada sobre 60 mg/dia. Em idosos com TAG, individualizar após avaliar a resposta a 60 mg/dia.",
 
   perolasClinicas: [
     "As cápsulas são de liberação entérica e não devem ser abertas, mastigadas ou trituradas — isso destrói o revestimento protetor da mucosa gástrica e aumenta muito a degradação/irritação, sendo motivo comum de intolerância gástrica evitável.",
-    "Iniciar diretamente com 60 mg em pacientes ansiosos ou sensíveis a efeitos colaterais frequentemente causa náusea e tontura significativas — considerar iniciar com 30 mg por 1-2 semanas antes de titular, mesmo que a bula permita início direto em 60 mg.",
     "É uma opção particularmente atraente em pacientes com síndrome dolorosa crônica associada a depressão (ex. lombalgia crônica, osteoartrite, fibromialgia) por tratar ambas as condições com um único fármaco, reduzindo polifarmácia.",
     "Descontinuação abrupta causa síndrome de retirada proeminente (tontura, parestesias, irritabilidade) mesmo após poucas semanas de uso — reduzir gradualmente, inclusive ao trocar de classe.",
     "Hepatotoxicidade é rara mas descrita; evitar associação com uso pesado de álcool e monitorar função hepática se houver fatores de risco.",
   ],
 
   referencias: [
+    "DailyMed. Duloxetina de liberação retardada, EUA, seções 2.2 a 2.6 e 14. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e428429e-e1ea-40e1-870f-134533dc3aa1",
     "CANMAT 2023",
     "APA Practice Guideline",
     "NICE Guideline",
