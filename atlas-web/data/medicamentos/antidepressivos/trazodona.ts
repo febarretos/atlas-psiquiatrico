@@ -21,31 +21,27 @@ export const trazodona: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Depressivo Maior",
-      doseInicial: "50–100 mg/dia",
-      doseUsual: "150–300 mg/dia",
-      doseMaxima: "400 mg/dia (ambulatorial)",
-      nivelEvidencia: 3,
+      doseInicial: "Adultos. Donaren convencional 50–150 mg/dia ao deitar ou em duas tomadas. Donaren Retard 75–150 mg à noite.",
+      doseUsual: "Convencional: se necessário e tolerado, aumentar 50 mg/dia a cada 3 ou 4 dias. Retard: 75–150 mg à noite, com possibilidade de aumento para 150 mg a cada 12 horas.",
+      doseMaxima: "Convencional em doses divididas: geralmente até 400 mg/dia no ambulatório e até 600 mg/dia em depressão grave com internação. Retard: 300 mg/dia em duas tomadas.",
     },
     {
       indicacao: "Insônia (off-label)",
-      doseInicial: "25–50 mg à noite",
-      doseUsual: "50–100 mg à noite",
-      doseMaxima: "150 mg/noite",
-      nivelEvidencia: 4,
+      doseInicial: "Sem dose inicial aprovada para insônia.",
+      doseUsual: "Ensaio com 16 participantes avaliou 50 mg 30 minutos antes de deitar por 7 dias. Não estabelece esquema de uso crônico.",
+      doseMaxima: "Não estabelecida para esta indicação.",
     },
     {
       indicacao: "Transtorno de Ansiedade Generalizada (off-label)",
-      doseInicial: "50 mg/dia",
-      doseUsual: "150–300 mg/dia",
-      doseMaxima: "400 mg/dia",
-      nivelEvidencia: 2,
+      doseInicial: "Sem dose inicial aprovada para TAG.",
+      doseUsual: "Em ensaio controlado, a média das doses máximas individuais foi 255 mg/dia. Esse valor não define uma dose-alvo.",
+      doseMaxima: "Não estabelecida para esta indicação.",
     },
     {
       indicacao: "Transtorno do Pânico (off-label)",
-      doseInicial: "50 mg/dia",
-      doseUsual: "150–300 mg/dia",
-      doseMaxima: "400 mg/dia",
-      nivelEvidencia: 1,
+      doseInicial: "Sem dose inicial aprovada para pânico.",
+      doseUsual: "Ensaio comparativo encontrou baixa tolerabilidade e não demonstrou eficácia. Sem esquema recomendado nesta revisão.",
+      doseMaxima: "Não estabelecida para esta indicação.",
     },
   ],
 
@@ -142,21 +138,18 @@ export const trazodona: Medicamento = {
     "Iniciar com doses menores em insuficiência hepática.",
 
   observacoes:
-    "A trazodona apresenta efeito antidepressivo em doses geralmente acima de 150 mg/dia. As doses utilizadas para insônia (25–100 mg/noite) são predominantemente hipnóticas e não devem ser consideradas tratamento antidepressivo. É uma excelente opção como adjuvante em pacientes com depressão ou transtornos de ansiedade acompanhados de insônia. Deve-se orientar sobre hipotensão ortostática e alertar homens quanto ao risco raro, porém potencialmente grave, de priapismo.",
+    "Os esquemas de depressão seguem as bulas brasileiras de Donaren e Donaren Retard para adultos. Conferir a apresentação antes de titular. Ansiedade associada à depressão e TAG isolado são situações distintas.",
 
   perolasClinicas: [
-    "Para uso como hipnótico (dose 25-100 mg), a dose eficaz para sono é muito menor que a dose antidepressiva (150-400 mg) — não confundir os dois objetivos terapêuticos ao prescrever, e deixar claro ao paciente/outros prescritores qual é a intenção da dose baixa.",
-    "Ao contrário de benzodiazepínicos e Z-drugs, não gera dependência física relevante nem tolerância significativa a longo prazo em dose hipnótica, sendo por isso uma opção interessante para insônia crônica que exige uso prolongado.",
-    "Não suprime o sono REM (diferente de vários outros hipnóticos e da maioria dos ADTs) e tende a aumentar o sono de ondas lentas — perfil de sono mais fisiológico, o que a torna atraente em pacientes com queixas de sono não reparador.",
-    "Priapismo, embora raro, é uma emergência urológica; orientar homens a procurarem pronto-socorro se ereção persistir por mais de 4 horas — é um dos poucos efeitos adversos psicofarmacológicos que exige atendimento de urgência verdadeiro.",
-    "Hipotensão ortostática é mais pronunciada nas primeiras doses e em idosos — orientar sobre levantar-se devagar, especialmente ao usar como hipnótico noturno (risco de queda ao levantar para urinar durante a noite).",
+    "Em caso de ereção prolongada, suspender a trazodona e procurar atendimento de urgência.",
+    "Evitar interrupção abrupta de rotina pelo risco de ansiedade, agitação e alterações do sono.",
   ],
 
   referencias: [
-    "CANMAT 2023",
-    "APA Practice Guideline",
-    "NICE Guideline",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines",
+    "Apsen. Donaren, bula digital. https://produtos.apsen.com.br/donaren",
+    "Apsen. Donaren Retard, bula digital. https://produtos.apsen.com.br/donaren-retard",
+    "Insônia. https://pubmed.ncbi.nlm.nih.gov/21623982/",
+    "TAG. https://pubmed.ncbi.nlm.nih.gov/8215814/",
+    "Pânico. https://pubmed.ncbi.nlm.nih.gov/3536889/",
   ],
 };
