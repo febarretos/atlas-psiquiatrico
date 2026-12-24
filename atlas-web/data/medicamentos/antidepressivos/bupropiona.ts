@@ -7,6 +7,7 @@ export const bupropiona: Medicamento = {
 
   nomeComercial: [
     "Wellbutrin XL",
+    "Zyban",
     "Zetron",
     "Bup",
   ],
@@ -21,31 +22,27 @@ export const bupropiona: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Depressivo Maior",
-      doseInicial: "150 mg/dia",
-      doseUsual: "300 mg/dia",
-      doseMaxima: "450 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Wellbutrin XL em adultos, 150 mg pela manhã em dose única.",
+      doseUsual: "Se a resposta for insuficiente, considerar 300 mg uma vez ao dia pela manhã.",
+      doseMaxima: "300 mg/dia (Wellbutrin XL, Brasil)",
     },
     {
       indicacao: "Tabagismo",
-      doseInicial: "150 mg/dia por 3 dias",
-      doseUsual: "150 mg 2x/dia (SR) ou 300 mg/dia (XL)",
-      doseMaxima: "300 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Zyban em adultos, 150 mg uma vez ao dia por 3 dias.",
+      doseUsual: "A partir do 4º dia, 150 mg duas vezes ao dia, com intervalo mínimo de 8 horas. Programar a cessação nas primeiras duas semanas, de preferência na segunda.",
+      doseMaxima: "300 mg/dia e 150 mg por tomada (Zyban, Brasil)",
     },
     {
       indicacao: "TDAH (off-label)",
-      doseInicial: "150 mg/dia",
-      doseUsual: "300 mg/dia",
-      doseMaxima: "450 mg/dia",
-      nivelEvidencia: 2,
+      doseInicial: "Sem dose inicial aprovada para TDAH.",
+      doseUsual: "Ensaio em adultos estudou bupropiona XL com doses que ultrapassam o limite brasileiro para depressão. Sem dose padrão aprovada para TDAH.",
+      doseMaxima: "Não estabelecida para esta indicação.",
     },
     {
       indicacao: "Disfunção sexual induzida por ISRS (off-label)",
-      doseInicial: "150 mg/dia",
-      doseUsual: "150–300 mg/dia",
-      doseMaxima: "300 mg/dia",
-      nivelEvidencia: 3,
+      doseInicial: "Sem dose inicial aprovada para este uso.",
+      doseUsual: "Ensaio de 4 semanas com SR 150 mg duas vezes ao dia associada ao ISRS não demonstrou superioridade no escore global de função sexual frente ao placebo.",
+      doseMaxima: "Não estabelecida para esta indicação.",
     },
   ],
 
@@ -63,11 +60,12 @@ export const bupropiona: Medicamento = {
   ],
 
   contraIndicacoes: [
-    "Epilepsia",
-    "Bulimia nervosa",
-    "Anorexia nervosa",
-    "Abstinência aguda de álcool ou benzodiazepínicos",
-    "Uso concomitante com IMAO",
+    "Epilepsia ou outro transtorno convulsivo",
+    "Bulimia ou anorexia nervosa, atual ou prévia",
+    "Retirada abrupta de álcool ou sedativos",
+    "Uso de outro medicamento contendo bupropiona",
+    "IMAO concomitante ou nos 14 dias anteriores",
+    "Menores de 18 anos (Wellbutrin XL, Brasil)",
     "Hipersensibilidade à bupropiona",
   ],
 
@@ -84,7 +82,6 @@ export const bupropiona: Medicamento = {
     "Pode piorar ansiedade em alguns pacientes",
     "Insônia",
     "Redução do limiar convulsivo",
-    "Contraindicada especificamente em Anorexia Nervosa e Bulimia Nervosa (não no Transtorno de Compulsão Alimentar Periódica) pelo risco aumentado de convulsão",
   ],
 
   efeitosAdversos: [
@@ -147,26 +144,18 @@ export const bupropiona: Medicamento = {
     "Utilizar doses menores e titular lentamente em insuficiência hepática.",
 
   observacoes:
-    "A bupropiona é particularmente útil em pacientes com depressão acompanhada de fadiga, lentificação psicomotora, baixa motivação ou disfunção sexual induzida por ISRS. Também é uma excelente opção para pacientes preocupados com ganho de peso e para cessação do tabagismo. Deve ser evitada em pacientes com epilepsia. Entre os transtornos alimentares, é formalmente contraindicada apenas em Anorexia Nervosa e Bulimia Nervosa — o Transtorno de Compulsão Alimentar Periódica (TCAP) não compartilha essa contraindicação, já que o risco aumentado de convulsão nos outros dois transtornos está ligado a comportamentos purgativos, ausentes no TCAP (ver Pérolas Clínicas para detalhes sobre o mecanismo e o nível de evidência de uso no TCAP).",
+    "O risco de convulsão aumenta com a dose. Verificar a formulação e a presença de bupropiona em outros medicamentos antes de prescrever. Os esquemas de Wellbutrin XL e Zyban são específicos para cada apresentação e indicação.",
 
   perolasClinicas: [
-    "O risco de convulsão é dose-dependente e amplificado por doses únicas elevadas — nunca prescrever uma dose isolada acima de 150 mg (SR) de uma vez; a formulação XL, por liberar mais lentamente, tem risco convulsivo menor que doses equivalentes de IR/SR fracionadas de forma inadequada.",
-    "Como associação a um ISRS/IRSN em depressão parcialmente responsiva (estratégia de combinação bastante usada na prática, ex.: 'California Rocket Fuel' quando associada à mirtazapina), costuma ser bem tolerada por mecanismos complementares e sem sobreposição de efeitos sexuais.",
-    "É a única opção antidepressiva sem qualquer atividade serotoninérgica direta — útil em pacientes com histórico de síndrome serotoninérgica ou que necessitam manter outros agentes serotoninérgicos (ex. tramadol, triptanos) com menor risco de interação.",
-    "Pode induzir ou piorar quadros de ansiedade e sintomas de pânico, especialmente na fase inicial — não é a escolha preferencial em pacientes com transtorno de pânico ou TAG proeminentes como comorbidade principal.",
-    "Falso-positivo para anfetaminas em testes toxicológicos de triagem urinária é uma ocorrência relativamente comum e deve ser antecipada/documentada em contextos ocupacionais ou forenses.",
-    "Transtornos alimentares — atenção à diferença entre eles: a contraindicação formal (bula) é específica para Anorexia Nervosa e Bulimia Nervosa, historicamente baseada em um ensaio clínico em bulimia com comportamento purgativo no qual 4 de ~50 pacientes tiveram convulsões tônico-clônicas — taxa muito acima da esperada. O mecanismo proposto é a redução do limiar convulsivo somada a distúrbios eletrolíticos (hipocalemia, alcalose) decorrentes da purgação, não o transtorno alimentar em si. Por isso, essa contraindicação NÃO se estende ao Transtorno de Compulsão Alimentar Periódica (TCAP), que não envolve purgação. Ainda assim, a bupropiona isolada não deve ser vista como tratamento estabelecido para o sintoma central do TCAP: um ECR (Guerdjikova et al., 2012) mostrou perda de peso modesta em mulheres com sobrepeso e TCAP, mas sem redução significativa da frequência de compulsões vs. placebo; um ECR mais recente com naltrexona/bupropiona combinados (Grilo et al., 2023) também não mostrou redução da frequência de compulsões superior ao placebo na fase aguda, embora a combinação tenha mostrado taxas maiores de perda de peso ≥5% e sinais de benefício como terapia de manutenção após resposta a outro tratamento. Ou seja: pode ser usada com segurança no TCAP (ao contrário de AN/BN), mas não deve ser prescrita com a expectativa de que vá reduzir os episódios de compulsão por si só — seu papel mais sustentado por evidência aí é adjuvante para perda de peso, não como tratamento central do transtorno.",
+    "Na cessação do tabagismo, a bula de Zyban prevê pelo menos 7 semanas de tratamento.",
+    "Em mulheres com sobrepeso ou obesidade e transtorno de compulsão alimentar, a bupropiona isolada não reduziu a frequência de compulsões mais que o placebo em 8 semanas. Avaliar separadamente o histórico de anorexia e bulimia.",
   ],
 
   referencias: [
-    "CANMAT 2023",
-    "APA Practice Guideline",
-    "NICE Guideline",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines",
-    "Horne RL, et al. Treatment of bulimia with bupropion: a multicenter controlled trial. J Clin Psychiatry. 1988 (ensaio original que motivou a contraindicação em bulimia).",
-    "Guerdjikova AI, et al. Bupropion for overweight women with binge-eating disorder: a randomized, double-blind, placebo-controlled trial. J Clin Psychiatry. 2012.",
-    "Grilo CM, et al. Naltrexone/bupropion for binge-eating disorder: a randomized, double-blind, placebo-controlled trial. Obesity. 2023.",
-    "Bula de referência ANVISA/FDA (Wellbutrin/Zyban) — contraindicação em anorexia e bulimia nervosa.",
+    "GSK Brasil. Wellbutrin XL, bula profissional. https://br.gsk.com/media/m42jfmk2/wellbutrin-xl.pdf",
+    "GSK Brasil. Zyban, bula profissional. https://br.gsk.com/media/jdyhpw5h/l1703_zyban_com_rev_lib_lenta_gds32_ipi19.pdf",
+    "TDAH em adultos. https://pubmed.ncbi.nlm.nih.gov/15820237/",
+    "Disfunção sexual associada a ISRS. https://pubmed.ncbi.nlm.nih.gov/14744170/",
+    "Compulsão alimentar. https://pubmed.ncbi.nlm.nih.gov/23656848/",
   ],
 };
