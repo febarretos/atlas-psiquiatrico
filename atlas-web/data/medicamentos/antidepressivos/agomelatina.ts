@@ -15,15 +15,26 @@ export const agomelatina: Medicamento = {
   subclasse: "Agonista melatoninérgico / Antagonista 5-HT2C",
 
   mecanismo:
-    "Agonista dos receptores melatoninérgicos MT1 e MT2 e antagonista dos receptores serotoninérgicos 5-HT2C. Promove ressicronização dos ritmos circadianos e aumenta indiretamente a liberação de dopamina e noradrenalina no córtex pré-frontal, sem inibir a recaptação de monoaminas.",
+    "Agonista dos receptores melatoninérgicos MT1 e MT2 e antagonista dos receptores serotoninérgicos 5-HT2C. Promove ressincronização dos ritmos circadianos e aumenta indiretamente a liberação de dopamina e noradrenalina no córtex pré-frontal, sem inibir a recaptação de monoaminas.",
 
   posologias: [
     {
       indicacao: "Transtorno Depressivo Maior",
-      doseInicial: "25 mg à noite",
-      doseUsual: "25–50 mg à noite",
-      doseMaxima: "50 mg/dia",
-      nivelEvidencia: 3,
+      doseInicial: "Adultos de 18 a 74 anos, 25 mg ao deitar.",
+      doseUsual: "Se não houver melhora após 2 semanas, considerar 50 mg ao deitar após avaliar o risco hepático e reiniciar o calendário de exames.",
+      doseMaxima: "50 mg/dia em tomada única. Não usar a partir de 75 anos.",
+    },
+    {
+      indicacao: "Transtorno de Ansiedade Generalizada",
+      doseInicial: "Adultos de 18 a 64 anos, 25 mg ao deitar.",
+      doseUsual: "Se não houver melhora após 4 semanas, considerar 50 mg ao deitar após avaliar o risco hepático e reiniciar o calendário de exames.",
+      doseMaxima: "50 mg/dia em tomada única. Não usar a partir de 65 anos para TAG.",
+    },
+    {
+      indicacao: "Depressão maior em adolescentes de 12 a 17 anos",
+      doseInicial: "25 mg ao deitar, apenas em episódios moderados a graves sem resposta à psicoterapia isolada.",
+      doseUsual: "25 mg/dia sempre em combinação com psicoterapia. Monitorar ideação e comportamento suicida.",
+      doseMaxima: "25 mg/dia. Aumento para 50 mg restrito a adultos.",
     },
   ],
 
@@ -34,13 +45,15 @@ export const agomelatina: Medicamento = {
 
   indicacoes: [
     "Transtorno Depressivo Maior",
+    "Transtorno de Ansiedade Generalizada",
   ],
 
   contraIndicacoes: [
     "Insuficiência hepática",
     "Doença hepática ativa",
     "Elevação de transaminases superior a 3 vezes o limite superior da normalidade",
-    "Uso concomitante com fluvoxamina",
+    "Menores de 12 anos",
+    "Uso concomitante com inibidores potentes da CYP1A2, como fluvoxamina e ciprofloxacino",
     "Hipersensibilidade à agomelatina",
   ],
 
@@ -72,7 +85,7 @@ export const agomelatina: Medicamento = {
   cargaAnticolinergica: "Nenhuma",
 
   interacoes: [
-    "Fluvoxamina (inibidor potente da CYP1A2 — aumenta a exposição à agomelatina em até 60 vezes; associação contraindicada)",
+    "Fluvoxamina (inibidor potente da CYP1A2, associação contraindicada)",
     "Ciprofloxacino (inibidor potente da CYP1A2; associação contraindicada)",
     "Outros inibidores potentes da CYP1A2 (ex. enoxacino) — associação contraindicada",
     "Propranolol (inibidor moderado da CYP1A2 — aumenta a exposição à agomelatina; usar com cautela)",
@@ -113,21 +126,15 @@ export const agomelatina: Medicamento = {
     "Contraindicada em insuficiência hepática ou doença hepática ativa.",
 
   observacoes:
-    "A agomelatina apresenta um mecanismo de ação único entre os antidepressivos. Seu principal diferencial clínico é a melhora da qualidade do sono e da sincronização do ritmo circadiano, com baixa incidência de disfunção sexual, ganho de peso e sintomas de descontinuação. Antes do início do tratamento e periodicamente durante o uso recomenda-se monitorar as transaminases hepáticas devido ao risco, incomum porém potencialmente grave, de hepatotoxicidade.",
+    "Suspender imediatamente e avaliar com urgência se houver sinais de possível lesão hepática (urina escura, fezes claras, icterícia, dor no quadrante superior direito ou fadiga súbita inexplicável e persistente) ou se ALT ou AST ultrapassar 3 vezes o limite superior da normalidade.",
 
   perolasClinicas: [
-    "Protocolo de monitorização hepática deve ser seguido à risca: transaminases antes do início, e depois em torno de 3, 6, 12 e 24 semanas (e sempre que a dose for aumentada para 50 mg) — suspender se ALT/AST ultrapassarem 3x o limite superior da normalidade.",
-    "Deve ser tomada à noite, próximo do horário de dormir, para aproveitar o efeito ressincronizador circadiano — administração diurna reduz o racional terapêutico específico da droga.",
-    "Não deve ser suspensa abruptamente por motivo hepático sem reavaliação; por outro lado, ao contrário de ISRS/IRSN, sua descontinuação não costuma causar síndrome de retirada, permitindo suspensão relativamente rápida quando necessário.",
-    "Álcool em excesso potencializa o risco de hepatotoxicidade — orientar redução do consumo durante o tratamento, especialmente em pacientes com fatores de risco hepático basal.",
-    "É uma opção a considerar em pacientes com disfunção sexual persistente ou ganho de peso significativo em ISRS prévios, mas a exigência de exames seriados limita sua praticidade em contextos com acesso laboratorial restrito.",
+    "Avaliar função hepática antes de iniciar. Não iniciar se ALT ou AST exceder 3 vezes o limite superior da normalidade.",
+    "Repetir exames por volta de 3, 6, 12 e 24 semanas e depois conforme indicação clínica. A cada aumento de dose, repetir os exames e reiniciar esse calendário.",
+    "Se houver elevação das transaminases, repetir exames em até 48 horas, sem adiar a suspensão quando indicada. Após suspensão por alteração hepática, acompanhar até normalização.",
   ],
 
   referencias: [
-    "CANMAT 2023",
-    "APA Practice Guideline for the Treatment of Depression",
-    "NICE Guideline NG222",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines in Psychiatry",
+    "Servier Brasil. Valdoxan 25 mg, bula profissional, itens 1, 4, 5 e 8. https://servier.com.br/wp-content/uploads/sites/42/2025/12/25.12.05_BU_profissional_VALDOXAN_25MG_COM_REV.pdf",
   ],
 };
