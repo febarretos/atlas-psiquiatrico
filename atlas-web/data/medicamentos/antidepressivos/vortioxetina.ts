@@ -21,17 +21,15 @@ export const vortioxetina: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Depressivo Maior",
-      doseInicial: "10 mg/dia",
-      doseUsual: "10–20 mg/dia",
+      doseInicial: "10 mg uma vez ao dia em adultos (Brintellix, bula brasileira). Na União Europeia, iniciar com 5 mg/dia a partir dos 65 anos.",
+      doseUsual: "10 mg/dia. Conforme a resposta individual, ajustar entre 5 e 20 mg uma vez ao dia.",
       doseMaxima: "20 mg/dia",
-      nivelEvidencia: 4,
     },
     {
       indicacao: "Transtorno de Ansiedade Generalizada (off-label)",
-      doseInicial: "5–10 mg/dia",
-      doseUsual: "10–20 mg/dia",
-      doseMaxima: "20 mg/dia",
-      nivelEvidencia: 2,
+      doseInicial: "Sem dose inicial aprovada para TAG.",
+      doseUsual: "Dois ensaios com 5 mg/dia por 8 semanas tiveram resultados divergentes na escala HAM-A. Apenas o estudo multinacional demonstrou superioridade sobre placebo. A dose estudada não define um esquema padrão.",
+      doseMaxima: "Não estabelecida para TAG.",
     },
   ],
 
@@ -125,12 +123,16 @@ export const vortioxetina: Medicamento = {
 
   perolasClinicas: [
     "O benefício cognitivo demonstrado em estudos parece ser parcialmente independente da melhora do humor (efeito pró-cognitivo direto) — é um dos poucos antidepressivos com esse tipo de evidência, útil para argumentar a escolha em pacientes cuja queixa principal é 'neblina mental' associada à depressão.",
-    "Náusea é o efeito adverso mais consistente e costuma ser dose-dependente; iniciar em 10 mg (ou até 5 mg em pacientes sensíveis, fracionando o comprimido) e titular após 1-2 semanas reduz bastante a taxa de descontinuação precoce por esse motivo.",
+    "Não partir, abrir ou mastigar o comprimido de Brintellix. Conferir a apresentação disponível antes de ajustar a dose.",
     "Apesar de atuar no sistema serotoninérgico, tem uma das menores taxas de disfunção sexual entre antidepressivos com ação serotoninérgica significativa — opção a considerar especificamente quando a disfunção sexual foi o motivo de troca de um ISRS prévio.",
     "Ainda tem custo elevado e menor tempo de mercado que os ISRS/IRSN clássicos, o que se traduz em menor experiência acumulada em populações especiais (gestação, idade avançada extrema) — ponderar isso ao escolher entre vortioxetina e opções mais consolidadas quando o perfil de eficácia esperado for equivalente.",
   ],
 
   referencias: [
+    "Brintellix, bula brasileira do paciente, seção 6, reprodução. https://www.drogaraia.com.br/bulas/brintellix",
+    "EMA. Brintellix, seção 4.2. Na União Europeia, iniciar com 5 mg/dia a partir dos 65 anos. https://www.ema.europa.eu/pt/documents/product-information/brintellix-epar-product-information_pt.pdf",
+    "TAG, estudo multinacional. https://pubmed.ncbi.nlm.nih.gov/22898365/",
+    "TAG, estudo nos EUA. https://pubmed.ncbi.nlm.nih.gov/22901736/",
     "CANMAT 2023",
     "APA Practice Guideline",
     "NICE Guideline",
