@@ -20,17 +20,15 @@ export const vilazodona: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Depressivo Maior",
-      doseInicial: "10 mg/dia por 7 dias, depois 20 mg/dia por 7 dias",
-      doseUsual: "20–40 mg/dia",
-      doseMaxima: "40 mg/dia",
-      nivelEvidencia: 4,
+      doseInicial: "Adultos, 10 mg uma vez ao dia com alimentos por 7 dias.",
+      doseUsual: "Passar para 20 mg/dia com alimentos. Se necessário, aumentar para 40 mg/dia após pelo menos 7 dias com 20 mg/dia.",
+      doseMaxima: "40 mg/dia no esquema habitual. Com inibidor forte da CYP3A4, limitar a 20 mg/dia. Ver ajuste específico para indutores fortes.",
     },
     {
       indicacao: "Transtorno de Ansiedade Generalizada (off-label)",
-      doseInicial: "10 mg/dia por 7 dias",
-      doseUsual: "20–40 mg/dia",
-      doseMaxima: "40 mg/dia",
-      nivelEvidencia: 2,
+      doseInicial: "Sem dose inicial aprovada para TAG.",
+      doseUsual: "Um ensaio de dose flexível avaliou 20–40 mg/dia. No ensaio de doses fixas, apenas 40 mg/dia superou o placebo na escala HAM-A. São doses de pesquisa.",
+      doseMaxima: "Não estabelecida para TAG.",
     },
   ],
 
@@ -45,7 +43,7 @@ export const vilazodona: Medicamento = {
   ],
 
   contraIndicacoes: [
-    "Uso concomitante com IMAO",
+    "IMAO para uso psiquiátrico concomitante ou troca em qualquer direção com intervalo inferior a 14 dias",
     "Hipersensibilidade à vilazodona",
   ],
 
@@ -90,7 +88,6 @@ export const vilazodona: Medicamento = {
     "Indutores potentes da CYP3A4 (rifampicina, carbamazepina, fenitoína)",
     "Anticoagulantes e antiagregantes plaquetários",
     "AINEs (aumento do risco de sangramento gastrointestinal)",
-    "Suco de toranja/grapefruit (inibidor potente da CYP3A4 — pode elevar significativamente os níveis de vilazodona; se o uso concomitante não puder ser evitado, a dose não deve exceder 20 mg/dia)",
   ],
 
   ganhoPeso: "Muito baixo",
@@ -126,21 +123,16 @@ export const vilazodona: Medicamento = {
     "Não necessita ajuste em insuficiência hepática leve ou moderada. Há poucos dados em insuficiência hepática grave, devendo ser utilizada com cautela.",
 
   observacoes:
-    "A vilazodona é um antidepressivo multimodal que combina inibição da recaptação de serotonina com agonismo parcial do receptor 5-HT1A. Seu mecanismo lembra a associação entre um ISRS e buspirona, porém em uma única molécula. Deve ser administrada obrigatoriamente com alimentos, pois sua biodisponibilidade aumenta significativamente quando ingerida durante uma refeição. Apresenta eficácia semelhante à dos antidepressivos de primeira linha, com perfil favorável quanto ao ganho de peso, sedação e disfunção sexual. Os efeitos gastrointestinais, principalmente náusea e diarreia, costumam ocorrer no início do tratamento e tendem a diminuir com a titulação gradual da dose. No Brasil, a formulação comercial disponível é a **Aymee®**.",
+    "Aymee deve ser tomado com alimentos. Em jejum, a exposição à vilazodona pode cair cerca de 50%. Confirmar a forma de administração ao avaliar resposta insuficiente.",
 
   perolasClinicas: [
-    "A exigência de administração com alimentos não é apenas uma recomendação genérica: a biodisponibilidade pode cair pela metade em jejum, o que na prática significa subdosagem terapêutica silenciosa se o paciente não for orientado explicitamente e de forma insistente sobre isso.",
-    "Se o paciente relatar 'não fez efeito', antes de trocar de medicação vale confirmar ativamente se está tomando sempre junto com uma refeição substancial — erro de administração é uma causa subestimada de falha terapêutica aparente com este fármaco.",
-    "Náusea/diarreia iniciais tendem a ser dose-relacionadas e transitórias; a titulação obrigatória (10 mg por 1 semana, depois 20 mg) já foi desenhada para mitigar isso — reforçar adesão nessa fase inicial é chave para não perder o paciente antes do benefício aparecer.",
-    "Por não ter praticamente nenhuma afinidade por receptores histamínicos, muscarínicos ou adrenérgicos, é uma opção a considerar em pacientes muito sensíveis a sedação, ganho de peso ou efeitos anticolinérgicos que não toleraram ISRS/IRSN clássicos.",
+    "Com inibidor forte da CYP3A4, como cetoconazol, respeitar o limite de 20 mg/dia. Ao retirar o inibidor, reajustar para a dose original.",
+    "Somente com indutor forte da CYP3A4, como carbamazepina, por mais de 14 dias, a bula brasileira permite considerar até o dobro da dose conforme a resposta, sem ultrapassar 80 mg/dia. Ao retirar o indutor, retornar à dose original em 14 dias.",
   ],
 
   referencias: [
-    "CANMAT 2023",
-    "APA Practice Guideline for the Treatment of Depression",
-    "NICE Guideline NG222",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines in Psychiatry",
-    "FDA Prescribing Information – Viibryd (vilazodone)",
+    "Libbs. Aymee, bula profissional brasileira, itens 1, 4, 6 e 8. https://www.libbs.com.br/wp-content/uploads/2024/05/Aymee_Bula_Profissional.pdf",
+    "TAG, doses fixas. https://pubmed.ncbi.nlm.nih.gov/25891440/",
+    "TAG, dose flexível. https://pubmed.ncbi.nlm.nih.gov/27232052/",
   ],
 };
