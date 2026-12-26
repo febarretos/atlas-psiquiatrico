@@ -20,38 +20,33 @@ export const amitriptilina: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Depressivo Maior",
-      doseInicial: "25–50 mg/dia",
-      doseUsual: "75–150 mg/dia",
-      doseMaxima: "150 mg/dia (ambulatorial); até 300 mg/dia apenas sob monitorização hospitalar/especializada, dado o estreito índice terapêutico e o risco de cardiotoxicidade em superdosagem",
-      nivelEvidencia: 3,
+      doseInicial: "Amytril, adulto em ambulatório: 75 mg/dia em doses divididas ou 50–100 mg ao deitar. Na internação, 100 mg/dia.",
+      doseUsual: "Manutenção ambulatorial de 50–100 mg/dia, de preferência à noite. Na internação, aumento gradual conforme necessidade até 200 mg/dia.",
+      doseMaxima: "150 mg/dia no ambulatório. Até 300 mg/dia apenas em casos selecionados durante internação.",
     },
     {
-      indicacao: "Dor neuropática",
-      doseInicial: "10–25 mg à noite",
-      doseUsual: "25–75 mg/dia",
-      doseMaxima: "150 mg/dia",
-      nivelEvidencia: 5,
+      indicacao: "Dor neuropática (off-label para Amytril no Brasil)",
+      doseInicial: "Adultos, 10–25 mg à noite conforme bula britânica.",
+      doseUsual: "25–75 mg/dia. Aumentar 10–25 mg a cada 3–7 dias conforme tolerância.",
+      doseMaxima: "Evitar mais de 75 mg por tomada. Acima de 100 mg/dia exige cautela. A bula britânica não fixa teto diário específico nesta indicação.",
     },
     {
-      indicacao: "Fibromialgia",
-      doseInicial: "10–25 mg à noite",
-      doseUsual: "25–50 mg/dia",
-      doseMaxima: "75 mg/dia",
-      nivelEvidencia: 3,
+      indicacao: "Profilaxia da enxaqueca (off-label para Amytril no Brasil)",
+      doseInicial: "Adultos, 10–25 mg à noite conforme bula britânica.",
+      doseUsual: "25–75 mg/dia. Aumentar 10–25 mg a cada 3–7 dias conforme tolerância.",
+      doseMaxima: "Evitar mais de 75 mg por tomada. Acima de 100 mg/dia exige cautela. A bula britânica não fixa teto diário específico nesta indicação.",
     },
     {
-      indicacao: "Profilaxia da enxaqueca",
-      doseInicial: "10–25 mg à noite",
-      doseUsual: "25–75 mg/dia",
-      doseMaxima: "150 mg/dia",
-      nivelEvidencia: 4,
+      indicacao: "Fibromialgia (off-label)",
+      doseInicial: "Sem dose inicial aprovada para Amytril.",
+      doseUsual: "Ensaio com 25 mg ao deitar por 8 semanas encontrou diferença frente ao placebo apenas na avaliação global subjetiva de melhora.",
+      doseMaxima: "Não estabelecida para fibromialgia.",
     },
     {
       indicacao: "Insônia (off-label)",
-      doseInicial: "10–25 mg à noite",
-      doseUsual: "25–50 mg/dia",
-      doseMaxima: "75 mg/dia",
-      nivelEvidencia: 2,
+      doseInicial: "Sem dose inicial aprovada para Amytril.",
+      doseUsual: "No DREAMING, 10–20 mg/dia não produziram melhora clinicamente relevante da gravidade da insônia frente ao placebo em 6 semanas.",
+      doseMaxima: "Não estabelecida para insônia.",
     },
   ],
 
@@ -62,14 +57,15 @@ export const amitriptilina: Medicamento = {
 
   indicacoes: [
     "Transtorno Depressivo Maior",
-    "Dor neuropática",
-    "Fibromialgia",
-    "Profilaxia da enxaqueca",
+    "Dor neuropática (off-label para Amytril no Brasil)",
+    "Fibromialgia (off-label para Amytril no Brasil)",
+    "Profilaxia da enxaqueca (off-label para Amytril no Brasil)",
     "Insônia (off-label)",
   ],
 
   contraIndicacoes: [
     "Uso concomitante com IMAO",
+    "Aleitamento ou doação de leite humano (bula brasileira do Amytril)",
     "Infarto agudo do miocárdio recente",
     "Arritmias cardíacas significativas",
     "Glaucoma de ângulo fechado",
@@ -79,10 +75,7 @@ export const amitriptilina: Medicamento = {
 
   vantagens: [
     "Alta eficácia antidepressiva",
-    "Excelente evidência para dor neuropática",
-    "Útil em fibromialgia",
-    "Auxilia na insônia",
-    "Eficaz na profilaxia da enxaqueca",
+    "Uso em dor neuropática e prevenção da enxaqueca previsto na bula britânica",
   ],
 
   desvantagens: [
@@ -142,9 +135,9 @@ export const amitriptilina: Medicamento = {
   gravidezCategoria: "cautela",
 
   lactacao:
-    "Pequenas quantidades são excretadas no leite. Geralmente considerada compatível com a amamentação, mediante acompanhamento clínico.",
+    "A bula brasileira do Amytril contraindica o uso durante o aleitamento ou a doação de leite humano.",
 
-  lactacaoCategoria: "compativel",
+  lactacaoCategoria: "evitar",
 
   renal:
     "Geralmente não necessita ajuste de dose.",
@@ -155,21 +148,17 @@ export const amitriptilina: Medicamento = {
     "Iniciar com doses menores e titular lentamente em pacientes com insuficiência hepática.",
 
   observacoes:
-    "A amitriptilina permanece como uma das medicações mais eficazes para dor neuropática, fibromialgia e profilaxia da enxaqueca, frequentemente em doses inferiores às utilizadas para depressão. Em psiquiatria, atualmente costuma ser reservada para casos resistentes ou pacientes com depressão acompanhada de insônia importante e dor crônica. Deve ser utilizada com cautela em idosos devido ao elevado potencial anticolinérgico, risco de quedas e comprometimento cognitivo. Também apresenta maior cardiotoxicidade e risco em overdose quando comparada aos antidepressivos modernos.",
+    "Esquemas para adultos. A bula brasileira de Amytril inclui depressão e enurese noturna. Os esquemas para dor neuropática e prevenção da enxaqueca seguem a bula britânica. Não extrapolar os limites antidepressivos para esses usos.",
 
   perolasClinicas: [
-    "Ao prescrever para dor crônica/insônia, deixar claro para o paciente (e para outros prescritores) que a dose usada (10-75mg) não é dose antidepressiva plena — evita confusão quando o paciente é reavaliado por outro profissional que pode interpretar a dose baixa como 'tratamento de depressão subdosado'.",
-    "Antes de prescrever, considerar ECG basal em pacientes acima de 40-50 anos ou com fatores de risco cardiovascular, pela possibilidade de prolongamento de PR, QRS e QTc — especialmente relevante se houver associação com outros medicamentos que prolongam QT.",
-    "Em caso de intenção suicida ou histórico de tentativas, avaliar cuidadosamente a quantidade de comprimidos dispensada por receita — a amitriptilina está entre os antidepressivos mais letais em overdose devido à cardiotoxicidade (arritmias por bloqueio de canais de sódio).",
-    "A nortriptilina (seu metabólito ativo) tem perfil de efeitos colaterais mais tolerável; ao trocar de amitriptilina para nortriptilina por intolerância, considerar dose equivalente em torno de 1:1 a 1:1,5.",
-    "Boca seca e constipação costumam ser dose-limitantes antes que ocorra efeito analgésico pleno — orientar sobre laxantes profiláticos e higiene do sono desde o início da titulação.",
+    "Em idosos, individualizar com doses menores e atenção aos efeitos anticolinérgicos e cardiovasculares.",
+    "Considerar a toxicidade cardíaca em superdose ao avaliar o risco de suicídio e a quantidade dispensada.",
   ],
 
   referencias: [
-    "CANMAT 2023",
-    "APA Practice Guideline for the Treatment of Depression",
-    "NICE Guideline NG222",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines in Psychiatry",
+    "Cristália. Amytril, bula profissional brasileira. https://www.cristalia.com.br/index.php/produto/243/bula-profissional",
+    "Reino Unido. Amitriptyline, SmPC, seção 4.2. https://www.medicines.org.uk/emc/product/14336/smpc",
+    "Fibromialgia, ensaio controlado. https://pubmed.ncbi.nlm.nih.gov/11791642/",
+    "Insônia, DREAMING. https://pubmed.ncbi.nlm.nih.gov/39814428/",
   ],
 };
