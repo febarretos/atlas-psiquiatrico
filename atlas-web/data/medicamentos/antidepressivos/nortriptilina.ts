@@ -21,31 +21,27 @@ export const nortriptilina: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Depressivo Maior",
-      doseInicial: "25 mg/dia",
-      doseUsual: "50–100 mg/dia",
-      doseMaxima: "150 mg/dia",
-      nivelEvidencia: 3,
+      doseInicial: "Iniciar com dose baixa e aumentar gradualmente conforme resposta e tolerabilidade.",
+      doseUsual: "Adultos, 25 mg três ou quatro vezes ao dia. Em idosos, 30–50 mg no total por dia.",
+      doseMaxima: "150 mg/dia em adultos. Acima de 100 mg/dia, monitorar a concentração plasmática e mantê-la entre 50 e 150 ng/mL.",
     },
     {
-      indicacao: "Dor neuropática",
-      doseInicial: "10–25 mg à noite",
-      doseUsual: "25–75 mg/dia",
-      doseMaxima: "100 mg/dia",
-      nivelEvidencia: 4,
+      indicacao: "Dor neuropática (off-label)",
+      doseInicial: "Sem dose inicial aprovada para esta indicação na bula brasileira de Pamelor.",
+      doseUsual: "O PAIN-CONTRoLS estudou uma dose-alvo de 75 mg/dia em polineuropatia sensitiva criptogênica dolorosa. Esse alvo não se aplica automaticamente a outras neuropatias.",
+      doseMaxima: "Não estabelecida para esta indicação na bula de Pamelor.",
     },
     {
-      indicacao: "Fibromialgia",
-      doseInicial: "10–25 mg à noite",
-      doseUsual: "25–50 mg/dia",
-      doseMaxima: "75 mg/dia",
-      nivelEvidencia: 3,
+      indicacao: "Fibromialgia (off-label)",
+      doseInicial: "Sem dose inicial aprovada para esta indicação na bula brasileira de Pamelor.",
+      doseUsual: "Em ensaio de 8 semanas, 25 mg ao deitar não demonstraram superioridade sobre placebo.",
+      doseMaxima: "Não estabelecida para esta indicação na bula de Pamelor.",
     },
     {
-      indicacao: "Profilaxia da enxaqueca",
-      doseInicial: "10–25 mg à noite",
-      doseUsual: "25–75 mg/dia",
-      doseMaxima: "100 mg/dia",
-      nivelEvidencia: 3,
+      indicacao: "Profilaxia da enxaqueca (off-label)",
+      doseInicial: "Sem dose inicial aprovada para esta indicação na bula brasileira de Pamelor.",
+      doseUsual: "Em ensaio de baixa dose, a monoterapia com 20 mg/dia não demonstrou eficácia preventiva.",
+      doseMaxima: "Não estabelecida para esta indicação na bula de Pamelor.",
     },
   ],
 
@@ -56,9 +52,9 @@ export const nortriptilina: Medicamento = {
 
   indicacoes: [
     "Transtorno Depressivo Maior",
-    "Dor neuropática",
-    "Fibromialgia",
-    "Profilaxia da enxaqueca",
+    "Dor neuropática (off-label)",
+    "Fibromialgia (off-label)",
+    "Profilaxia da enxaqueca (off-label)",
   ],
 
   contraIndicacoes: [
@@ -72,9 +68,7 @@ export const nortriptilina: Medicamento = {
   vantagens: [
     "Menor sedação que a amitriptilina",
     "Menor efeito anticolinérgico",
-    "Boa evidência para dor neuropática",
     "Menor risco de hipotensão ortostática",
-    "Boa opção entre os tricíclicos para idosos quando um TCA é necessário",
   ],
 
   desvantagens: [
@@ -144,20 +138,16 @@ export const nortriptilina: Medicamento = {
     "Iniciar com doses menores e titular lentamente em pacientes com insuficiência hepática.",
 
   observacoes:
-    "A nortriptilina é considerada um dos tricíclicos com melhor perfil de tolerabilidade, apresentando menor sedação, menor efeito anticolinérgico e menor hipotensão ortostática do que a amitriptilina. Por esse motivo, costuma ser preferida quando há indicação de um antidepressivo tricíclico, especialmente em pacientes idosos ou com maior risco de efeitos adversos. Também possui excelente evidência para dor neuropática e profilaxia da enxaqueca. Em doses elevadas ou em pacientes com doença cardiovascular, recomenda-se monitorização eletrocardiográfica devido ao potencial de alterações de condução cardíaca.",
+    "A bula brasileira do Pamelor indica o medicamento para sintomas depressivos. Para os usos off-label, as doses descritas são as dos estudos citados. Não extrapolar o limite antidepressivo para essas indicações.",
 
   perolasClinicas: [
-    "É o TCA com relação dose-resposta em 'janela terapêutica' mais bem documentada: níveis séricos muito altos podem, na prática, se associar a MENOR resposta antidepressiva do que níveis intermediários (50-150 ng/mL) — dosagem sérica é útil e mais informativa aqui do que na maioria dos outros antidepressivos.",
-    "Entre os tricíclicos, é a opção preferida quando um TCA é necessário em idosos, por combinar menor efeito anticolinérgico/hipotensor com a possibilidade de monitorização por nível sérico — mas ainda assim requer ECG basal e de acompanhamento nessa população.",
-    "Em dor neuropática/profilaxia de enxaqueca, iniciar com doses muito baixas (10 mg) à noite e subir lentamente reduz sedação matinal residual, que é o principal motivo de abandono precoce do tratamento nessas indicações.",
-    "Constipação e boca seca, embora menos intensas que com amitriptilina, ainda ocorrem e costumam ser subnotificadas pelo paciente — perguntar ativamente, pois raramente é relatada espontaneamente.",
+    "Distinguir a dose diária em mg da concentração plasmática em ng/mL. Em idosos, iniciar com doses baixas e acompanhar a tolerabilidade.",
   ],
 
   referencias: [
-    "CANMAT 2023",
-    "APA Practice Guideline for the Treatment of Depression",
-    "NICE Guideline NG222",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines in Psychiatry",
+    "Cellera. Pamelor, bula profissional brasileira. https://www.cellerafarma.com.br/wp-content/uploads/2019/04/Pamelor_bula-profissional-de-saude-1.pdf",
+    "Dor neuropática, PAIN-CONTRoLS. https://jamanetwork.com/journals/jamaneurology/fullarticle/2769608",
+    "Fibromialgia. https://pubmed.ncbi.nlm.nih.gov/11791642/",
+    "Prevenção da enxaqueca. https://pubmed.ncbi.nlm.nih.gov/20069203/",
   ],
 };
