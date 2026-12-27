@@ -22,31 +22,27 @@ export const clomipramina: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Obsessivo-Compulsivo",
-      doseInicial: "25 mg/dia",
-      doseUsual: "100–250 mg/dia",
-      doseMaxima: "250 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Adultos não idosos, 50–75 mg/dia em drágeas de 25 mg divididas em 2 ou 3 tomadas, ou SR 75 mg uma vez ao dia. Em idosos, iniciar com 10 mg/dia.",
+      doseUsual: "Em adultos não idosos, aumentar gradualmente conforme tolerância até 100–150 mg/dia na primeira semana. Após melhora nítida, ajustar para 50–100 mg/dia.",
+      doseMaxima: "250 mg/dia em casos graves em adultos não idosos.",
     },
     {
       indicacao: "Transtorno Depressivo Maior",
-      doseInicial: "25 mg/dia",
-      doseUsual: "75–150 mg/dia",
-      doseMaxima: "250 mg/dia",
-      nivelEvidencia: 3,
+      doseInicial: "Adultos não idosos, 50–75 mg/dia em drágeas de 25 mg divididas em 2 ou 3 tomadas, ou SR 75 mg uma vez ao dia. Em idosos, iniciar com 10 mg/dia.",
+      doseUsual: "Em adultos não idosos, aumentar gradualmente conforme tolerância até 100–150 mg/dia na primeira semana. Após melhora nítida, ajustar para 50–100 mg/dia.",
+      doseMaxima: "250 mg/dia em casos graves em adultos não idosos.",
     },
     {
       indicacao: "Transtorno do Pânico",
-      doseInicial: "10–25 mg/dia",
-      doseUsual: "50–150 mg/dia",
-      doseMaxima: "250 mg/dia",
-      nivelEvidencia: 3,
+      doseInicial: "10 mg/dia em adultos.",
+      doseUsual: "25–100 mg/dia. Aumentar gradualmente conforme resposta e tolerância. Em idosos, ver orientação específica.",
+      doseMaxima: "150 mg/dia se necessário em adultos não idosos.",
     },
     {
-      indicacao: "Dor neuropática (off-label)",
-      doseInicial: "10–25 mg à noite",
-      doseUsual: "25–75 mg/dia",
-      doseMaxima: "150 mg/dia",
-      nivelEvidencia: 2,
+      indicacao: "Dor neuropática crônica",
+      doseInicial: "Individualizar conforme os analgésicos em uso. A bula não especifica dose inicial para neuropatia.",
+      doseUsual: "A bula brasileira descreve 10–150 mg/dia para condições dolorosas crônicas em adultos. Não define uma faixa própria para neuropatia.",
+      doseMaxima: "150 mg/dia é o limite da faixa para dor crônica em adultos não idosos.",
     },
   ],
 
@@ -59,7 +55,7 @@ export const clomipramina: Medicamento = {
     "Transtorno Obsessivo-Compulsivo",
     "Transtorno Depressivo Maior",
     "Transtorno do Pânico",
-    "Dor neuropática (off-label)",
+    "Dor neuropática crônica",
   ],
 
   contraIndicacoes: [
@@ -152,22 +148,16 @@ export const clomipramina: Medicamento = {
     "Iniciar com doses menores e titular lentamente em pacientes com insuficiência hepática.",
 
   observacoes:
-    "A clomipramina permanece como uma das medicações mais eficazes para o tratamento do transtorno obsessivo-compulsivo, sendo frequentemente considerada quando há resposta insuficiente aos ISRS. Apesar da elevada eficácia, seu uso é limitado pelo perfil de efeitos adversos dos antidepressivos tricíclicos, incluindo efeitos anticolinérgicos, sedação, ganho de peso e risco cardiovascular. Em pacientes com TOC resistente, pode apresentar eficácia superior à maioria dos ISRS, embora à custa de menor tolerabilidade. Recomenda-se cautela em pacientes com epilepsia ou fatores de risco para convulsões e considerar ECG antes do tratamento em pacientes com doença cardiovascular ou idade mais avançada.",
+    "Esquemas orais para adultos. Em idosos, iniciar com 10 mg/dia e aumentar com cautela até 30–50 mg/dia em cerca de 10 dias, conforme tolerância. Não aplicar os limites gerais à população pediátrica.",
 
   perolasClinicas: [
-    "Em TOC refratário a pelo menos dois ISRS em dose e tempo adequados, a clomipramina (ou sua associação a um ISRS) é uma das estratégias com maior evidência antes de partir para potencializadores antipsicóticos.",
-    "A associação de clomipramina com ISRS potentes inibidores da CYP2D6 (fluoxetina, paroxetina) pode elevar significativamente os níveis séricos do TCA — se a combinação for necessária, considerar dosagem sérica de clomipramina e monitorização de ECG.",
-    "Diferente da maioria dos TCAs, tem ação serotoninérgica predominante, por isso combinações com outros serotoninérgicos (IMAO, triptanos, tramadol, outros ISRS em dose plena) trazem risco real de síndrome serotoninérgica, não apenas teórico.",
-    "Titulação lenta (aumentos semanais) reduz efeitos anticolinérgicos e sedação iniciais, que costumam ser o principal motivo de descontinuação precoce antes que o efeito antiobsessivo (que pode levar 8-12 semanas) se estabeleça.",
-    "Em overdose é mais letal que a maioria dos antidepressivos modernos — avaliar cuidadosamente risco de suicídio e quantidade dispensada por receita, especialmente em pacientes com TOC e comorbidade depressiva grave.",
+    "No pânico, pode ocorrer aumento transitório da ansiedade nos primeiros dias. Em geral, diminui em até duas semanas.",
+    "A bula inclui condições dolorosas crônicas. O ensaio citado avaliou sintomas de neuropatia diabética e não estabelece doses para todas as neuropatias.",
+    "Ao associar medicamentos serotoninérgicos, avaliar o risco de síndrome serotoninérgica. O uso concomitante com IMAO é contraindicado.",
   ],
 
   referencias: [
-    "CANMAT 2023",
-    "APA Practice Guideline for the Treatment of Depression",
-    "APA Practice Guideline for Obsessive-Compulsive Disorder",
-    "NICE Guideline NG222",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines in Psychiatry",
+    "Anafranil e Anafranil SR, bula profissional brasileira, itens 1, 4, 5 e 8 (reprodução). https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Anafranil-Profissional-Consulta-Remedios.pdf",
+    "Sindrup et al. Ensaio cruzado em neuropatia diabética. https://pubmed.ncbi.nlm.nih.gov/2271367/",
   ],
 };
