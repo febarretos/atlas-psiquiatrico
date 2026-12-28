@@ -19,24 +19,21 @@ export const litio: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Bipolar - Mania Aguda",
-      doseInicial: "300–600 mg/dia (2–3 tomadas)",
-      doseUsual: "900–1800 mg/dia, ajustada conforme litemia (0,8–1,2 mEq/L)",
-      doseMaxima: "2400 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Individualizar em adultos conforme função renal e resposta. Evitar tomada única no início da fase aguda.",
+      doseUsual: "CANMAT/ISBD: litemia de 0,8–1,2 mEq/L em adultos e 0,4–0,8 mEq/L em idosos. A bula descreve Carbolitium CR 900–1.800 mg/dia em duas tomadas. Monitorar a litemia duas vezes por semana até estabilizar.",
+      doseMaxima: "Sem teto universal em mg/dia. Ajustar pela litemia e avaliação clínica. A faixa usual não é dose inicial nem limite de segurança.",
     },
     {
       indicacao: "Transtorno Bipolar - Profilaxia/Manutenção",
-      doseInicial: "300 mg/dia",
-      doseUsual: "600–1200 mg/dia, ajustada conforme litemia (0,6–0,8 mEq/L)",
-      doseMaxima: "1800 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Reavaliar a dose da fase aguda conforme litemia, tolerância e resposta.",
+      doseUsual: "CANMAT/ISBD: litemia de 0,6–1,0 mEq/L. Exemplos da bula em adultos: liberação imediata 300 mg três a quatro vezes ao dia ou CR 450 mg duas vezes ao dia, com ajuste individual.",
+      doseMaxima: "Sem teto universal em mg/dia. Ajustar pela litemia e avaliação clínica. A faixa usual não é dose inicial nem limite de segurança.",
     },
     {
       indicacao: "Potencialização de Antidepressivos na Depressão Resistente",
-      doseInicial: "300 mg/dia",
-      doseUsual: "600–900 mg/dia, ajustada conforme litemia (0,4–0,8 mEq/L)",
-      doseMaxima: "1200 mg/dia",
-      nivelEvidencia: 4,
+      doseInicial: "Individualizar conforme função renal, resposta e litemia na depressão unipolar.",
+      doseUsual: "Bula brasileira: litemia de 0,5–1,0 mEq/L. Doses aproximadas de 600–900 mg/dia em duas ou três tomadas na liberação imediata ou 450–900 mg/dia em uma ou duas tomadas na CR.",
+      doseMaxima: "Na potencialização, não exceder litemia de 1,0 mEq/L. Sem teto universal em mg/dia.",
     },
   ],
 
@@ -49,7 +46,6 @@ export const litio: Medicamento = {
     "Transtorno Bipolar - Mania Aguda",
     "Transtorno Bipolar - Profilaxia/Manutenção",
     "Potencialização de Antidepressivos na Depressão Resistente",
-    "Redução do Risco de Suicídio em Transtornos do Humor",
   ],
 
   contraIndicacoes: [
@@ -62,10 +58,8 @@ export const litio: Medicamento = {
 
   vantagens: [
     "Eficácia comprovada na prevenção de recorrências maníacas e depressivas",
-    "Único estabilizador de humor com evidência robusta de redução do risco de suicídio",
     "Ampla experiência clínica acumulada ao longo de décadas",
     "Potente potencializador em depressão resistente",
-    "Não é sedativo e não causa disfunção sexual relevante",
   ],
 
   desvantagens: [
@@ -135,21 +129,18 @@ export const litio: Medicamento = {
     "Não requer ajuste específico de dose na insuficiência hepática, uma vez que não é metabolizado pelo fígado.",
 
   observacoes:
-    "É fundamental a monitorização periódica de litemia (a cada 3-6 meses em manutenção, mais frequente no início do tratamento e após ajustes de dose), função renal (creatinina e taxa de filtração glomerular) e função tireoidiana (TSH), além de eletrólitos, especialmente sódio. A coleta da litemia deve ser realizada aproximadamente 12 horas após a última dose (nível de vale). Estados de depleção de sódio, desidratação, febre ou uso de determinados medicamentos aumentam significativamente o risco de toxicidade.",
+    "Doses em mg de carbonato de lítio. Os exemplos da bula brasileira dependem da formulação. Para transtorno bipolar, as metas séricas acima seguem CANMAT/ISBD e são mais estreitas que as da bula para adultos não idosos. Não converter apresentações sem revisar a dose e monitorar a litemia.",
 
   perolasClinicas: [
-    "É o único psicofármaco com evidência robusta e replicada de redução de mortalidade por suicídio a longo prazo — vale considerar essa vantagem específica na decisão de manutenção, mesmo quando outro estabilizador pareceria 'suficiente' para o controle de humor.",
-    "Sempre colher a litemia 12 horas após a última dose (nível de vale) — uma coleta em horário diferente invalida a interpretação e pode levar a ajustes de dose incorretos.",
-    "Orientar o paciente sobre manutenção de hidratação e ingesta de sódio estável — dietas de emagrecimento com restrição de sal, diarreia por gastroenterite, ou exposição a calor extremo (verão, sauna) são causas comuns e evitáveis de toxicidade aguda.",
-    "O tremor fino de mãos é dose-dependente e comum; já um tremor grosseiro associado a ataxia ou confusão mental é sinal de alarme para toxicidade e exige litemia e avaliação clínica imediata, não apenas 'observação'.",
-    "Dosar TSH e função renal basais antes de iniciar, não apenas durante o seguimento — hipotireoidismo subclínico preexistente pode ser confundido com efeito adverso do lítio se não houver valor basal para comparação.",
+    "Antes de iniciar, avaliar função renal e tireoidiana, cálcio e eletrólitos. Reavaliar após mudanças clínicas ou uso de medicamentos que alterem a litemia.",
+    "Para controle de rotina, padronizar a coleta em 12 horas após a dose, antes da próxima tomada. A bula admite 8 a 12 horas. Registrar o horário da última dose e da coleta.",
+    "Suspeita de toxicidade com vômitos, tremor grosseiro, ataxia ou confusão exige suspender o lítio e providenciar avaliação urgente com litemia, função renal e eletrólitos. Não aguardar o horário da coleta de rotina. Pode haver toxicidade mesmo com litemia aparentemente normal.",
   ],
 
   referencias: [
-    "CANMAT 2018 Bipolar Guidelines",
-    "APA Practice Guideline",
-    "NICE Guideline",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines",
+    "Eurofarma. Carbolitium e Carbolitium CR, bula profissional, seção 8. https://cdn.eurofarma.com.br/wp-content/uploads/2016/09/carbolitium_bula_profissional_saude_eurofarma-1.pdf",
+    "CANMAT/ISBD, atualização de 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC11058959/",
+    "NICE NG222, potencialização com lítio. https://www.nice.org.uk/guidance/ng222/chapter/Recommendations",
+    "NHS Specialist Pharmacy Service. https://sps.nhs.uk/monitorings/lithium-monitoring/",
   ],
 };
