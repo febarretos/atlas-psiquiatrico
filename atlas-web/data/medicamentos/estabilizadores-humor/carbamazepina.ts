@@ -25,35 +25,31 @@ export const carbamazepina: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Bipolar - Mania Aguda",
-      doseInicial: "200–400 mg/dia",
-      doseUsual: "600–1200 mg/dia, ajustada conforme nível sérico (4–12 µg/mL)",
-      doseMaxima: "1600 mg/dia",
-      nivelEvidencia: 4,
+      doseInicial: "A bula não fixa dose inicial separada para mania. A titulação pode ser mais rápida que na manutenção.",
+      doseUsual: "400–600 mg/dia em duas ou três tomadas.",
+      doseMaxima: "1.600 mg/dia, limite superior da faixa descrita para mania.",
     },
     {
       indicacao: "Transtorno Bipolar - Profilaxia/Manutenção",
-      doseInicial: "200 mg/dia",
-      doseUsual: "400–1000 mg/dia",
-      doseMaxima: "1200 mg/dia",
-      nivelEvidencia: 3,
+      doseInicial: "Individualizar e aumentar em pequenos passos conforme tolerância. A bula não fixa dose inicial específica.",
+      doseUsual: "400–600 mg/dia em duas ou três tomadas.",
+      doseMaxima: "1.600 mg/dia, limite superior da faixa descrita para manutenção bipolar.",
     },
     {
       indicacao: "Epilepsia",
-      doseInicial: "200 mg/dia",
-      doseUsual: "600–1200 mg/dia",
-      doseMaxima: "1600–2000 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "100–200 mg por tomada, uma ou duas vezes ao dia. Aumentar gradualmente conforme controle das crises.",
+      doseUsual: "400 mg duas ou três vezes ao dia. A concentração plasmática total de 4–12 µg/mL pode auxiliar no ajuste para epilepsia.",
+      doseMaxima: "A faixa habitual vai até 1.200 mg/dia. A seção de adultos descreve 1.600 ou 2.000 mg/dia apenas em casos selecionados.",
     },
     {
       indicacao: "Neuralgia do Trigêmeo",
-      doseInicial: "100–200 mg/dia",
-      doseUsual: "400–800 mg/dia",
-      doseMaxima: "1200 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "200–400 mg/dia. Aumentar lentamente até obter alívio.",
+      doseUsual: "200 mg três ou quatro vezes ao dia. Após alívio, reduzir gradualmente até a menor dose eficaz.",
+      doseMaxima: "1.200 mg/dia.",
     },
   ],
 
-  meiaVida: "12–17 horas (pode reduzir para 5–14 horas após autoindução com uso crônico)",
+  meiaVida: "Cerca de 36 horas após dose oral única e 16–24 horas após doses repetidas por autoindução. Pode cair para 9–10 horas com outros indutores, como fenitoína.",
 
   metabolizacao:
     "Metabolização hepática pelo CYP3A4, com formação do metabólito ativo carbamazepina-10,11-epóxido. Potente indutor enzimático, com autoindução do próprio metabolismo e indução de diversas outras enzimas.",
@@ -144,20 +140,15 @@ export const carbamazepina: Medicamento = {
     "Contraindicada ou utilizada com extrema cautela em disfunção hepática significativa, exigindo monitorização da função hepática pelo potencial de hepatotoxicidade.",
 
   observacoes:
-    "É indispensável a monitorização de níveis séricos (faixa terapêutica de aproximadamente 4–12 µg/mL), hemograma completo, sódio sérico e função hepática, especialmente nas primeiras semanas de tratamento e após ajustes de dose. Devido à autoindução enzimática, pode ser necessário aumentar a dose ao longo das primeiras semanas para manter a eficácia terapêutica. A triagem do alelo HLA-B*1502 deve ser considerada em pacientes de ascendência asiática, pelo risco aumentado de reações cutâneas graves.",
+    "Esquemas para adultos conforme bula brasileira de Tegretard. Conferir a apresentação antes de definir a frequência de uso. A faixa plasmática indicada para epilepsia não representa uma meta específica para mania.",
 
   perolasClinicas: [
-    "A autoindução do próprio metabolismo significa que o nível sérico obtido nas primeiras 2-3 semanas tende a CAIR mesmo sem mudança de dose — reavaliar o nível sérico após esse período é mais informativo que confiar apenas na dosagem inicial.",
-    "É um dos fármacos psiquiátricos com mais interações clinicamente relevantes por indução enzimática — sempre revisar toda a lista de medicamentos em uso (incluindo contraceptivos hormonais e outros psicofármacos) antes de iniciar ou após qualquer ajuste de dose.",
-    "Considerar rastreio de HLA-B*1502 antes de iniciar em pacientes de ascendência asiática (han chinesa, tailandesa, entre outras) — o risco de Stevens-Johnson/necrólise epidérmica tóxica é ordens de magnitude maior nesse subgrupo genético.",
-    "Hoje é considerada opção de segunda linha frente ao lítio e valproato na maioria dos algoritmos, reservada principalmente para não-respondedores a essas opções, dado o perfil de interação mais complexo.",
+    "A autoindução modifica a exposição ao longo do tratamento. Reavaliar resposta e tolerabilidade antes de aumentar a dose.",
+    "Revisar interações com outros medicamentos, inclusive contraceptivos hormonais. Avaliar hemograma e função hepática antes e durante o tratamento.",
+    "Antes de iniciar, avaliar a necessidade de pesquisa de HLA-B*1502 em pessoas com ancestralidade de risco, incluindo chinesa Han e tailandesa, pelo risco de reações cutâneas graves.",
   ],
 
   referencias: [
-    "CANMAT 2018 Bipolar Guidelines",
-    "APA Practice Guideline",
-    "NICE Guideline",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines",
+    "Cristália. Tegretard, bula profissional brasileira, itens 3, 5, 6 e 8. https://www.cristalia.com.br/produto/163/bula-profissional",
   ],
 };
