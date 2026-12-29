@@ -7,6 +7,7 @@ export const valproato: Medicamento = {
 
   nomeComercial: [
     "Depakote",
+    "Depakote ER",
     "Depakene",
   ],
 
@@ -20,31 +21,27 @@ export const valproato: Medicamento = {
   posologias: [
     {
       indicacao: "Transtorno Bipolar - Mania Aguda",
-      doseInicial: "750 mg/dia (ou dose de ataque de 20–30 mg/kg/dia)",
-      doseUsual: "1000–2000 mg/dia, ajustada conforme nível sérico (50–125 µg/mL)",
-      doseMaxima: "60 mg/kg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Adultos. Depakote entérico (DR), 750 mg/dia em doses divididas. Depakote ER, 25 mg/kg uma vez ao dia.",
+      doseUsual: "Titular até a menor dose eficaz. Nos estudos de mania, as concentrações foram de 50–125 µg/mL para DR e de 85–125 µg/mL no vale para ER.",
+      doseMaxima: "ER, 60 mg/kg/dia. Não extrapolar esse limite para outras apresentações.",
     },
     {
       indicacao: "Transtorno Bipolar - Profilaxia/Manutenção",
-      doseInicial: "500–750 mg/dia",
-      doseUsual: "1000–1500 mg/dia",
-      doseMaxima: "3000 mg/dia (conforme tolerabilidade e nível sérico)",
-      nivelEvidencia: 4,
+      doseInicial: "Reavaliar o esquema após a resposta aguda. As bulas consultadas não estabelecem dose inicial específica de manutenção.",
+      doseUsual: "Individualizar conforme resposta e tolerabilidade. Em ensaio de 12 meses, o divalproato não diferiu do placebo no tempo até recorrência de qualquer episódio de humor.",
+      doseMaxima: "Sem limite específico de manutenção estabelecido nas bulas consultadas.",
     },
     {
       indicacao: "Epilepsia",
-      doseInicial: "10–15 mg/kg/dia",
-      doseUsual: "1000–2000 mg/dia",
-      doseMaxima: "60 mg/kg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Adultos, Depakote DR. Crises focais com comprometimento da consciência, 10–15 mg/kg/dia. Ausências simples ou complexas, 15 mg/kg/dia.",
+      doseUsual: "Aumentar a dose diária em 5–10 mg/kg a cada semana conforme controle das crises e tolerabilidade. Para crises focais com resposta insuficiente, verificar concentração plasmática (referência de 50–100 µg/mL).",
+      doseMaxima: "60 mg/kg/dia. Não há dados de segurança acima dessa dose.",
     },
     {
       indicacao: "Profilaxia de Enxaqueca",
-      doseInicial: "250 mg/dia",
-      doseUsual: "500–1000 mg/dia",
-      doseMaxima: "1000 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Adultos. Depakote DR, 250 mg duas vezes ao dia. ER, 500 mg uma vez ao dia por uma semana.",
+      doseUsual: "DR, 500–1.000 mg/dia. ER, após a primeira semana, 1.000 mg uma vez ao dia.",
+      doseMaxima: "1.000 mg/dia no esquema de profilaxia.",
     },
   ],
 
@@ -61,7 +58,8 @@ export const valproato: Medicamento = {
   ],
 
   contraIndicacoes: [
-    "Gravidez e mulheres em idade fértil sem contracepção eficaz, exceto em situações excepcionais sem alternativa terapêutica adequada",
+    "Gestação em transtorno bipolar ou profilaxia de enxaqueca. Na epilepsia, exceção apenas se não houver alternativa adequada.",
+    "Potencial para engravidar sem cumprimento das condições do programa de prevenção da gravidez",
     "Doença hepática ativa ou disfunção hepática significativa",
     "Distúrbios do ciclo da ureia",
     "Porfiria hepática",
@@ -76,7 +74,6 @@ export const valproato: Medicamento = {
   ],
 
   desvantagens: [
-    "Alto risco teratogênico, contraindicado na gestação",
     "Ganho de peso significativo",
     "Risco de hepatotoxicidade e pancreatite",
     "Múltiplas interações medicamentosas clinicamente relevantes",
@@ -121,7 +118,7 @@ export const valproato: Medicamento = {
   riscoMetabolico: "Moderado",
 
   gravidez:
-    "Alto risco teratogênico, associado a defeitos do tubo neural, malformações cardíacas e craniofaciais, além de risco de comprometimento do neurodesenvolvimento infantil (redução de QI). Contraindicado em mulheres em idade fértil e na gestação, exceto em situações excepcionais sem alternativa terapêutica adequada, sempre com contracepção eficaz obrigatória durante o uso.",
+    "Risco de malformações e prejuízo do neurodesenvolvimento. Divalproato contraindicado na gravidez para transtorno bipolar e prevenção de enxaqueca. Na epilepsia, contraindicado salvo ausência de alternativa adequada.",
 
   gravidezCategoria: "evitar",
 
@@ -139,20 +136,16 @@ export const valproato: Medicamento = {
     "Contraindicado em doença hepática ativa. Risco de hepatotoxicidade grave, especialmente em crianças pequenas e em politerapia, exigindo monitorização rigorosa da função hepática.",
 
   observacoes:
-    "É essencial a monitorização de níveis séricos (faixa terapêutica de aproximadamente 50–125 µg/mL), função hepática e hemograma completo com contagem de plaquetas, particularmente nas primeiras semanas de tratamento e após ajustes de dose. Mulheres em idade fértil devem ser orientadas sobre o risco teratogênico e a necessidade de contracepção eficaz. Atenção especial deve ser dada à associação com lamotrigina, que exige redução da dose desta última pelo risco de rash cutâneo grave.",
+    "Esquemas de divalproato de sódio em adultos. Conferir a apresentação antes de prescrever. DR indica liberação entérica e ER indica liberação prolongada. Estes esquemas não se aplicam automaticamente ao Depakene.",
 
   perolasClinicas: [
-    "Discutir contracepção eficaz na primeira consulta com qualquer mulher em idade fértil antes mesmo de prescrever — não deixar para uma conversa 'futura', dado o alto risco teratogênico e a possibilidade de gravidez não planejada durante o tratamento.",
-    "Ao associar com lamotrigina, a dose desta última deve ser cerca de METADE da que seria usada sem valproato — o esquecimento dessa interação é uma causa evitável de rash grave/Stevens-Johnson.",
-    "Hiperamonemia pode causar confusão mental ou sonolência excessiva mesmo com transaminases normais e nível sérico dentro da faixa terapêutica — dosar amônia sérica especificamente se houver alteração inexplicada do estado mental em uso de valproato.",
-    "A dose de ataque (20-30mg/kg/dia) para mania aguda permite resposta mais rápida que a titulação gradual usada em outras indicações — não subtitular por hábito quando a gravidade do quadro maníaco justifica início mais agressivo.",
+    "Monitorar função hepática e contagem de plaquetas. Na presença de letargia, vômitos ou alteração inexplicada do estado mental, investigar hiperamonemia mesmo com função hepática normal.",
+    "A associação com lamotrigina exige seguir a titulação específica para uso com valproato pelo risco de reações cutâneas graves.",
   ],
 
   referencias: [
-    "CANMAT 2018 Bipolar Guidelines",
-    "APA Practice Guideline",
-    "NICE Guideline",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines",
+    "Abbott Brasil. Depakote DR, bula profissional, itens 4, 5, 6 e 8. https://www.abbottbrasil.com.br/content/dam/corp/abbott/pt-br/documents/pdfs/nossas-bulas/D/BU-32-Depakote-DR-Bula-Profissional-FINAL.pdf",
+    "Abbott Brasil. Depakote ER, bula profissional, itens 4, 5 e 8. https://www.abbottbrasil.com.br/content/dam/corp/abbott/pt-br/documents/pdfs/nossas-bulas/D/BU-36-Depakote-ER-Bula-Profissional-FINAL.pdf",
+    "Bowden et al. Manutenção no transtorno bipolar I. https://pubmed.ncbi.nlm.nih.gov/10807488/",
   ],
 };
