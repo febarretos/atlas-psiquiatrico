@@ -20,25 +20,22 @@ export const lamotrigina: Medicamento = {
 
   posologias: [
     {
-      indicacao: "Profilaxia de Episódios Depressivos no Transtorno Bipolar (monoterapia)",
-      doseInicial: "25 mg/dia por 2 semanas",
-      doseUsual: "100–200 mg/dia (titulação gradual: 50 mg/dia nas semanas 3–4, com incrementos de até 50 mg/semana)",
-      doseMaxima: "200 mg/dia",
-      nivelEvidencia: 5,
+      indicacao: "Manutenção bipolar em adultos — monoterapia ou sem indutores ou inibidores da glicuronidação",
+      doseInicial: "Semanas 1–2, 25 mg uma vez ao dia.",
+      doseUsual: "Semanas 3–4, 50 mg/dia. Semana 5, 100 mg/dia. A partir da semana 6, alvo usual de 200 mg/dia em uma ou duas tomadas.",
+      doseMaxima: "200 mg/dia é o alvo usual. A bula descreve 100–400 mg/dia nos ensaios, sem definir 400 mg como meta de rotina.",
     },
     {
-      indicacao: "Em associação com Valproato",
-      doseInicial: "12,5 mg/dia (25 mg em dias alternados) por 2 semanas",
-      doseUsual: "100 mg/dia (dose-alvo), com titulação ainda mais lenta e doses reduzidas pela metade em relação à monoterapia",
-      doseMaxima: "100 mg/dia",
-      nivelEvidencia: 4,
+      indicacao: "Manutenção bipolar em adultos — com valproato",
+      doseInicial: "Semanas 1–2, 25 mg em dias alternados.",
+      doseUsual: "Semanas 3–4, 25 mg uma vez ao dia. Semana 5, 50 mg/dia. A partir da semana 6, alvo usual de 100 mg/dia em uma ou duas tomadas.",
+      doseMaxima: "200 mg/dia com valproato. Não acelerar a titulação.",
     },
     {
-      indicacao: "Em associação com indutores enzimáticos (ex: carbamazepina), sem valproato",
-      doseInicial: "50 mg/dia por 2 semanas",
-      doseUsual: "200–400 mg/dia",
-      doseMaxima: "400 mg/dia",
-      nivelEvidencia: 4,
+      indicacao: "Manutenção bipolar em adultos — com indutores como carbamazepina e sem valproato",
+      doseInicial: "Semanas 1–2, 50 mg uma vez ao dia.",
+      doseUsual: "Dividir o total diário em duas tomadas a partir da semana 3. Semanas 3–4, 100 mg/dia. Semana 5, 200 mg/dia. Semana 6, 300 mg/dia.",
+      doseMaxima: "Se necessário, 400 mg/dia em duas tomadas na semana 7, limite do esquema de estabilização descrito.",
     },
   ],
 
@@ -122,20 +119,15 @@ export const lamotrigina: Medicamento = {
     "Requer redução de dose em insuficiência hepática moderada a grave, especialmente na presença de disfunção hepática significativa.",
 
   observacoes:
-    "A titulação deve ser sempre lenta e gradual, seguindo esquemas específicos conforme o uso concomitante de outros fármacos, pelo risco de rash cutâneo grave, incluindo Síndrome de Stevens-Johnson e necrólise epidérmica tóxica, especialmente nas primeiras 8 semanas de tratamento. O uso concomitante com valproato exige titulação ainda mais lenta e doses reduzidas pela metade, devido à inibição do metabolismo da lamotrigina. Diferentemente do lítio, valproato e carbamazepina, não há necessidade de monitorização obrigatória de níveis séricos, embora possa ser realizada em situações clínicas específicas.",
+    "Os três esquemas são de manutenção bipolar a partir de 18 anos. Não aplicar à epilepsia nem à mudança de medicamentos em quem já usa lamotrigina. Doses iniciais altas, escalonamento rápido e uso de valproato aumentam o risco de reações cutâneas graves.",
 
   perolasClinicas: [
-    "É ineficaz para mania aguda — não usar como monoterapia em episódio maníaco em curso; sua força está na prevenção de recaídas depressivas, não no tratamento agudo de nenhuma polaridade.",
-    "Se o paciente interromper o uso por mais de alguns dias (5 dias ou mais), a titulação deve ser reiniciada do zero, não retomada na dose anterior — reintroduzir em dose plena após uma pausa é a causa mais comum de rash grave evitável.",
-    "Explicar ao paciente, antes de iniciar, que QUALQUER rash cutâneo nas primeiras 8 semanas deve motivar suspensão imediata e contato médico — não 'esperar para ver se piora', dado que Stevens-Johnson pode evoluir rapidamente.",
-    "Contraceptivos orais combinados (estrogênicos) podem reduzir os níveis de lamotrigina em até 50% — pacientes que iniciam ou suspendem anticoncepcional hormonal durante o tratamento podem precisar de reajuste de dose.",
+    "Após interrupção, reavaliar a titulação antes de retomar. Se a pausa ultrapassar cinco meias-vidas, reiniciar o escalonamento conforme as medicações em uso. A duração desse intervalo varia com as interações.",
+    "Exantema exige avaliação imediata e suspensão da lamotrigina, salvo causa claramente alheia ao fármaco. Após suspensão por exantema associado ao tratamento, não reiniciar sem avaliação especializada de riscos e benefícios.",
+    "Ao adicionar ou retirar valproato, indutores ou contraceptivos com estrogênio, consultar o ajuste específico da bula. Não reiniciar automaticamente o esquema da primeira semana.",
   ],
 
   referencias: [
-    "CANMAT 2018 Bipolar Guidelines",
-    "APA Practice Guideline",
-    "NICE Guideline",
-    "Stahl's Essential Psychopharmacology",
-    "Maudsley Prescribing Guidelines",
+    "GSK Brasil. Lamictal comprimidos dispersíveis, bula profissional, itens 5, 6 e 8, tabelas 4 a 6. https://br.gsk.com/media/3vzebm45/lamictal-comprimidos-dispers%C3%ADveis.pdf",
   ],
 };
