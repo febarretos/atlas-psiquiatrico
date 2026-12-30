@@ -21,38 +21,33 @@ export const quetiapina: Medicamento = {
   posologias: [
     {
       indicacao: "Esquizofrenia",
-      doseInicial: "50 mg/dia",
-      doseUsual: "300–750 mg/dia",
-      doseMaxima: "800 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Imediata, dias 1 a 4: 50, 100, 200 e 300 mg/dia em duas tomadas. XRO, 300 mg no dia 1 e 600 mg no dia 2.",
+      doseUsual: "Imediata, geralmente 300–450 mg/dia. XRO, 400–800 mg/dia em dose única.",
+      doseMaxima: "Imediata, 750 mg/dia. XRO, 800 mg/dia após o dia 2.",
     },
     {
       indicacao: "Mania Aguda (Transtorno Bipolar)",
-      doseInicial: "100 mg/dia",
-      doseUsual: "400–800 mg/dia",
-      doseMaxima: "800 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Imediata, dias 1 a 4: 100, 200, 300 e 400 mg/dia em duas tomadas. XRO, 300 mg no dia 1 e 600 mg no dia 2.",
+      doseUsual: "400–800 mg/dia. Na imediata, após o dia 4, aumentar no máximo 200 mg por dia. XRO em tomada única.",
+      doseMaxima: "800 mg/dia. Imediata a partir do dia 6 e XRO após o dia 2.",
     },
     {
       indicacao: "Depressão Bipolar",
-      doseInicial: "50 mg/dia",
-      doseUsual: "300 mg/dia",
-      doseMaxima: "300 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Imediata ou XRO em dose única à noite. Dias 1 a 4: 50, 100, 200 e 300 mg/dia.",
+      doseUsual: "300 mg à noite. Os estudos de curto prazo não demonstraram benefício adicional com 600 mg/dia.",
+      doseMaxima: "A bula admite até 400 mg no dia 5 e até 600 mg/dia no dia 8.",
     },
     {
-      indicacao: "Potencialização em Depressão Resistente (TDM, off-label/XRO)",
-      doseInicial: "50 mg/dia",
-      doseUsual: "150–300 mg/dia",
-      doseMaxima: "300 mg/dia",
-      nivelEvidencia: 4,
+      indicacao: "Depressão maior — adjuvante ao antidepressivo (XRO)",
+      doseInicial: "XRO à noite, 50 mg/dia nos dias 1 e 2 e 150 mg/dia nos dias 3 e 4.",
+      doseUsual: "Usar a menor dose eficaz. Estudos avaliaram 150 e 300 mg/dia. Individualizar o aumento para 300 mg pelo maior risco de eventos adversos.",
+      doseMaxima: "300 mg/dia no esquema adjuvante XRO.",
     },
     {
-      indicacao: "Insônia/Ansiedade (off-label, doses baixas)",
-      doseInicial: "12,5–25 mg à noite",
-      doseUsual: "25–100 mg à noite",
-      doseMaxima: "100 mg/dia",
-      nivelEvidencia: 1,
+      indicacao: "Insônia e TAG (off-label)",
+      doseInicial: "Sem esquema inicial aprovado para insônia ou TAG nas bulas brasileiras consultadas.",
+      doseUsual: "Insônia primária: 25 mg à noite não superaram significativamente o placebo em ensaio pequeno. TAG: em ensaio com XR, 50 e 150 mg/dia superaram placebo na HAM-A na semana 8. Doses de pesquisa.",
+      doseMaxima: "Não estabelecida para esses usos off-label.",
     },
   ],
 
@@ -65,8 +60,8 @@ export const quetiapina: Medicamento = {
     "Esquizofrenia",
     "Episódios maníacos e depressivos do Transtorno Bipolar",
     "Manutenção do Transtorno Bipolar",
-    "Potencializador em Transtorno Depressivo Maior resistente (adjuvante)",
-    "Insônia e ansiedade em doses baixas (uso off-label)",
+    "Depressão maior — adjuvante ao antidepressivo (XRO)",
+    "Insônia e TAG (off-label)",
   ],
 
   contraIndicacoes: [
@@ -149,19 +144,17 @@ export const quetiapina: Medicamento = {
     "Reduzir dose inicial e titular mais lentamente em insuficiência hepática.",
 
   observacoes:
-    "A quetiapina destaca-se pela versatilidade posológica: em doses baixas (25–100 mg) é amplamente utilizada off-label para insônia e ansiedade devido ao seu efeito anti-histamínico sedativo, enquanto em doses plenas (300–800 mg) atua como antipsicótico completo. É uma das poucas opções com eficácia comprovada tanto na mania quanto na depressão bipolar. Apresenta risco metabólico intermediário entre risperidona e olanzapina. Requer monitorização oftalmológica periódica (risco de catarata) e atenção a risco de síndrome neuroléptica maligna em uso prolongado.",
+    "Esquemas para adultos não idosos sem comprometimento hepático. Os valores de titulação correspondem ao total diário. Confirmar a formulação antes da prescrição. XRO é a apresentação de liberação prolongada.",
 
   perolasClinicas: [
-    "A resposta em dose baixa (25-100mg, uso off-label para insônia) é predominantemente anti-histamínica/sedativa — não confundir com efeito antipsicótico, que só surge em doses muito mais altas. A dose baixa 'funcionar' para sono não significa que a mesma dose trataria psicose.",
-    "Tem alto potencial de abuso relatado em populações específicas (contexto prisional, uso de substâncias) pelo efeito sedativo/ansiolítico rápido em dose baixa — atenção redobrada ao prescrever nesses contextos.",
-    "A formulação XRO (liberação prolongada) permite dose única noturna com menor pico de sedação diurna e menor hipotensão ortostática que a formulação de liberação imediata em múltiplas tomadas.",
-    "Suspensão abrupta após uso prolongado pode causar insônia rebote e sintomas colinérgicos de retirada (náusea, sudorese) — reduzir gradualmente mesmo quando usada apenas em dose baixa para sono.",
+    "Na depressão maior, a indicação adjuvante descrita é da formulação XRO. Não transferir automaticamente o esquema para comprimidos de liberação imediata.",
+    "Na depressão bipolar, distinguir a dose usual do limite da titulação. Reavaliar tolerabilidade antes de cada aumento.",
   ],
 
   referencias: [
-    "Maudsley Prescribing Guidelines",
-    "Stahl's Essential Psychopharmacology",
-    "CANMAT Guidelines for Bipolar Disorder",
-    "Bula de referência ANVISA/FDA (Seroquel)",
+    "Seroquel e Seroquel XRO. Bulas brasileiras, seção 6, reprodução. https://img.drogasil.com.br/raiadrogasil_bula/SeroquelXRO-AstraZeneca.pdf",
+    "Seroquel. Pharlab, bula brasileira. https://product-data.raiadrogasil.io/documents/18390039.pdf",
+    "Insônia primária. https://pubmed.ncbi.nlm.nih.gov/20572379/",
+    "TAG, quetiapina XR. https://pubmed.ncbi.nlm.nih.gov/21694613/",
   ],
 };
