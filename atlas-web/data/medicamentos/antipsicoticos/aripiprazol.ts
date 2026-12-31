@@ -20,38 +20,33 @@ export const aripiprazol: Medicamento = {
   posologias: [
     {
       indicacao: "Esquizofrenia",
-      doseInicial: "10–15 mg/dia",
-      doseUsual: "10–15 mg/dia",
-      doseMaxima: "30 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Brasil, adultos. Via oral, 10 ou 15 mg uma vez ao dia.",
+      doseUsual: "Alvo de 10 ou 15 mg/dia. Em geral, aguardar pelo menos duas semanas antes de aumentar.",
+      doseMaxima: "30 mg/dia.",
     },
     {
       indicacao: "Mania Aguda (Transtorno Bipolar)",
-      doseInicial: "15 mg/dia",
-      doseUsual: "15–30 mg/dia",
-      doseMaxima: "30 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Brasil, adultos. Via oral, 15 mg uma vez ao dia, isoladamente ou com lítio ou valproato.",
+      doseUsual: "Alvo de 15 mg/dia. Aumentar conforme resposta clínica.",
+      doseMaxima: "30 mg/dia.",
     },
     {
       indicacao: "Potencialização em Depressão Resistente (TDM)",
-      doseInicial: "2–5 mg/dia",
-      doseUsual: "5–10 mg/dia",
-      doseMaxima: "15 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "EUA, adultos em uso de antidepressivo. Via oral, 2–5 mg/dia.",
+      doseUsual: "Faixa de 2–15 mg/dia. Ajustar em passos de até 5 mg/dia, com intervalo mínimo de uma semana.",
+      doseMaxima: "15 mg/dia como adjuvante.",
     },
     {
       indicacao: "Irritabilidade associada ao Autismo",
-      doseInicial: "2 mg/dia",
-      doseUsual: "5–10 mg/dia",
-      doseMaxima: "15 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "EUA, 6 a 17 anos. Via oral, 2 mg/dia.",
+      doseUsual: "Aumentar para 5 mg/dia e, se necessário, para 10 ou 15 mg/dia. Ajustar em passos de até 5 mg/dia, com intervalo mínimo de uma semana.",
+      doseMaxima: "15 mg/dia.",
     },
     {
-      indicacao: "Agitação Psicomotora",
-      doseInicial: "9,75 mg (IM)",
-      doseUsual: "9,75 mg (IM)",
-      doseMaxima: "30 mg/dia",
-      nivelEvidencia: 4,
+      indicacao: "Agitação aguda em esquizofrenia ou mania bipolar I (IM de ação imediata, UE)",
+      doseInicial: "União Europeia, adultos quando a via oral não é apropriada. Abilify de ação imediata, 9,75 mg por via intramuscular.",
+      doseUsual: "Reavaliar antes de repetir. Se necessário, segunda injeção após pelo menos 2 horas. Substituir pela via oral assim que clinicamente adequado.",
+      doseMaxima: "Até 3 injeções em 24 horas, sem ultrapassar 30 mg no total diário somando todas as apresentações, inclusive oral.",
     },
   ],
 
@@ -66,7 +61,8 @@ export const aripiprazol: Medicamento = {
     "Manutenção do Transtorno Bipolar",
     "Potencializador em Transtorno Depressivo Maior resistente (adjuvante)",
     "Irritabilidade associada a Transtorno do Espectro Autista",
-    "Transtorno de Tourette (off-label)",
+    "Transtorno de Tourette (indicação pediátrica nos EUA)",
+    "Agitação aguda em esquizofrenia ou mania bipolar I (IM de ação imediata, UE)",
   ],
 
   contraIndicacoes: [
@@ -103,11 +99,11 @@ export const aripiprazol: Medicamento = {
   cargaAnticolinergica: "Baixa",
 
   interacoes: [
-    "Inibidores da CYP2D6 (fluoxetina, paroxetina) aumentam níveis séricos — requer redução de dose",
+    "Inibidores da CYP2D6 (fluoxetina, paroxetina) aumentam níveis séricos — verificar ajuste conforme indicação e bula",
     "Inibidores da CYP3A4 (cetoconazol) aumentam níveis séricos",
     "Indutores da CYP3A4 (carbamazepina, rifampicina) reduzem níveis séricos significativamente",
     "Anti-hipertensivos (risco de hipotensão, embora menos comum que outros antipsicóticos)",
-    "Quinidina (inibidor potente da CYP2D6, aumenta níveis séricos — requer redução de dose)",
+    "Quinidina (inibidor potente da CYP2D6, aumenta níveis séricos — verificar ajuste conforme indicação e bula)",
     "Benzodiazepínicos e álcool (potencialização de sedação, tontura e hipotensão)",
     "Antiparkinsonianos/agonistas dopaminérgicos — levodopa (antagonismo mútuo do efeito, mesmo sendo agonista parcial D2; pode piorar parkinsonismo ou reduzir a eficácia do levodopa)",
   ],
@@ -149,20 +145,16 @@ export const aripiprazol: Medicamento = {
     "Não necessita ajuste de dose na insuficiência hepática leve a moderada.",
 
   observacoes:
-    "O aripiprazol destaca-se dos demais antipsicóticos atípicos por seu mecanismo de agonismo parcial dopaminérgico, resultando em perfil metabólico muito mais favorável (baixo ganho de peso, baixa sedação) e baixo risco de hiperprolactinemia. É amplamente utilizado como potencializador em depressão resistente em doses baixas (2–10 mg/dia). Seu principal efeito adverso limitante é a acatisia, que deve ser diferenciada de piora da agitação psicótica. Como os demais antipsicóticos, requer atenção a risco de síndrome neuroléptica maligna e discinesia tardia, ainda que com incidência menor.",
+    "Os esquemas de depressão e irritabilidade no autismo seguem a bula americana de Abilify. O protocolo europeu de agitação refere-se à solução intramuscular de ação imediata. Não se aplica às apresentações de depósito. Confirmar indicação e disponibilidade locais.",
 
   perolasClinicas: [
-    "Acatisia induzida por aripiprazol pode ser confundida com piora da ansiedade/agitação de base — se o paciente relatar 'inquietação interna' e piora após início ou aumento de dose, considerar acatisia antes de aumentar a dose (o que pioraria o quadro); redução de dose ou associação de propranolol/benzodiazepínico costuma resolver.",
-    "Como potencializador em depressão resistente, doses baixas (2-5 mg) costumam ser tão eficazes quanto doses mais altas e com muito menos acatisia — evitar a tentação de titular para doses antipsicóticas plenas (15-30 mg) nessa indicação.",
-    "É contraintuitivo, mas por ser agonista parcial em vez de antagonista puro, pode ocasionalmente PIORAR sintomas psicóticos em pacientes muito graves ou em populações com hiperatividade dopaminérgica extrema (efeito 'agonista' insuficiente para bloquear picos de dopamina) — situação rara mas descrita, relevante em falhas terapêuticas aparentemente paradoxais.",
-    "Ao trocar de outro antipsicótico com bloqueio D2 potente (ex. risperidona, haloperidol) para aripiprazol, uma sobreposição cruzada muito rápida pode gerar piora transitória de sintomas psicóticos por 'gap' funcional de ocupação D2 — titulação cruzada mais gradual que o habitual costuma ser mais segura.",
-    "Casos raros de comportamentos compulsivos novos (jogo patológico, compras compulsivas, hipersexualidade, hiperfagia) já foram relatados com aripiprazol — perguntar ativamente sobre isso, pois o paciente frequentemente não associa espontaneamente ao medicamento.",
+    "Revisar interações com inibidores da CYP2D6. Para o uso adjuvante na depressão maior, a bula americana de Abilify orienta seguir a titulação específica da seção 2.3, sem aplicar automaticamente a redução geral da seção 2.6.",
+    "Investigar acatisia diante de inquietação após início ou aumento da dose. Perguntar sobre novos impulsos de jogo, compras, alimentação ou comportamento sexual compulsivo.",
   ],
 
   referencias: [
-    "Maudsley Prescribing Guidelines",
-    "Stahl's Essential Psychopharmacology",
-    "APA Practice Guideline for Schizophrenia",
-    "Bula de referência ANVISA/FDA (Abilify)",
+    "Aché Brasil. Aripiprazol oral. https://www.ache.com.br/produto/sob-prescricao/aripiprazol/",
+    "Otsuka EUA. Abilify oral. https://otsuka-us.com/media/static/Abilify-PI.pdf",
+    "EMA. Abilify, solução injetável, seção 4.2. https://www.ema.europa.eu/en/documents/product-information/abilify-epar-product-information_en.pdf",
   ],
 };
