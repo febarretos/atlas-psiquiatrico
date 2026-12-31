@@ -20,31 +20,27 @@ export const risperidona: Medicamento = {
   posologias: [
     {
       indicacao: "Esquizofrenia",
-      doseInicial: "1–2 mg/dia",
-      doseUsual: "2–6 mg/dia",
-      doseMaxima: "16 mg/dia (raramente usada — acima de 6 mg/dia o risco de sintomas extrapiramidais se aproxima de um antipsicótico típico, ver pérola clínica)",
-      nivelEvidencia: 5,
+      doseInicial: "Adultos não idosos, 2 mg/dia em uma ou duas tomadas. Pode-se aumentar para 4 mg/dia no segundo dia.",
+      doseUsual: "4–6 mg/dia para a maioria dos adultos. Individualizar conforme tolerabilidade.",
+      doseMaxima: "16 mg/dia. Acima de 10 mg/dia não se demonstrou ganho de eficácia e pode haver mais sintomas extrapiramidais.",
     },
     {
       indicacao: "Mania Aguda (Transtorno Bipolar)",
-      doseInicial: "2–3 mg/dia",
-      doseUsual: "1–6 mg/dia",
-      doseMaxima: "6 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Adultos, 2 ou 3 mg uma vez ao dia em monoterapia ou 2 mg uma vez ao dia com estabilizador do humor.",
+      doseUsual: "2–6 mg/dia. Em monoterapia, aumentar 1 mg/dia com intervalo mínimo de 24 horas. Com estabilizador, aumentar até 2 mg/dia com intervalo mínimo de 2 dias.",
+      doseMaxima: "6 mg/dia é o limite superior da faixa recomendada em adultos.",
     },
     {
       indicacao: "Irritabilidade associada ao Autismo",
-      doseInicial: "0,25–0,5 mg/dia",
-      doseUsual: "0,5–3 mg/dia",
-      doseMaxima: "3 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "5 a 17 anos. Abaixo de 20 kg, 0,25 mg/dia. A partir de 20 kg, 0,5 mg/dia.",
+      doseUsual: "No dia 4, passar a 0,5 mg/dia abaixo de 20 kg ou 1 mg/dia a partir de 20 kg. Reavaliar por volta do dia 14. Se a resposta for insuficiente, aumentar em passos de 0,25 ou 0,5 mg/dia, respectivamente, com intervalo mínimo de 2 semanas.",
+      doseMaxima: "Máximos estudados, não doses-alvo. Abaixo de 20 kg, 1,5 mg/dia. De 20 a 45 kg, 2,5 mg/dia. Acima de 45 kg, 3,5 mg/dia.",
     },
     {
       indicacao: "Agitação Psicomotora",
-      doseInicial: "0,5–1 mg",
-      doseUsual: "1–2 mg",
-      doseMaxima: "4 mg/dia",
-      nivelEvidencia: 4,
+      doseInicial: "Sem esquema oral universal para agitação de causa não esclarecida.",
+      doseUsual: "Em agitação psicótica, um ensaio avaliou 2 mg de risperidona oral com 2 mg de lorazepam oral. Esse estudo não estabelece um esquema de monoterapia ou de repetição de doses.",
+      doseMaxima: "Sem limite diário geral estabelecido para este cenário.",
     },
   ],
 
@@ -63,7 +59,6 @@ export const risperidona: Medicamento = {
   contraIndicacoes: [
     "Hipersensibilidade à risperidona ou paliperidona",
     "Demência com corpos de Lewy (maior sensibilidade a efeitos extrapiramidais)",
-    "ATENÇÃO — alerta de bula (black box, FDA): risco aumentado de mortalidade e de eventos cerebrovasculares em idosos com psicose relacionada à demência — não é indicação aprovada para esse uso; se estritamente necessário, usar menor dose eficaz pelo menor tempo possível",
   ],
 
   vantagens: [
@@ -139,19 +134,15 @@ export const risperidona: Medicamento = {
     "Ajuste de dose recomendado na insuficiência hepática; iniciar com doses mais baixas devido à redução do clearance.",
 
   observacoes:
-    "A risperidona é um dos antipsicóticos atípicos mais utilizados por seu perfil favorável em relação a ganho de peso e sedação quando comparada à olanzapina e clozapina, porém apresenta maior risco de sintomas extrapiramidais e hiperprolactinemia entre os atípicos, especialmente em doses acima de 6 mg/dia. É amplamente utilizada em crianças e adolescentes para irritabilidade associada ao autismo. Como todo antipsicótico, requer atenção a risco de síndrome neuroléptica maligna e discinesia tardia em uso prolongado.",
+    "Esquemas por via oral. Na insuficiência renal ou hepática, reduzir doses e titular mais lentamente. Em idosos com demência, considerar o aumento do risco de mortalidade e eventos cerebrovasculares. A indicação brasileira específica para sintomas da doença de Alzheimer não se estende a toda agitação psicomotora.",
 
   perolasClinicas: [
-    "É o antipsicótico com a curva dose-EPS mais previsível da classe: até 4-6 mg/dia o perfil se assemelha ao de outros atípicos, mas acima disso a incidência de sintomas extrapiramidais se aproxima da de um antipsicótico típico — evitar ultrapassar essa faixa sem necessidade clara.",
-    "A hiperprolactinemia é a mais pronunciada entre os atípicos porque a 9-hidroxi-risperidona (paliperidona) atravessa pouco a barreira hematoencefálica mas se acumula perifericamente, bloqueando D2 na hipófise de forma desproporcional ao efeito central.",
-    "Em pacientes com Parkinson ou demência com corpos de Lewy, evitar mesmo em doses baixas — a sensibilidade a EPS nessa população é desproporcional à dose usada.",
-    "Ao trocar para a formulação injetável de ação prolongada, manter a via oral sobreposta por cerca de 3 semanas até o nível sérico do injetável atingir platô — a formulação de depósito não atinge concentração terapêutica imediatamente.",
+    "Na irritabilidade associada ao autismo, conferir o peso e usar apresentação que permita medir a dose. Após resposta sustentada, considerar redução gradual até a menor dose eficaz.",
+    "Na mania, confirmar se há uso de estabilizador do humor antes de definir o intervalo de titulação.",
   ],
 
   referencias: [
-    "Maudsley Prescribing Guidelines",
-    "Stahl's Essential Psychopharmacology",
-    "APA Practice Guideline for Schizophrenia",
-    "Bula de referência ANVISA/FDA (Risperdal)",
+    "Cristália. Risperidon, bula profissional brasileira, itens 1, 5 e 8. https://www.cristalia.com.br/produto/204/bula-profissional",
+    "Agitação psicótica, ensaio randomizado de risperidona oral com lorazepam. https://pubmed.ncbi.nlm.nih.gov/15096079/",
   ],
 };
