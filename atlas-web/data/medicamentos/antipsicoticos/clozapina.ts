@@ -20,24 +20,21 @@ export const clozapina: Medicamento = {
   posologias: [
     {
       indicacao: "Esquizofrenia Refratária",
-      doseInicial: "12,5–25 mg/dia",
-      doseUsual: "300–450 mg/dia",
-      doseMaxima: "900 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "Adultos sem necessidade de ajuste, 12,5 mg uma ou duas vezes no primeiro dia. No segundo dia, 25–50 mg no total, conforme tolerância.",
+      doseUsual: "Se tolerado, aumentar 25–50 mg por dia até 300 mg/dia em 2–3 semanas. Faixa usual de 300–450 mg/dia em doses divididas. Aumentos posteriores de 50–100 mg, preferencialmente semanais.",
+      doseMaxima: "900 mg/dia em casos selecionados. Acima de 450 mg/dia aumenta o risco de convulsões.",
     },
     {
-      indicacao: "Redução de Comportamento Suicida na Esquizofrenia",
-      doseInicial: "12,5–25 mg/dia",
-      doseUsual: "300–450 mg/dia",
-      doseMaxima: "900 mg/dia",
-      nivelEvidencia: 5,
+      indicacao: "Redução do risco de comportamento suicida recorrente na esquizofrenia ou no transtorno esquizoafetivo",
+      doseInicial: "Adultos sem necessidade de ajuste, 12,5 mg uma ou duas vezes no primeiro dia. No segundo dia, 25–50 mg no total, conforme tolerância.",
+      doseUsual: "Se tolerado, aumentar 25–50 mg por dia até 300 mg/dia em 2–3 semanas. Faixa usual de 300–450 mg/dia em doses divididas. Aumentos posteriores de 50–100 mg, preferencialmente semanais.",
+      doseMaxima: "900 mg/dia em casos selecionados. Acima de 450 mg/dia aumenta o risco de convulsões.",
     },
     {
-      indicacao: "Psicose associada à Doença de Parkinson (off-label, doses baixas)",
-      doseInicial: "6,25 mg/dia",
-      doseUsual: "12,5–50 mg/dia",
-      doseMaxima: "100 mg/dia",
-      nivelEvidencia: 4,
+      indicacao: "Psicose na doença de Parkinson após resposta insatisfatória ao tratamento padrão",
+      doseInicial: "No máximo 12,5 mg à noite. Aumentar 12,5 mg por vez, até duas vezes por semana. Não atingir 50 mg/dia antes do fim da segunda semana.",
+      doseUsual: "25–37,5 mg/dia, preferencialmente à noite. Monitorar pressão deitado e em pé nas primeiras semanas.",
+      doseMaxima: "100 mg/dia. Só ultrapassar 50 mg/dia excepcionalmente, após pelo menos uma semana sem resposta satisfatória nessa dose, com aumentos de cerca de 12,5 mg por semana.",
     },
   ],
 
@@ -49,7 +46,7 @@ export const clozapina: Medicamento = {
   indicacoes: [
     "Esquizofrenia refratária ao tratamento (falha de pelo menos 2 antipsicóticos em dose e tempo adequados)",
     "Redução do risco de comportamento suicida recorrente na esquizofrenia e transtorno esquizoafetivo",
-    "Psicose associada à Doença de Parkinson (off-label, doses baixas)",
+    "Psicose na doença de Parkinson após resposta insatisfatória ao tratamento padrão",
   ],
 
   contraIndicacoes: [
@@ -70,7 +67,7 @@ export const clozapina: Medicamento = {
   ],
 
   desvantagens: [
-    "Risco de agranulocitose, exigindo monitorização hematológica obrigatória e rigorosa (hemograma semanal nas primeiras 18 semanas, depois quinzenal e mensal)",
+    "Risco de agranulocitose, exigindo monitorização hematológica obrigatória e rigorosa",
     "Risco de miocardite, especialmente nas primeiras semanas de tratamento",
     "Convulsões dose-dependentes",
     "Sialorreia intensa e constipação grave, com risco de íleo paralítico",
@@ -142,21 +139,19 @@ export const clozapina: Medicamento = {
     "Contraindicada em doença hepática grave; monitorizar função hepática durante o tratamento.",
 
   observacoes:
-    "A clozapina é reservada exclusivamente para esquizofrenia refratária (falha de pelo menos dois antipsicóticos em dose e tempo adequados) devido ao seu perfil de segurança exigente, sendo considerada o tratamento mais eficaz disponível para essa indicação. Seu uso exige monitorização hematológica obrigatória (hemograma semanal nas primeiras 18 semanas, depois quinzenal e mensal) devido ao risco de agranulocitose, além de vigilância cardíaca nas primeiras semanas pelo risco de miocardite. Efeitos anticolinérgicos como constipação grave podem evoluir para íleo paralítico e devem ser monitorizados ativamente. Apesar dos riscos, é a única medicação com evidência robusta de redução de comportamento suicida na esquizofrenia.",
+    "Bulas brasileiras. Nos 10 dias anteriores ao início, verificar hemograma com diferencial. Para iniciar, leucócitos ≥ 3.500/mm³ e neutrófilos ≥ 2.000/mm³. Monitorar ambos semanalmente nos primeiros 6 meses e depois a cada 15 dias. Manter controle por 4 semanas após a retirada completa. Quedas nas contagens ou interrupções exigem consulta às regras específicas da bula.",
 
   perolasClinicas: [
-    "É amplamente subutilizada na prática — a maioria dos pacientes com critérios de refratariedade nunca chega a receber uma tentativa adequada de clozapina, apesar de ser a opção com maior chance de resposta nesse cenário. Não postergar a indicação por receio da monitorização hematológica.",
-    "A constipação deve ser tratada proativamente desde o início do tratamento (laxante profilático), não apenas quando sintomática — é a causa evitável de morbimortalidade mais subestimada da clozapina, podendo evoluir para íleo paralítico e obstrução fatal.",
-    "Retomar a clozapina após interrupção de mais de 48 horas exige reiniciar a titulação do zero (não retomar na última dose usada) pelo risco de hipotensão grave e síncope com a reintrodução em dose plena.",
-    "A sialorreia noturna pode ser manejada com atropina colírio 1% aplicada por via sublingual (uso off-label) antes de considerar reduzir a dose do antipsicótico.",
-    "Interromper o tabagismo durante o tratamento eleva os níveis séricos de clozapina de forma abrupta (a fumaça, não a nicotina, induz a CYP1A2) — pacientes que pararam de fumar recentemente (ex: durante internação) têm risco aumentado de toxicidade se a dose não for ajustada.",
-    "Escada de titulação padrão (não emergencial): iniciar com 12,5 mg 1–2x/dia, aumentando em incrementos de 25–50 mg/dia conforme tolerabilidade, até atingir a faixa-alvo de 300–450 mg/dia — em geral ao longo de 2–3 semanas (Maudsley Prescribing Guidelines; bula de referência ANVISA/FDA). Monitorizar pressão arterial e frequência cardíaca a cada incremento nas primeiras semanas, pelo risco de hipotensão ortostática e de miocardite. Em idosos e na reintrodução após interrupção (ver acima), usar incrementos menores e mais espaçados do que o esquema padrão.",
+    "A partir dos 60 anos, iniciar com 12,5 mg uma única vez no primeiro dia e limitar os aumentos a 25 mg/dia. Na psicose do Parkinson, manter o esquema mais lento específico.",
+    "Em doença cardiovascular não grave ou insuficiência renal leve a moderada, iniciar com 12,5 mg uma única vez no primeiro dia e titular lentamente em pequenos passos.",
+    "Febre, dor de garganta ou outros sinais de infecção exigem avaliação médica imediata com contagem de leucócitos e neutrófilos.",
+    "Na esquizofrenia, após mais de 2 dias sem uso, não retomar a dose anterior. Se a reintrodução for permitida, reiniciar com 12,5 mg uma ou duas vezes no primeiro dia e reavaliar a tolerância.",
+    "Na prevenção de comportamento suicida recorrente, a bula recomenda pelo menos dois anos de tratamento e reavaliação do risco ao final desse período e regularmente depois.",
+    "Monitorar constipação e tratar prontamente. A hipomotilidade intestinal pode evoluir para obstrução ou íleo paralítico.",
   ],
 
   referencias: [
-    "Maudsley Prescribing Guidelines",
-    "Stahl's Essential Psychopharmacology",
-    "APA Practice Guideline for Schizophrenia",
-    "Bula de referência ANVISA/FDA (Leponex)",
+    "Cristália. Clozapina, bula profissional brasileira, itens 1, 5 e 8. https://cristalia.com.br/produto/71/bula-profissional",
+    "Viatris. Leponex, bula profissional brasileira, itens 5 e 8. https://www.viatris.com.br/-/media/project/common/viatriscombr/pdf/leaflets_legacy_myl_brazil/leponexbula-profissional-de-sadenew.pdf",
   ],
 };
