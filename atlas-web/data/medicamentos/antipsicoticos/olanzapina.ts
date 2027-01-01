@@ -20,31 +20,27 @@ export const olanzapina: Medicamento = {
   posologias: [
     {
       indicacao: "Esquizofrenia",
-      doseInicial: "5–10 mg/dia",
-      doseUsual: "10–20 mg/dia",
-      doseMaxima: "20 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "UE, adultos. Via oral, 10 mg/dia.",
+      doseUsual: "5–20 mg/dia. Reavaliar antes de aumentar, em geral com intervalo mínimo de 24 horas.",
+      doseMaxima: "20 mg/dia somando todas as apresentações.",
     },
     {
       indicacao: "Mania Aguda (Transtorno Bipolar)",
-      doseInicial: "10–15 mg/dia",
-      doseUsual: "10–20 mg/dia",
-      doseMaxima: "20 mg/dia",
-      nivelEvidencia: 5,
+      doseInicial: "UE, adultos. Via oral, 15 mg/dia em monoterapia ou 10 mg/dia em combinação com lítio ou valproato.",
+      doseUsual: "5–20 mg/dia. Reavaliar antes de aumentar, em geral com intervalo mínimo de 24 horas.",
+      doseMaxima: "20 mg/dia somando todas as apresentações.",
     },
     {
-      indicacao: "Depressão Bipolar (associada à fluoxetina)",
-      doseInicial: "5 mg/dia",
-      doseUsual: "5–12 mg/dia",
-      doseMaxima: "12 mg/dia",
-      nivelEvidencia: 4,
+      indicacao: "Depressão bipolar I (Symbyax, EUA)",
+      doseInicial: "EUA, adultos. Combinação fixa oral de 6 mg de olanzapina e 25 mg de fluoxetina uma vez à noite.",
+      doseUsual: "Ajustar a combinação conforme resposta e tolerabilidade. As doses referem-se exclusivamente ao produto combinado.",
+      doseMaxima: "12 mg de olanzapina e 50 mg de fluoxetina uma vez ao dia.",
     },
     {
-      indicacao: "Agitação Psicomotora Aguda",
-      doseInicial: "2,5–10 mg (IM)",
-      doseUsual: "10 mg (IM)",
-      doseMaxima: "30 mg/dia (IM)",
-      nivelEvidencia: 5,
+      indicacao: "Agitação aguda na esquizofrenia ou mania (IM, UE)",
+      doseInicial: "UE, adultos quando a via oral for inadequada. Zyprexa IM de ação imediata, 10 mg. Considerar 5 ou 7,5 mg conforme avaliação clínica. Acima de 60 anos, iniciar com 2,5–5 mg.",
+      doseUsual: "Se necessário após reavaliação, segunda injeção após pelo menos 2 horas, de 5–10 mg ou 2,5–5 mg acima de 60 anos. Passar à via oral assim que possível.",
+      doseMaxima: "Até 3 injeções em 24 horas e 20 mg/dia somando todas as vias. Limitar a via IM a 3 dias consecutivos.",
     },
   ],
 
@@ -141,19 +137,16 @@ export const olanzapina: Medicamento = {
     "Considerar doses iniciais menores em insuficiência hepática, com monitorização de transaminases.",
 
   observacoes:
-    "A olanzapina apresenta uma das maiores eficácias entre os antipsicóticos atípicos, porém seu uso é limitado pelo elevado risco metabólico, sendo necessária monitorização periódica de peso, circunferência abdominal, glicemia e perfil lipídico. É importante orientar o paciente sobre dieta e atividade física desde o início do tratamento. Como os demais antipsicóticos, requer atenção a risco de síndrome neuroléptica maligna e discinesia tardia em uso prolongado.",
+    "Esquemas para adultos. As referências europeias de Zyprexa e a americana de Symbyax não confirmam disponibilidade ou registro no Brasil. A solução IM de ação imediata não é a formulação de depósito.",
 
   perolasClinicas: [
-    "O ganho de peso costuma ser mais rápido e pronunciado nas primeiras semanas de tratamento — orientar dieta e atividade física ANTES de iniciar, não depois de já observado o ganho, pois grande parte do peso ganho no primeiro ano ocorre nos primeiros 2-3 meses.",
-    "A formulação orodispersível é útil para garantir adesão em pacientes com suspeita de 'cheeking' (esconder o comprimido na bochecha sem engolir).",
-    "A associação com fluoxetina em dose fixa (Symbyax/OFC) tem duas indicações aprovadas distintas, que não devem ser confundidas: episódio depressivo associado ao Transtorno Bipolar I (indicação direta, sem exigir falha terapêutica prévia) e depressão unipolar resistente ao tratamento (após falha de pelo menos 2 tentativas de antidepressivo). É a única combinação olanzapina+antidepressivo com essa aprovação regulatória específica — considerar antes de outras combinações off-label nesses cenários.",
-    "Evitar administração intramuscular associada a benzodiazepínico parenteral na mesma janela de tempo — risco descrito de depressão cardiorrespiratória excessiva com essa combinação específica.",
+    "Evitar olanzapina IM simultânea a benzodiazepínico parenteral por risco de sedação excessiva e depressão cardiorrespiratória. Segundo a EMA, se o benzodiazepínico parenteral for necessário após a olanzapina IM, aguardar pelo menos uma hora.",
+    "Se o benzodiazepínico parenteral foi administrado primeiro, considerar olanzapina IM somente após avaliação clínica cuidadosa e com vigilância cardiorrespiratória próxima.",
+    "Monitorar pressão arterial, frequência cardíaca, respiração e consciência após a injeção, especialmente nas primeiras 4 horas. Prolongar a vigilância se indicado.",
   ],
 
   referencias: [
-    "Maudsley Prescribing Guidelines",
-    "Stahl's Essential Psychopharmacology",
-    "APA Practice Guideline for Schizophrenia",
-    "Bula de referência ANVISA/FDA (Zyprexa)",
+    "EMA. Zyprexa oral e pó para solução injetável, seções 4.1 a 4.4. https://www.ema.europa.eu/pt/documents/product-information/zyprexa-epar-product-information_pt.pdf",
+    "DailyMed. Symbyax, bula americana, seção 2. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b28c424-0b7e-4b75-b090-f116b113554e",
   ],
 };
