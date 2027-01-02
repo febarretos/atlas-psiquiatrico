@@ -19,32 +19,34 @@ export const haloperidol: Medicamento = {
 
   posologias: [
     {
-      indicacao: "Esquizofrenia",
-      doseInicial: "1–5 mg/dia",
-      doseUsual: "5–15 mg/dia",
-      doseMaxima: "20 mg/dia (via oral)",
-      nivelEvidencia: 4,
+      indicacao: "Esquizofrenia (oral, adultos não idosos)",
+      doseInicial: "No primeiro episódio, a resposta costuma ocorrer com 2–4 mg/dia.",
+      doseUsual: "2–10 mg/dia em uma ou duas tomadas. Ajustes a cada 1–7 dias conforme resposta.",
+      doseMaxima: "20 mg/dia. Acima de 10 mg/dia, reavaliar benefício e risco de sintomas extrapiramidais.",
     },
     {
-      indicacao: "Agitação Psicomotora Aguda / Delirium",
-      doseInicial: "2,5–5 mg (IM)",
-      doseUsual: "5–10 mg/dia (IM)",
-      doseMaxima: "20 mg/dia",
-      nivelEvidencia: 5,
+      indicacao: "Agitação grave em psicose ou mania bipolar I (IM imediata, adultos não idosos)",
+      doseInicial: "5 mg IM quando a via oral for inadequada.",
+      doseUsual: "Reavaliar antes de repetir. A bula permite repetir em intervalos de uma hora se necessário. Até 15 mg/dia costumam bastar.",
+      doseMaxima: "20 mg/dia. Não aplicar este esquema ao delirium.",
     },
     {
-      indicacao: "Manutenção da Esquizofrenia (formulação depot)",
-      doseInicial: "50 mg (IM) a cada 4 semanas",
-      doseUsual: "50–200 mg (IM) a cada 4 semanas",
-      doseMaxima: "300 mg a cada 4 semanas",
-      nivelEvidencia: 4,
+      indicacao: "Delirium agudo (IM imediata, adultos não idosos)",
+      doseInicial: "Após falha das medidas não farmacológicas, iniciar pela menor dose da faixa da bula, 1 mg IM.",
+      doseUsual: "Se a agitação persistir, ajustar gradualmente com intervalos de 2–4 horas.",
+      doseMaxima: "10 mg/dia. Não usar o intervalo de repetição da agitação psicótica.",
     },
     {
-      indicacao: "Síndrome de Tourette (tiques graves)",
-      doseInicial: "0,5–1 mg/dia",
-      doseUsual: "1–5 mg/dia",
-      doseMaxima: "10 mg/dia",
-      nivelEvidencia: 4,
+      indicacao: "Manutenção da esquizofrenia (decanoato IM, adultos não idosos)",
+      doseInicial: "Após estabilização com haloperidol oral, converter para 10–15 vezes a dose oral diária em mg. A dose inicial costuma ficar entre 25 e 150 mg.",
+      doseUsual: "50–200 mg IM a cada 4 semanas. Ajustar em até 50 mg a cada 4 semanas conforme resposta.",
+      doseMaxima: "300 mg a cada 4 semanas. Acima de 200 mg por aplicação a cada 4 semanas, reavaliar riscos e benefícios.",
+    },
+    {
+      indicacao: "Síndrome de Tourette (tiques graves, adultos não idosos)",
+      doseInicial: "Via oral, limite inferior de 0,5 mg/dia. Reservar para prejuízo grave após falha de intervenções educativas, psicológicas e de outros medicamentos.",
+      doseUsual: "0,5–5 mg/dia em uma ou duas tomadas. Ajustar a cada 1–7 dias e reavaliar a necessidade a cada 6–12 meses.",
+      doseMaxima: "5 mg/dia é o limite superior da faixa recomendada para tiques na bula britânica.",
     },
   ],
 
@@ -55,7 +57,8 @@ export const haloperidol: Medicamento = {
 
   indicacoes: [
     "Esquizofrenia e outros transtornos psicóticos",
-    "Agitação psicomotora aguda e delirium (uso hospitalar/emergencial)",
+    "Agitação grave em psicose ou mania bipolar I",
+    "Delirium agudo após falha das medidas não farmacológicas",
     "Síndrome de Tourette e tiques graves",
     "Náusea e vômitos refratários (off-label, doses baixas)",
     "Manutenção de longo prazo via formulação depot (decanoato)",
@@ -143,19 +146,16 @@ export const haloperidol: Medicamento = {
     "Reduzir dose e monitorizar em insuficiência hepática, devido à redução do clearance.",
 
   observacoes:
-    "O haloperidol é o protótipo dos antipsicóticos típicos de alta potência, amplamente utilizado em situações de agitação psicomotora aguda e delirium por sua rápida ação e eficácia. Seu principal fator limitante é o alto risco de sintomas extrapiramidais agudos e discinesia tardia com uso prolongado, sendo hoje preterido como primeira linha para tratamento de manutenção em favor dos antipsicóticos atípicos. A formulação decanoato (depot) é uma opção valiosa para manutenção em pacientes com baixa adesão ao tratamento oral. Requer monitorização eletrocardiográfica quando usado por via intravenosa ou em doses altas, pelo risco de prolongamento de QT e torsades de pointes, além de vigilância quanto a síndrome neuroléptica maligna.",
+    "Esquemas britânicos para adultos não idosos. Não extrapolar para idosos ou crianças. Conferir a apresentação antes do uso. O decanoato é de manutenção e não serve para controle imediato da agitação.",
 
   perolasClinicas: [
-    "A via intravenosa (uso hospitalar, off-label no Brasil) carrega risco de prolongamento de QT e torsades de pointes desproporcionalmente maior que a via IM ou oral — exigir monitorização eletrocardiográfica contínua quando usada.",
-    "Associar biperideno profilático de rotina não é recomendado — reserve o anticolinérgico para quando sintomas extrapiramidais realmente aparecerem, já que o uso profilático rotineiro expõe a efeitos anticolinérgicos desnecessários na maioria dos pacientes.",
-    "É a droga de referência para comparação em quase todos os ensaios clínicos de novos antipsicóticos — útil lembrar que grande parte do 'perfil desfavorável' de EPS atribuído à classe dos típicos vem de estudos com haloperidol especificamente, o mais potente e com maior afinidade D2 do grupo.",
-    "Na formulação decanoato, a dose de manutenção equivale a aproximadamente 10-15 vezes a dose diária oral prévia, administrada mensalmente — não convertido 1:1 pela dose oral diária.",
+    "Para a solução IM de ação imediata, recomenda-se ECG basal e monitorização eletrocardiográfica contínua em caso de doses IM repetidas.",
+    "Se houver prolongamento do QTc durante o tratamento injetável, reduzir a dose. Se o QTc ultrapassar 500 ms, suspender o haloperidol.",
   ],
 
   referencias: [
-    "Maudsley Prescribing Guidelines",
-    "Stahl's Essential Psychopharmacology",
-    "APA Practice Guideline for Schizophrenia",
-    "Bula de referência ANVISA/FDA (Haldol)",
+    "Reino Unido. Haldol oral, seção 4.2. https://www.medicines.org.uk/emc/product/15252/smpc",
+    "Reino Unido. Haloperidol 5 mg/mL injetável, seções 4.2 e 4.4. https://www.medicines.org.uk/emc/product/101458/smpc",
+    "Reino Unido. Haldol Decanoate, seção 4.2. https://www.medicines.org.uk/emc/product/15245/smpc",
   ],
 };
